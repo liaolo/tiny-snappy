@@ -1,3 +1,5 @@
+> **Old: this list is for the 18-motor robot, which is on hold. Don't buy from it.** The current parts are in the [README](README.md#parts).
+
 # Tiny Snappy: shopping list
 
 For design version 1798478948-57b9 (18 servos). Prices are US dollars without shipping or tax, looked up on 28 December 2026. "about" means a typical price, not one from a shop page I opened. Links are examples; another shop is fine if the exact name and size match.
