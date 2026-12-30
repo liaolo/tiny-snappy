@@ -1,0 +1,49 @@
+partdown 3
+part "Window tray" {
+  material "ABS"
+  color "#0b0c0e"
+  made by print(walls: 2, infill: 15, layer: 0.12 mm)
+  use lcd = part("screen.part")
+  // Black tray behind the window. The clear sheet sticks to its front, the flat screen drops in from behind.
+  // x runs across the face, y up it, z out of it. z = 0 is the shell's surface in the middle
+  frame side_view = place(origin: [0, 2.6731 mm, -66.2394 mm], z: [1, 0, 0], x: [0, 0.406737, -0.913545])
+  sketch flange_plan on xy(-9 mm) { flange = rect(75.8 mm, 30.6 mm, center: [0, 3.8000000000000003 mm], corner: 7.3 mm) }
+  flange = extrude(flange_plan, 14 mm)
+  sketch back_curve on side_view { inside = polygon([[-63.549 mm, -40.003 mm], [-63.499 mm, 11.383 mm], [-40.008 mm, 64.145 mm], [183.400 mm, 64.145 mm], [183.400 mm, -40.000 mm]], corner: [0 mm, 4.40 mm, 0 mm, 0 mm, 0 mm]) }
+  back_face = cut(back_curve, axis: y, at: 183.400 mm)
+  // Two end walls that hold the board. Its screen's metal frame sits against the tray, on thin foam tape
+  sketch cup_plan on xy(-10.6 mm) { cup = rect(82.5 mm, 22 mm, center: [-1.525 mm, 4.2 mm], corner: 0.4 mm) - rect(60 mm, 60 mm, center: [-1.875 mm, 4.2 mm]) }
+  cup = extrude(cup_plan, 8.10 mm)
+  sketch behind_shell on side_view { inside = polygon([[-65.799 mm, -40.001 mm], [-65.749 mm, 11.862 mm], [-42.064 mm, 65.060 mm], [183.400 mm, 65.060 mm], [183.400 mm, -40.000 mm]], corner: [0 mm, 6.65 mm, 0 mm, 0 mm, 0 mm]) }
+  flange_front = cut(behind_shell, axis: y, at: 183.400 mm, outside: true)
+  sketch front_plan on xy(-9 mm) { front = rect(72.0 mm, 28.6 mm, center: [0, 4.2 mm], corner: 6.3 mm) }
+  front = extrude(front_plan, 14 mm)
+  sketch front_curve on side_view { inside = polygon([[-66.549 mm, -40.001 mm], [-66.499 mm, 12.022 mm], [-42.749 mm, 65.366 mm], [183.400 mm, 65.366 mm], [183.400 mm, -40.000 mm]], corner: [0 mm, 7.40 mm, 0 mm, 0 mm, 0 mm]) }
+  front_face = cut(front_curve, axis: y, at: 183.400 mm, outside: true)
+  sketch pocket_plan on xy(-5.5 mm) { pocket = rect(lcd.glass_long + 2.3 mm, lcd.glass_wide + 0.6 mm, center: [-1.025 mm, 4.2 mm]) }
+  pocket = cut(pocket_plan, depth: 2.2 mm)
+  sketch board_plan on xy(-7.60 mm) { board = rect(lcd.board_long + 0.65 mm, lcd.board_wide + 0.65 mm, center: [-1.875 mm, 4.2 mm]) }
+  board_room = cut(board_plan, depth: 14 mm)
+  sketch lit_plan on xy(6 mm) { lit = rect(68.2 mm, 26.9 mm, center: [0, 4.2 mm], corner: 5 mm) }
+  lit = cut(lit_plan, depth: 14 mm)
+  // Ears for the four screws into the shell's bosses, joined in pairs so that they brace each other
+  sketch ear_plan on xy(-10.6 mm) { e = slot(from: [40.4 mm, 10.7 mm], to: [45.2 mm, 10.7 mm], width: 5 mm) + slot(from: [40.4 mm, -2.3 mm], to: [45.2 mm, -2.3 mm], width: 5 mm) + slot(from: [-44.2 mm, 10.7 mm], to: [-45.4 mm, 10.7 mm], width: 5 mm) + slot(from: [-44.2 mm, -2.3 mm], to: [-45.4 mm, -2.3 mm], width: 5 mm) + rect(4.6 mm, 13 mm, center: [41.7 mm, 4.2 mm]) + rect(2.4 mm, 13 mm, center: [-43.6 mm, 4.2 mm]) }
+  ears = extrude(ear_plan, 1.55 mm)
+  board_room_2 = cut(board_plan, depth: 14 mm)
+  sketch ear_hole_plan on xy(-8.30 mm) { h = circle(d: 2.3 mm, center: [45.2 mm, -2.3 mm]) + circle(d: 2.3 mm, center: [-45.4 mm, -2.3 mm]) }
+  ear_holes = cut(ear_hole_plan, depth: 5 mm)
+  // The two upper screws lean 12 degrees; these pads give their heads a square seat
+  frame seat_l = place(origin: [45.2000 mm, 10.2842 mm, -11.0063 mm], z: [0.000000, -0.207912, -0.978148], x: [1, 0, 0])
+  sketch pad_plan_l on seat_l { p = circle(d: 5 mm) }
+  pad_l = extrude(pad_plan_l, 1.4 mm, down: true)
+  sketch lean_l on seat_l { p = circle(d: 2.3 mm) }
+  lean_hole_l = cut(lean_l, depth: 4 mm)
+  frame seat_r = place(origin: [-45.4000 mm, 10.2842 mm, -11.0063 mm], z: [0.000000, -0.207912, -0.978148], x: [1, 0, 0])
+  sketch pad_plan_r on seat_r { p = circle(d: 5 mm) }
+  pad_r = extrude(pad_plan_r, 1.4 mm, down: true)
+  sketch lean_r on seat_r { p = circle(d: 2.3 mm) }
+  lean_hole_r = cut(lean_r, depth: 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screen = place(origin: [-1.875 mm, 4.2 mm, -5.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, -10.6 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

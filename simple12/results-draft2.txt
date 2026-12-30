@@ -1,0 +1,184 @@
+Second draft (draft2.json), simulation only, 29 December 2026. 24 varied robots per row: servo strength 70 to 115 %, grip 0.35 to 1.1, trims about 2 degrees, weight 3 %, balance 4 mm.
+Lift load is the share of a servo's stall force, as an average over the movement. 'thirsty' = servos drawing 0.9 A stalled, 0.25 A fast. Parts that share a joint are not in the gap lists.
+
+main walks, 522 g, centre of mass 2.5 mm forward (drawing), a servo 0.75 A stalled and 0.12 A when fast. Amps include 0.5 for the boards.
+            upright  mean  peak  worst            speed (range)  foot lift, least on belly claw on floor  lift load: usual, worst
+forward       24/24  1.80  2.52   2.85       50 (42 to 64) mm/s       6.3, 3.6 mm     0.00          0.00              0.28   0.36   level 0.98
+backward      24/24  1.90  2.33   2.75    -44 (-50 to -36) mm/s       0.6, 0.5 mm     0.00          0.00              0.27   0.34   level 1.00
+turn left     24/24  1.49  2.48   3.03         6 (5 to 7) deg/s       3.5, 1.5 mm     0.00          0.00              0.27   0.33   level 0.99
+turn right    24/24  1.51  2.50   2.90      -6 (-7 to -5) deg/s       3.7, 1.7 mm     0.00          0.00              0.28   0.36   level 0.99
+stand up      24/24  1.94  2.41   2.97                                                0.00          0.00              0.58   0.86   level 0.97
+sit down      24/24  1.37  1.71   2.17                                                0.00          0.36              0.29   0.37   level 0.97
+stand         24/24  0.80  0.83   0.90                                                0.00          0.00              0.05   0.08   level 1.00
+claws up      24/24  0.91  1.16   1.24                                                0.00          0.00              0.04   0.06   level 1.00
+wave left     24/24  0.94  1.10   1.17                                                0.00          0.00              0.05   0.08   level 1.00
+wave right    24/24  0.94  1.10   1.17                                                0.00          0.00              0.05   0.08   level 1.00
+pinch         24/24  1.14  1.41   1.51                                                0.00          0.00              0.05   0.08   level 1.00
+start-stop    24/24  1.58  2.54   2.87                                                0.00          0.00              0.31   0.42   level 0.98
+start-turn    24/24  1.41  2.52   2.98                                                0.00          0.00              0.26   0.36   level 0.98
+
+other walks, 522 g, centre of mass 2.5 mm forward (drawing), a servo 0.75 A stalled and 0.12 A when fast. Amps include 0.5 for the boards.
+            upright  mean  peak  worst            speed (range)  foot lift, least on belly claw on floor  lift load: usual, worst
+forward       24/24  1.94  2.76   3.41       54 (48 to 67) mm/s       8.8, 4.1 mm     0.00          0.00              0.30   0.38   level 0.98
+backward      24/24  1.90  2.33   2.75    -44 (-50 to -36) mm/s       0.6, 0.5 mm     0.00          0.00              0.27   0.34   level 1.00
+turn left     24/24  1.76  2.49   3.00      17 (13 to 21) deg/s       0.9, 0.5 mm     0.00          0.00              0.29   0.38   level 0.99
+turn right    24/24  1.81  2.41   2.82   -17 (-20 to -14) deg/s       0.9, 0.6 mm     0.00          0.00              0.30   0.39   level 1.00
+stand up      24/24  1.94  2.41   2.97                                                0.00          0.00              0.58   0.86   level 0.97
+sit down      24/24  1.37  1.71   2.17                                                0.00          0.36              0.29   0.37   level 0.97
+stand         24/24  0.80  0.83   0.90                                                0.00          0.00              0.05   0.08   level 1.00
+claws up      24/24  0.91  1.16   1.24                                                0.00          0.00              0.04   0.06   level 1.00
+wave left     24/24  0.94  1.10   1.17                                                0.00          0.00              0.05   0.08   level 1.00
+wave right    24/24  0.94  1.10   1.17                                                0.00          0.00              0.05   0.08   level 1.00
+pinch         24/24  1.14  1.41   1.51                                                0.00          0.00              0.05   0.08   level 1.00
+start-stop    24/24  1.65  2.77   3.32                                                0.00          0.00              0.32   0.42   level 0.98
+start-turn    24/24  1.60  2.43   3.01                                                0.00          0.00              0.31   0.43   level 1.00
+
+main walks: smallest gap between parts in the simulated positions of 5 varied robots (servo sag and trims of about 2 degrees included), mm
+forward    left   2.0 body - left claw arm; 4.7 left middle hip - left claw arm; 8.5 left middle hip - left shoulder; 10.7 left middle hip - left rear hip
+forward    right  2.0 body - right claw arm; 4.0 right middle hip - right claw arm; 7.9 right middle hip - right shoulder; 8.6 right middle leg - right claw arm
+backward   left   2.0 body - left claw arm; 3.2 left middle hip - left claw arm; 7.1 left middle hip - left shoulder; 15.5 left middle leg - left claw arm
+backward   right  2.0 body - right claw arm; 2.5 right middle hip - right claw arm; 6.4 right middle hip - right shoulder; 6.4 right middle leg - right claw arm
+turn left  left   2.0 body - left claw arm; 3.2 left middle hip - left claw arm; 7.1 left middle hip - left shoulder; 15.6 left middle leg - left claw arm
+turn left  right  2.0 body - right claw arm; 2.5 right middle hip - right claw arm; 6.4 right middle leg - right claw arm; 6.4 right middle hip - right shoulder
+turn right left   2.0 body - left claw arm; 3.3 left middle hip - left claw arm; 7.2 left middle hip - left shoulder; 15.6 left middle hip - left rear hip
+turn right right  2.0 body - right claw arm; 2.4 right middle hip - right claw arm; 6.2 right middle leg - right claw arm; 6.3 right middle hip - right shoulder
+stand up   left   2.0 body - left claw arm; 4.6 left middle hip - left claw arm; 6.7 left middle hip - left shoulder; 12.7 body - left rear leg
+stand up   right  2.0 body - right claw arm; 4.5 right middle hip - right claw arm; 6.2 right middle hip - right shoulder; 10.2 right middle leg - right claw arm
+sit down   left   2.0 body - left claw arm; 4.9 left middle hip - left claw arm; 6.8 left middle hip - left shoulder; 13.0 body - left rear leg
+sit down   right  2.0 body - right claw arm; 4.1 right middle hip - right claw arm; 5.9 right middle hip - right shoulder; 10.0 right middle leg - right claw arm
+stand      left   2.0 body - left claw arm; 5.4 left middle hip - left claw arm; 7.0 left middle hip - left shoulder; 15.3 body - left rear leg
+stand      right  2.0 body - right claw arm; 4.5 right middle hip - right claw arm; 6.2 right middle hip - right shoulder; 11.6 right middle leg - right claw arm
+claws up   left   2.0 body - left claw arm; 3.1 left middle hip - left claw arm; 7.0 left middle hip - left shoulder; 14.0 left middle leg - left claw arm
+claws up   right  2.0 body - right claw arm; 2.0 right middle hip - right claw arm; 5.0 right middle leg - right claw arm; 6.2 right middle hip - right shoulder
+wave left  left   2.0 body - left claw arm; 3.1 left middle hip - left claw arm; 7.0 left middle hip - left shoulder; 14.0 left middle leg - left claw arm
+wave left  right  2.0 body - right claw arm; 4.5 right middle hip - right claw arm; 6.2 right middle hip - right shoulder; 11.6 right middle leg - right claw arm
+wave right left   2.0 body - left claw arm; 5.4 left middle hip - left claw arm; 7.0 left middle hip - left shoulder; 15.3 body - left rear leg
+wave right right  2.0 body - right claw arm; 2.0 right middle hip - right claw arm; 5.0 right middle leg - right claw arm; 6.2 right middle hip - right shoulder
+pinch      left   2.0 body - left claw arm; 5.4 left middle hip - left claw arm; 7.0 left middle hip - left shoulder; 15.3 body - left rear leg
+pinch      right  2.0 body - right claw arm; 4.5 right middle hip - right claw arm; 6.2 right middle hip - right shoulder; 11.6 right middle leg - right claw arm
+start-stop left   2.0 body - left claw arm; 3.1 left middle hip - left claw arm; 7.0 left middle hip - left shoulder; 10.7 left middle hip - left rear hip
+start-stop right  2.0 body - right claw arm; 2.0 right middle hip - right claw arm; 5.0 right middle leg - right claw arm; 6.2 right middle hip - right shoulder
+start-turn left   2.0 body - left claw arm; 3.0 left middle hip - left claw arm; 6.9 left middle hip - left shoulder; 14.0 left middle leg - left claw arm
+start-turn right  2.0 right middle hip - right claw arm; 2.0 body - right claw arm; 5.0 right middle leg - right claw arm; 5.9 right middle hip - right shoulder
+
+other walks: smallest gap between parts in the simulated positions of 5 varied robots (servo sag and trims of about 2 degrees included), mm
+forward    left   2.0 body - left claw arm; 3.7 left middle hip - left claw arm; 7.6 left middle hip - left shoulder; 13.0 left middle hip - left rear hip
+forward    right  2.0 body - right claw arm; 3.1 right middle hip - right claw arm; 7.0 right middle hip - right shoulder; 7.3 right middle leg - right claw arm
+backward   left   2.0 body - left claw arm; 3.2 left middle hip - left claw arm; 7.1 left middle hip - left shoulder; 15.5 left middle leg - left claw arm
+backward   right  2.0 body - right claw arm; 2.5 right middle hip - right claw arm; 6.4 right middle hip - right shoulder; 6.4 right middle leg - right claw arm
+turn left  left   2.0 body - left claw arm; 3.0 left middle hip - left claw arm; 6.9 left middle hip - left shoulder; 15.3 body - left rear leg
+turn left  right  2.0 body - right claw arm; 2.8 right middle hip - right claw arm; 6.8 right middle hip - right shoulder; 6.8 right middle leg - right claw arm
+turn right left   2.0 body - left claw arm; 3.6 left middle hip - left claw arm; 7.5 left middle hip - left shoulder; 15.3 body - left rear leg
+turn right right  2.0 body - right claw arm; 2.6 right middle hip - right claw arm; 6.6 right middle hip - right shoulder; 6.6 right middle leg - right claw arm
+stand up   left   2.0 body - left claw arm; 4.6 left middle hip - left claw arm; 6.7 left middle hip - left shoulder; 12.7 body - left rear leg
+stand up   right  2.0 body - right claw arm; 4.5 right middle hip - right claw arm; 6.2 right middle hip - right shoulder; 10.2 right middle leg - right claw arm
+sit down   left   2.0 body - left claw arm; 4.9 left middle hip - left claw arm; 6.8 left middle hip - left shoulder; 13.0 body - left rear leg
+sit down   right  2.0 body - right claw arm; 4.1 right middle hip - right claw arm; 5.9 right middle hip - right shoulder; 10.0 right middle leg - right claw arm
+stand      left   2.0 body - left claw arm; 5.4 left middle hip - left claw arm; 7.0 left middle hip - left shoulder; 15.3 body - left rear leg
+stand      right  2.0 body - right claw arm; 4.5 right middle hip - right claw arm; 6.2 right middle hip - right shoulder; 11.6 right middle leg - right claw arm
+claws up   left   2.0 body - left claw arm; 3.1 left middle hip - left claw arm; 7.0 left middle hip - left shoulder; 14.0 left middle leg - left claw arm
+claws up   right  2.0 body - right claw arm; 2.0 right middle hip - right claw arm; 5.0 right middle leg - right claw arm; 6.2 right middle hip - right shoulder
+wave left  left   2.0 body - left claw arm; 3.1 left middle hip - left claw arm; 7.0 left middle hip - left shoulder; 14.0 left middle leg - left claw arm
+wave left  right  2.0 body - right claw arm; 4.5 right middle hip - right claw arm; 6.2 right middle hip - right shoulder; 11.6 right middle leg - right claw arm
+wave right left   2.0 body - left claw arm; 5.4 left middle hip - left claw arm; 7.0 left middle hip - left shoulder; 15.3 body - left rear leg
+wave right right  2.0 body - right claw arm; 2.0 right middle hip - right claw arm; 5.0 right middle leg - right claw arm; 6.2 right middle hip - right shoulder
+pinch      left   2.0 body - left claw arm; 5.4 left middle hip - left claw arm; 7.0 left middle hip - left shoulder; 15.3 body - left rear leg
+pinch      right  2.0 body - right claw arm; 4.5 right middle hip - right claw arm; 6.2 right middle hip - right shoulder; 11.6 right middle leg - right claw arm
+start-stop left   2.0 body - left claw arm; 3.1 left middle hip - left claw arm; 7.0 left middle hip - left shoulder; 13.0 left middle hip - left rear hip
+start-stop right  2.0 body - right claw arm; 2.0 right middle hip - right claw arm; 5.0 right middle leg - right claw arm; 6.2 right middle hip - right shoulder
+start-turn left   2.0 body - left claw arm; 3.1 left middle hip - left claw arm; 7.0 left middle hip - left shoulder; 14.0 left middle leg - left claw arm
+start-turn right  2.0 body - right claw arm; 2.0 right middle hip - right claw arm; 5.0 right middle leg - right claw arm; 6.2 right middle hip - right shoulder
+
+thirsty walks, 522 g, centre of mass 2.5 mm forward (drawing), a servo 0.9 A stalled and 0.25 A when fast. Amps include 0.5 for the boards.
+            upright  mean  peak  worst            speed (range)  foot lift, least on belly claw on floor  lift load: usual, worst
+forward       24/24  2.03  2.84   3.29       48 (42 to 58) mm/s       6.5, 3.2 mm     0.00          0.00              0.23   0.30   level 0.98
+backward      24/24  2.22  2.75   3.25    -44 (-50 to -36) mm/s       0.6, 0.5 mm     0.00          0.00              0.27   0.34   level 1.00
+turn left     24/24  1.70  2.93   3.59         6 (5 to 7) deg/s       3.5, 1.5 mm     0.00          0.00              0.27   0.33   level 0.99
+turn right    24/24  1.73  2.95   3.44      -6 (-7 to -5) deg/s       3.7, 1.7 mm     0.00          0.00              0.28   0.36   level 0.99
+stand up      24/24  2.22  2.79   3.47                                                0.00          0.00              0.58   0.86   level 0.97
+sit down      24/24  1.53  1.95   2.52                                                0.00          0.36              0.29   0.37   level 0.97
+stand         24/24  0.84  0.87   0.96                                                0.00          0.00              0.05   0.08   level 1.00
+claws up      24/24  0.99  1.30   1.40                                                0.00          0.00              0.04   0.06   level 1.00
+wave left     24/24  1.03  1.23   1.32                                                0.00          0.00              0.05   0.08   level 1.00
+wave right    24/24  1.03  1.22   1.31                                                0.00          0.00              0.05   0.08   level 1.00
+pinch         24/24  1.28  1.63   1.76                                                0.00          0.00              0.05   0.08   level 1.00
+start-stop    24/24  1.79  2.88   3.37                                                0.00          0.00              0.29   0.40   level 0.98
+start-turn    24/24  1.59  2.97   3.47                                                0.00          0.00              0.26   0.36   level 0.98
+
+main walks at other balances (mm; every robot exactly there): falls of 24, usual and worst peak A with the boards, speed
+  -25 forward    0 left | forward 0 falls 2.7/3.2 A 31 | backward 0 falls 2.3/2.7 A -36 | turn left 24 falls 2.9/3.3 A 2 | turn right 24 falls 2.9/3.5 A -1 | stand up 0 falls 2.5/3.2 A -3
+  -20 forward    0 left | forward 0 falls 2.7/3.2 A 49 | backward 0 falls 2.3/2.8 A -47 | turn left 24 falls 2.9/3.3 A 2 | turn right 24 falls 3.0/3.4 A 1 | stand up 0 falls 2.5/3.1 A -2
+  -15 forward    0 left | forward 0 falls 2.5/2.9 A 58 | backward 0 falls 2.3/2.9 A -53 | turn left 21 falls 3.0/3.5 A 2 | turn right 20 falls 3.0/3.6 A -0 | stand up 0 falls 2.4/3.0 A -1
+  -12 forward    0 left | forward 0 falls 2.4/2.7 A 59 | backward 0 falls 2.2/2.9 A -53 | turn left 10 falls 3.0/3.4 A 2 | turn right 8 falls 3.0/3.3 A -2 | stand up 0 falls 2.4/3.0 A -1
+   -9 forward    0 left | forward 0 falls 2.3/2.9 A 60 | backward 0 falls 2.2/2.9 A -53 | turn left 2 falls 2.9/3.3 A 4 | turn right 2 falls 2.9/3.2 A -4 | stand up 0 falls 2.3/2.9 A -1
+   -6 forward    0 left | forward 0 falls 2.3/2.8 A 61 | backward 0 falls 2.3/2.7 A -53 | turn left 0 falls 2.8/3.2 A 5 | turn right 0 falls 2.9/3.3 A -5 | stand up 0 falls 2.3/2.9 A -0
+   -3 forward    0 left | forward 0 falls 2.3/2.7 A 60 | backward 0 falls 2.3/2.7 A -52 | turn left 0 falls 2.8/3.2 A 6 | turn right 0 falls 2.8/3.4 A -6 | stand up 0 falls 2.4/2.9 A -0
+    0 forward    0 left | forward 0 falls 2.4/2.6 A 56 | backward 0 falls 2.3/2.8 A -49 | turn left 0 falls 2.6/3.2 A 6 | turn right 0 falls 2.6/3.1 A -7 | stand up 0 falls 2.4/2.9 A 0
+  2.5 forward    0 left | forward 0 falls 2.5/2.9 A 51 | backward 0 falls 2.3/2.8 A -45 | turn left 0 falls 2.5/3.0 A 6 | turn right 0 falls 2.5/3.0 A -7 | stand up 0 falls 2.4/3.0 A 0
+    5 forward    0 left | forward 0 falls 2.7/3.1 A 45 | backward 0 falls 2.4/2.8 A -39 | turn left 0 falls 2.4/3.1 A 6 | turn right 0 falls 2.4/3.0 A -6 | stand up 0 falls 2.4/3.0 A 0
+  7.5 forward    0 left | forward 0 falls 2.7/3.1 A 39 | backward 0 falls 2.4/2.8 A -32 | turn left 0 falls 2.4/3.0 A 5 | turn right 0 falls 2.4/3.1 A -5 | stand up 0 falls 2.5/3.0 A 0
+   10 forward    0 left | forward 0 falls 2.8/3.2 A 35 | backward 0 falls 2.4/2.9 A -26 | turn left 0 falls 2.5/3.3 A 3 | turn right 0 falls 2.5/3.4 A -4 | stand up 0 falls 2.5/3.1 A 1
+ 12.5 forward    0 left | forward 0 falls 2.8/3.2 A 19 | backward 0 falls 2.5/2.9 A -21 | turn left 0 falls 2.6/3.3 A 3 | turn right 0 falls 2.6/3.5 A -3 | stand up 0 falls 2.5/3.1 A 1
+   15 forward    0 left | forward 0 falls 2.8/3.2 A 3 | backward 0 falls 2.6/3.0 A -16 | turn left 0 falls 2.7/3.5 A 2 | turn right 0 falls 2.7/3.6 A -2 | stand up 0 falls 2.5/3.1 A 1
+   20 forward    0 left | forward 0 falls 2.8/3.2 A -0 | backward 0 falls 2.7/3.1 A -10 | turn left 11 falls 3.0/3.7 A 0 | turn right 9 falls 2.9/3.7 A -1 | stand up 0 falls 2.6/3.1 A 1
+  2.5 forward  -12 left | forward 0 falls 2.5/2.9 A 53 | backward 0 falls 2.4/2.8 A -44 | turn left 0 falls 2.5/3.0 A 6 | turn right 0 falls 2.8/3.2 A -7 | stand up 0 falls 2.4/2.9 A 0
+  2.5 forward   -8 left | forward 0 falls 2.5/2.8 A 52 | backward 0 falls 2.3/2.8 A -45 | turn left 0 falls 2.5/3.1 A 6 | turn right 0 falls 2.7/3.2 A -7 | stand up 0 falls 2.4/2.9 A 0
+  2.5 forward   -4 left | forward 0 falls 2.5/2.7 A 51 | backward 0 falls 2.3/2.7 A -45 | turn left 0 falls 2.4/3.0 A 6 | turn right 0 falls 2.6/3.0 A -7 | stand up 0 falls 2.4/2.9 A 0
+  2.5 forward    4 left | forward 0 falls 2.5/2.9 A 51 | backward 0 falls 2.4/2.8 A -45 | turn left 0 falls 2.6/3.1 A 7 | turn right 0 falls 2.5/3.0 A -6 | stand up 0 falls 2.4/3.0 A 0
+  2.5 forward    8 left | forward 0 falls 2.5/3.0 A 51 | backward 0 falls 2.4/2.9 A -45 | turn left 0 falls 2.6/3.2 A 7 | turn right 0 falls 2.4/2.8 A -6 | stand up 0 falls 2.4/3.1 A 0
+  2.5 forward   12 left | forward 0 falls 2.6/3.1 A 51 | backward 0 falls 2.4/2.9 A -44 | turn left 0 falls 2.7/3.2 A 7 | turn right 0 falls 2.5/2.9 A -6 | stand up 0 falls 2.4/3.1 A 0
+
+other walks at other balances (mm; every robot exactly there): falls of 24, usual and worst peak A with the boards, speed
+  -25 forward    0 left | forward 0 falls 2.9/3.5 A 38 | backward 0 falls 2.3/2.7 A -36 | turn left 0 falls 2.3/2.9 A 18 | turn right 0 falls 2.3/2.8 A -18 | stand up 0 falls 2.5/3.2 A -3
+  -20 forward    0 left | forward 0 falls 2.9/3.5 A 55 | backward 0 falls 2.3/2.8 A -47 | turn left 0 falls 2.3/3.0 A 20 | turn right 0 falls 2.4/3.2 A -21 | stand up 0 falls 2.5/3.1 A -2
+  -15 forward    0 left | forward 0 falls 2.8/3.2 A 60 | backward 0 falls 2.3/2.9 A -53 | turn left 0 falls 2.4/3.1 A 22 | turn right 0 falls 2.5/3.4 A -22 | stand up 0 falls 2.4/3.0 A -1
+  -12 forward    0 left | forward 0 falls 2.7/3.1 A 61 | backward 0 falls 2.2/2.9 A -53 | turn left 0 falls 2.3/2.8 A 23 | turn right 0 falls 2.5/3.4 A -23 | stand up 0 falls 2.4/3.0 A -1
+   -9 forward    0 left | forward 0 falls 2.7/3.1 A 62 | backward 0 falls 2.2/2.9 A -53 | turn left 0 falls 2.3/2.8 A 22 | turn right 0 falls 2.5/3.1 A -22 | stand up 0 falls 2.3/2.9 A -1
+   -6 forward    0 left | forward 0 falls 2.6/3.1 A 62 | backward 0 falls 2.3/2.7 A -53 | turn left 0 falls 2.3/2.8 A 22 | turn right 0 falls 2.5/3.1 A -22 | stand up 0 falls 2.3/2.9 A -0
+   -3 forward    0 left | forward 0 falls 2.6/3.0 A 62 | backward 0 falls 2.3/2.7 A -52 | turn left 0 falls 2.3/2.9 A 21 | turn right 0 falls 2.4/3.1 A -21 | stand up 0 falls 2.4/2.9 A -0
+    0 forward    0 left | forward 0 falls 2.6/3.1 A 59 | backward 0 falls 2.3/2.8 A -49 | turn left 0 falls 2.4/2.9 A 19 | turn right 0 falls 2.4/2.9 A -19 | stand up 0 falls 2.4/2.9 A 0
+  2.5 forward    0 left | forward 0 falls 2.7/3.4 A 55 | backward 0 falls 2.3/2.8 A -45 | turn left 0 falls 2.5/3.0 A 17 | turn right 0 falls 2.4/2.9 A -17 | stand up 0 falls 2.4/3.0 A 0
+    5 forward    0 left | forward 0 falls 2.8/3.4 A 50 | backward 0 falls 2.4/2.8 A -39 | turn left 0 falls 2.5/3.1 A 15 | turn right 0 falls 2.5/3.0 A -15 | stand up 0 falls 2.4/3.0 A 0
+  7.5 forward    0 left | forward 0 falls 2.9/3.4 A 44 | backward 0 falls 2.4/2.8 A -32 | turn left 0 falls 2.6/3.1 A 13 | turn right 0 falls 2.5/3.0 A -13 | stand up 0 falls 2.5/3.0 A 0
+   10 forward    0 left | forward 0 falls 3.0/3.5 A 38 | backward 0 falls 2.4/2.9 A -26 | turn left 0 falls 2.6/3.2 A 11 | turn right 0 falls 2.5/3.1 A -11 | stand up 0 falls 2.5/3.1 A 1
+ 12.5 forward    0 left | forward 0 falls 3.0/3.4 A 32 | backward 0 falls 2.5/2.9 A -21 | turn left 0 falls 2.7/3.5 A 9 | turn right 0 falls 2.6/3.2 A -9 | stand up 0 falls 2.5/3.1 A 1
+   15 forward    0 left | forward 0 falls 3.1/3.5 A 14 | backward 0 falls 2.6/3.0 A -16 | turn left 0 falls 2.8/3.5 A 7 | turn right 0 falls 2.8/3.3 A -7 | stand up 0 falls 2.5/3.1 A 1
+   20 forward    0 left | forward 0 falls 3.0/3.4 A 3 | backward 0 falls 2.7/3.1 A -10 | turn left 12 falls 2.9/3.6 A 1 | turn right 14 falls 3.0/3.8 A -1 | stand up 0 falls 2.6/3.1 A 1
+  2.5 forward  -12 left | forward 0 falls 2.8/3.1 A 56 | backward 0 falls 2.4/2.8 A -44 | turn left 0 falls 2.6/3.1 A 17 | turn right 0 falls 2.3/2.9 A -18 | stand up 0 falls 2.4/2.9 A 0
+  2.5 forward   -8 left | forward 0 falls 2.7/3.0 A 56 | backward 0 falls 2.3/2.8 A -45 | turn left 0 falls 2.5/3.1 A 17 | turn right 0 falls 2.3/2.8 A -18 | stand up 0 falls 2.4/2.9 A 0
+  2.5 forward   -4 left | forward 0 falls 2.7/3.2 A 55 | backward 0 falls 2.3/2.7 A -45 | turn left 0 falls 2.5/3.0 A 17 | turn right 0 falls 2.4/2.8 A -17 | stand up 0 falls 2.4/2.9 A 0
+  2.5 forward    4 left | forward 0 falls 2.8/3.4 A 55 | backward 0 falls 2.4/2.8 A -45 | turn left 0 falls 2.4/2.9 A 17 | turn right 0 falls 2.5/3.0 A -17 | stand up 0 falls 2.4/3.0 A 0
+  2.5 forward    8 left | forward 0 falls 2.8/3.5 A 55 | backward 0 falls 2.4/2.9 A -45 | turn left 0 falls 2.4/3.2 A 17 | turn right 0 falls 2.5/3.0 A -16 | stand up 0 falls 2.4/3.1 A 0
+  2.5 forward   12 left | forward 0 falls 2.9/3.5 A 54 | backward 0 falls 2.4/2.9 A -44 | turn left 0 falls 2.4/3.1 A 17 | turn right 0 falls 2.5/3.1 A -16 | stand up 0 falls 2.4/3.1 A 0
+
+main walks, 550 g, centre of mass 2.5 mm forward (drawing), a servo 0.75 A stalled and 0.12 A when fast. Amps include 0.5 for the boards.
+            upright  mean  peak  worst            speed (range)  foot lift, least on belly claw on floor  lift load: usual, worst
+forward       24/24  1.82  2.57   2.94       50 (43 to 64) mm/s       6.4, 3.7 mm     0.00          0.00              0.28   0.37   level 0.98
+backward      24/24  1.93  2.38   2.80    -44 (-50 to -36) mm/s       0.6, 0.5 mm     0.00          0.00              0.28   0.36   level 1.00
+turn left     24/24  1.50  2.54   2.96         6 (5 to 7) deg/s       3.9, 1.6 mm     0.00          0.00              0.28   0.33   level 0.99
+turn right    24/24  1.53  2.55   2.94      -6 (-7 to -5) deg/s       3.6, 1.8 mm     0.00          0.00              0.29   0.38   level 0.98
+stand up      24/24  2.00  2.49   3.09                                                0.00          0.00              0.60   0.89   level 0.97
+sit down      24/24  1.39  1.76   2.35                                                0.00          0.36              0.30   0.38   level 0.97
+stand         24/24  0.81  0.83   0.91                                                0.00          0.00              0.05   0.08   level 1.00
+claws up      24/24  0.91  1.16   1.24                                                0.00          0.00              0.04   0.07   level 1.00
+wave left     24/24  0.95  1.10   1.18                                                0.00          0.00              0.05   0.08   level 1.00
+wave right    24/24  0.95  1.10   1.18                                                0.00          0.00              0.05   0.08   level 1.00
+pinch         24/24  1.15  1.42   1.52                                                0.00          0.00              0.05   0.08   level 1.00
+start-stop    24/24  1.61  2.60   3.00                                                0.00          0.00              0.32   0.43   level 0.98
+start-turn    24/24  1.43  2.53   3.10                                                0.00          0.00              0.27   0.37   level 0.98
+
+main walks, 580 g, centre of mass 2.5 mm forward (drawing), a servo 0.75 A stalled and 0.12 A when fast. Amps include 0.5 for the boards.
+            upright  mean  peak  worst            speed (range)  foot lift, least on belly claw on floor  lift load: usual, worst
+forward       24/24  1.85  2.63   3.03       50 (43 to 64) mm/s       6.6, 3.9 mm     0.00          0.00              0.29   0.37   level 0.98
+backward      24/24  1.96  2.44   2.87    -44 (-49 to -36) mm/s       0.6, 0.5 mm     0.00          0.00              0.29   0.37   level 1.00
+turn left     24/24  1.53  2.60   3.08         6 (5 to 7) deg/s       3.8, 1.4 mm     0.00          0.00              0.28   0.34   level 0.99
+turn right    24/24  1.55  2.59   2.92      -7 (-7 to -5) deg/s       4.0, 2.0 mm     0.00          0.00              0.29   0.37   level 0.98
+stand up      24/24  2.06  2.57   3.17                                                0.00          0.00              0.62   0.92   level 0.97
+sit down      24/24  1.41  1.80   2.39                                                0.00          0.36              0.31   0.39   level 0.97
+stand         24/24  0.81  0.84   0.92                                                0.00          0.00              0.06   0.08   level 1.00
+claws up      24/24  0.92  1.16   1.25                                                0.00          0.00              0.05   0.07   level 1.00
+wave left     24/24  0.95  1.11   1.19                                                0.00          0.00              0.06   0.09   level 1.00
+wave right    24/24  0.95  1.11   1.19                                                0.00          0.00              0.06   0.09   level 1.00
+pinch         24/24  1.15  1.42   1.53                                                0.00          0.00              0.06   0.09   level 1.00
+start-stop    24/24  1.65  2.67   3.15                                                0.00          0.00              0.34   0.44   level 0.98
+start-turn    24/24  1.46  2.58   3.23                                                0.00          0.00              0.27   0.38   level 0.99

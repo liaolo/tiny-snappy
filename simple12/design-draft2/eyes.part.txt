@@ -1,0 +1,19 @@
+partdown 3
+part "Eyes" {
+  material "PLA"
+  color "#5fe6ee"
+  made by print(walls: 2, infill: 10, supports: false)
+  // White plastic, shown lit. One 5 mm light pushes into the outer side of each eye
+  sketch eye_plan on xy(-5.9 mm) { eyes = circle(d: 15.8 mm, center: [15.5 mm, 3.0 mm]) + circle(d: 15.8 mm, center: [-15.5 mm, 3.0 mm]) }
+  eyes = extrude(eye_plan, 6.6 mm)
+  dome = fillet(edges(eyes.top, eyes.sides), 0.6 mm)
+  sketch bar_plan on xy(-4.4 mm) { bar = rect(20 mm, 5 mm, center: [0, 8.6 mm]) - circle(d: 2.4 mm, center: [0, 8.6 mm]) }
+  bar = extrude(bar_plan, 1.4 mm)
+  sketch light_plan on yz(40 mm) { light = circle(d: 5.2 mm, center: [3.0 mm, -3.2 mm]) }
+  light_l = cut(light_plan, depth: 21 mm)
+  sketch light_plan_r on yz(-19 mm) { light = circle(d: 5.2 mm, center: [3.0 mm, -3.2 mm]) }
+  light_r = cut(light_plan_r, depth: 21 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame led_l = place(origin: [19.5 mm, 3.0 mm, -3.2 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame led_r = place(origin: [-19.5 mm, 3.0 mm, -3.2 mm], z: [-1, 0, 0], x: [0, 1, 0])
+}

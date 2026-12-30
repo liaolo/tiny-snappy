@@ -1,0 +1,67 @@
+partdown 3
+part "Shell" {
+  material "ABS"
+  color "#d2331f"
+  made by print(walls: 2, infill: 10)
+  // Snappy's own head-like dome, at 0.8 of its size, front toward -Y
+  let hull = formula(s, is: polygon([[30.1 mm * s, -0.5 mm - 78.4 mm * s], [50.2 mm * s, -0.5 mm - 46.5 mm * s], [52.5 mm * s, -0.5 mm - 19 mm * s], [42 mm * s, -0.5 mm + 63 mm * s], [30.5 mm * s, -0.5 mm + 79.5 mm * s], [-30.5 mm * s, -0.5 mm + 79.5 mm * s], [-42 mm * s, -0.5 mm + 63 mm * s], [-52.5 mm * s, -0.5 mm - 19 mm * s], [-50.2 mm * s, -0.5 mm - 46.5 mm * s], [-30.1 mm * s, -0.5 mm - 78.4 mm * s]], corner: [4.5 mm * s, 15.7 mm * s, 31 mm * s, 12.5 mm * s, 8 mm * s, 8 mm * s, 12.5 mm * s, 31 mm * s, 15.7 mm * s, 4.5 mm * s]))
+  sketch level_0 on xy(-13.00 mm) { outline = hull(0.9429) }
+  sketch level_1 on xy(1.10 mm) { outline = hull(0.9913) }
+  sketch level_2 on xy(12.00 mm) { outline = hull(1.0000) }
+  sketch level_3 on xy(20.90 mm) { outline = hull(0.9764) }
+  sketch level_4 on xy(28.30 mm) { outline = hull(0.9000) }
+  sketch level_5 on xy(34.20 mm) { outline = hull(0.8080) }
+  sketch level_6 on xy(38.10 mm) { outline = hull(0.6900) }
+  sketch level_7 on xy(40.40 mm) { outline = hull(0.5450) }
+  sketch level_8 on xy(41.90 mm) { outline = hull(0.3800) }
+  sketch level_9 on xy(42.80 mm) { outline = hull(0.2900) }
+  dome = loft([level_0, level_1, level_2, level_3, level_4, level_5, level_6, level_7, level_8, level_9])
+  // Face leans back 20 degrees
+  sketch face_plan on yz { ahead = polygon([[-60.0 mm - 34 mm * tan(20 deg), -18.8 mm], [-60.0 mm + 50 mm * tan(20 deg), 65.2 mm], [-140 mm, 65.2 mm], [-140 mm, -18.8 mm]]) }
+  face = cut(face_plan)
+  face_edge = fillet(edges(face, dome), 4.5 mm)
+  sketch trim_plan on xz { below = rect(200 mm, 20 mm, center: [0, -17.5 mm]) }
+  trim = cut(trim_plan, both: true)
+  hollow = shell(open: trim, wall: 1.2 mm)
+  // Tail opening: the power bank slides in and out here
+  sketch tail_plan on xz(-62 mm) { tail = rect(52.6 mm, 27.7 mm, center: [0, 9.45 mm], corner: 4 mm)
+    // One notch for the door's spring clip, two for its hooks
+    notches = rect(17 mm, 4 mm, center: [0, 22.6 mm]) + rect(9 mm, 4 mm, center: [14 mm, -3.7 mm]) + rect(9 mm, 4 mm, center: [-14 mm, -3.7 mm])
+    outline = tail + notches }
+  tail = cut(tail_plan, depth: 30 mm)
+  // Room for the upper arms to turn under the front lip
+  sketch scoop_plan on xz(90 mm) { scoops = rect(44 mm, 8 mm, center: [44 mm, -9 mm]) + rect(44 mm, 8 mm, center: [-44 mm, -9 mm]) }
+  scoops = cut(scoop_plan, depth: 52 mm)
+  // Posts for the six screws that come up through the bottom plate
+  sketch post_plan on xy(-4 mm) {
+    a = circle(d: 6.4 mm, center: [45.5 mm, -33 mm]) + rect(6 mm, 3 mm, center: [48.5 mm, -33 mm])
+    b = circle(d: 6.4 mm, center: [42 mm, 12 mm]) + rect(6 mm, 3 mm, center: [45 mm, 12 mm])
+    c = circle(d: 6.4 mm, center: [37 mm, 59 mm]) + rect(6 mm, 3 mm, center: [39.5 mm, 59 mm])
+    outline = (a + b + c + mirror(a + b + c, across: y)) & hull(0.975)
+  }
+  posts = extrude(post_plan, 11 mm)
+  post_pilots = hole(posts.start, at: [[45.5 mm, -33 mm, 0], [42 mm, 12 mm, 0], [37 mm, 59 mm, 0], [-45.5 mm, -33 mm, 0], [-42 mm, 12 mm, 0], [-37 mm, 59 mm, 0]], d: 1.7 mm, depth: 9 mm)
+  frame face_middle = place(origin: [0, -60.0 mm, 15.2 mm], z: [0, -cos(20 deg), sin(20 deg)], x: [1, 0, 0])
+  frame face_ahead = place(origin: [0, -60.0 mm - 2 mm * cos(20 deg), 15.2 mm + 2 mm * sin(20 deg)], z: [0, -cos(20 deg), sin(20 deg)], x: [1, 0, 0])
+  sketch visor_plan on face_ahead { opening = spline([[35.03 mm, 0.00 mm], [34.94 mm, 3.14 mm], [34.24 mm, 6.40 mm], [32.11 mm, 9.68 mm], [27.80 mm, 12.53 mm], [21.46 mm, 14.47 mm], [14.18 mm, 15.43 mm], [6.95 mm, 15.75 mm], [0.00 mm, 15.79 mm], [-6.95 mm, 15.75 mm], [-14.18 mm, 15.43 mm], [-21.46 mm, 14.47 mm], [-27.80 mm, 12.53 mm], [-32.11 mm, 9.68 mm], [-34.24 mm, 6.40 mm], [-34.94 mm, 3.14 mm], [-35.03 mm, 0.00 mm], [-34.94 mm, -3.14 mm], [-34.24 mm, -6.40 mm], [-32.11 mm, -9.68 mm], [-27.80 mm, -12.53 mm], [-21.46 mm, -14.47 mm], [-14.18 mm, -15.43 mm], [-6.95 mm, -15.75 mm], [-0.00 mm, -15.79 mm], [6.95 mm, -15.75 mm], [14.18 mm, -15.43 mm], [21.46 mm, -14.47 mm], [27.80 mm, -12.53 mm], [32.11 mm, -9.68 mm], [34.24 mm, -6.40 mm], [34.94 mm, -3.14 mm]]) }
+  visor_opening = cut(visor_plan, depth: 5 mm)
+  // Four bosses inside the face take the visor's screws
+  frame boss_at = place(origin: [0, -60.0 mm + 4.7 mm * cos(20 deg), 15.2 mm - 4.7 mm * sin(20 deg)], z: [0, -cos(20 deg), sin(20 deg)], x: [1, 0, 0])
+  sketch boss_plan on boss_at { bosses = circle(d: 5.4 mm, center: [31 mm, -13.8 mm]) + circle(d: 5.4 mm, center: [31.4 mm, 13.4 mm]) + circle(d: 5.4 mm, center: [-31 mm, -13.8 mm]) + circle(d: 5.4 mm, center: [-31.4 mm, 13.4 mm]) }
+  bosses = extrude(boss_plan, 4.2 mm)
+  frame boss_back = place(origin: [0, -60.0 mm + 4.7 mm * cos(20 deg), 15.2 mm - 4.7 mm * sin(20 deg)], z: [0, cos(20 deg), -sin(20 deg)], x: [1, 0, 0])
+  sketch boss_pilot_plan on boss_back { pilots = circle(d: 1.7 mm, center: [31 mm, 13.8 mm]) + circle(d: 1.7 mm, center: [31.4 mm, -13.4 mm]) + circle(d: 1.7 mm, center: [-31 mm, 13.8 mm]) + circle(d: 1.7 mm, center: [-31.4 mm, -13.4 mm]) }
+  boss_pilots = cut(boss_pilot_plan, depth: 3.8 mm)
+  // Speaker pocket under the flat top, with a grille over it
+  frame speaker = place(origin: [0, 19 mm, 32 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch cup_plan on speaker { cup = rect(43.2 mm, 23.2 mm, corner: 4 mm) - rect(40.6 mm, 20.6 mm, corner: 3 mm) - rect(50 mm, 10 mm) + rect(1.2 mm, 8 mm, center: [21.2 mm, 0]) + rect(1.2 mm, 8 mm, center: [-21.2 mm, 0]) }
+  speaker_cup = extrude(cup_plan, to: hollow)
+  // The two short ends are springy fingers: press the speaker in until they click
+  sketch finger_plan on xz(-23 mm) { f = polygon([[20.6 mm, 32.6 mm], [20.6 mm, 31.8 mm], [19.6 mm, 31.2 mm], [20.6 mm, 29.8 mm], [21.8 mm, 29.8 mm], [21.8 mm, 32.6 mm]])
+    outline = f + mirror(f, across: y) }
+  fingers = extrude(finger_plan, 8 mm, down: true)
+  sketch grille_plan on speaker { holes = circle(d: 1.8 mm) + repeat(circle(d: 1.8 mm), at: ring(d: 7.6 mm, count: 6)) + repeat(circle(d: 1.8 mm), at: ring(d: 15 mm, count: 12)) }
+  grille = cut(grille_plan)
+  frame print_bed = place(trim, at: [0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,17 @@
+foot lift mm (highest in the walk): {'LM_calf_link': np.float64(13.4), 'LR_calf_link': np.float64(1.6), 'LF_finger_link': np.float64(3.7), 'RM_calf_link': np.float64(9.3), 'RR_calf_link': np.float64(4.1), 'RF_finger_link': np.float64(8.7)}
+flat    0  made it 22/24  fell 0  median time 26 s, stuck at x -0.07 m
+ledge   2  made it 22/24  fell 0  median time 28 s, stuck at x -0.16 m
+ledge   4  made it 22/24  fell 0  median time 28 s, stuck at x -0.26 m
+ledge   6  made it 20/24  fell 0  median time 29 s, stuck at x 0.08 m
+ledge   8  made it 14/24  fell 0  median time 30 s, stuck at x 0.24 m
+ledge  10  made it 7/24  fell 0  median time 32 s, stuck at x 0.24 m
+ledge  15  made it 0/24  fell 0  median time 0 s, stuck at x 0.08 m
+up      3  made it 21/24  fell 0  median time 26 s, stuck at x -0.18 m
+up      5  made it 20/24  fell 0  median time 27 s, stuck at x -0.00 m
+up     10  made it 18/24  fell 0  median time 32 s, stuck at x 0.17 m
+up     15  made it 2/24  fell 0  median time 42 s, stuck at x 0.15 m
+down    5  made it 22/24  fell 0  median time 25 s, stuck at x 0.01 m
+down   10  made it 23/24  fell 0  median time 24 s, stuck at x 0.16 m
+down   15  made it 24/24  fell 0  median time 25 s, stuck at x 0.00 m
+rug     5  made it 23/24  fell 0  median time 20 s, stuck at x 0.27 m
+rug    10  made it 18/24  fell 0  median time 21 s, stuck at x 0.24 m

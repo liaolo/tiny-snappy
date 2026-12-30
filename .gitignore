@@ -1,0 +1,13 @@
+reference/
+.venv*/
+.tools/
+.work/
+__pycache__/
+*.pyc
+firmware/**/build/
+tests/build/
+wifi-secrets.h
+.env
+brain/logs/
+brain/models/
+.pytest_cache/

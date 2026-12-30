@@ -1,0 +1,21 @@
+partdown 3
+part "Claw" {
+  material "PLA"
+  color "#f1efe9"
+  made by print(walls: 4, infill: 30, supports: false)
+  // One blunt, rounded crab claw. It is fixed. The same part turned over is the other side's claw. y = 0 is the shell's socket
+  sketch plan on xy(-4.5 mm) { arm = stroke([[0, -0.2 mm], [0, -5 mm], [7 mm, -13 mm], [6 mm, -20 mm]], width: 14 mm)
+    palm = circle(d: 24 mm, center: [5 mm, -27 mm])
+    // Two curved pincers with round ends, open at the front
+    big = stroke([-2 mm, -29 mm], spline([[-6 mm, -40 mm], [0, -51 mm]]), width: 7 mm) + circle(d: 7 mm, center: [0, -51 mm])
+    small = stroke([12.5 mm, -30 mm], spline([[15.5 mm, -38 mm], [11 mm, -47 mm]]), width: 6 mm) + circle(d: 6 mm, center: [11 mm, -47 mm])
+    outline = round(arm + palm + big + small, 1 mm) }
+  claw = extrude(plan, 9 mm)
+  soft = fillet(edges(claw.top + claw.bottom, claw.sides), 1 mm)
+  // Tongue for the socket, with its screw hole on the lower side for either claw
+  sketch tongue_plan on xy(-4.5 mm) { tongue = rect(12 mm, 12 mm, center: [0, 4.6 mm]) }
+  tongue = extrude(tongue_plan, 9 mm)
+  screw = hole(tongue.bottom, at: [0, -6 mm], d: 1.7 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -20 mm, -4.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

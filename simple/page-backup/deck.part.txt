@@ -1,0 +1,40 @@
+partdown 3
+part "Electronics deck" {
+  material "PLA"
+  color "#f1efe9"
+  made by print(walls: 2, infill: 10, supports: false)
+  param t = 2 mm in 1.6..3 mm "Thickness"
+  // Roof of the bank bay and floor of the electronics. The arms at the front pass the camera board
+  sketch plan on xy { middle = rect(57 mm, 84 mm, center: [0, 1 mm], corner: 1 mm)
+    arm = rect(5.9 mm, 15 mm, center: [25.55 mm, -44.5 mm]) + rect(9.6 mm, 6 mm, center: [27.4 mm, -49 mm], corner: 1 mm)
+    tail = rect(12 mm, 6.4 mm, center: [28 mm, 39.8 mm], corner: 1 mm)
+    sides = arm + tail
+    vents = repeat(slot(from: [-6 mm, 0], to: [6 mm, 0], width: 8 mm), at: [[0, -8 mm], [0, 6 mm], [0, 20 mm]])
+    outline = middle + sides + mirror(sides, across: y) - vents }
+  plate = extrude(plan, t)
+  // Posts for the servo board, on its 56 x 19 mm holes
+  sketch post_plan on xy { outline = repeat(circle(d: 5.6 mm), at: grid(center: [0, 6 mm], count: [2, 2], step: [19 mm, 56 mm])) }
+  posts = extrude(post_plan, 6 mm)
+  board_screws = hole(posts.top, at: grid(center: [0, 6 mm], count: [2, 2], step: [19 mm, 56 mm]), d: 1.7 mm, depth: 5 mm)
+  // Back board for the speaker, any size up to 44 x 24 mm, held by two cable ties
+  sketch speaker_plan on xy { outline = rect(46 mm, 2.4 mm, center: [0, -29.8 mm]) }
+  speaker_wall = extrude(speaker_plan, 23 mm)
+  sketch foot_plan on yz { rib = polygon([[-30 mm, 1 mm], [-26.2 mm, 1 mm], [-30 mm, 14 mm]]) }
+  rib_l = extrude(foot_plan, 2 mm, from: 20.9 mm)
+  rib_r = mirror(rib_l, across: yz)
+  sketch tie_plan on xz { outline = repeat(rect(1.8 mm, 4 mm), at: [[-13 mm, 5 mm], [13 mm, 5 mm], [-13 mm, 19 mm], [13 mm, 19 mm]]) }
+  tie_slots = cut(tie_plan)
+  // Blocks for the shell's four side screws
+  sketch block_plan on xy { f = rect(5.5 mm, 4.8 mm, center: [25.35 mm, -42.6 mm])
+    r = rect(8 mm, 6 mm, center: [18 mm, 38.8 mm])
+    outline = f + r + mirror(f + r, across: y) }
+  shell_blocks = extrude(block_plan, 10 mm)
+  side_screws = hole(place(origin: [28.1 mm, -42.6 mm, 5 mm], z: [1, 0, 0], x: [0, 1, 0]), at: [0, 0], d: 1.7 mm, depth: 5.5 mm)
+  side_screws_r = mirror(side_screws, across: yz)
+  back_screws = hole(place(origin: [0, 41.8 mm, 7 mm], z: [0, 1, 0], x: [1, 0, 0]), at: [[-18 mm, 0], [18 mm, 0]], d: 1.7 mm, depth: 5.5 mm)
+  deck_screws = hole(plate.bottom, at: [[-29.2 mm, 49 mm], [29.2 mm, 49 mm], [-31 mm, -40 mm], [31 mm, -40 mm]], d: 2.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame board = place(origin: [0, 6 mm, 6 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame speaker = place(origin: [0, -31 mm, 12 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

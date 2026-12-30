@@ -1,0 +1,19 @@
+partdown 3
+part "Weight switch" {
+  material "Electronics" (density: 1500 kg/m3)
+  mass 2 g
+  color "#26282d"
+  bought
+  designation "KW12-3 micro switch with lever, about 20 x 10 x 6 mm, 2.8 mm push-on tabs or factory wires, not circuit-board pins"
+  param out = 0 mm in 0..2 mm "How far the lever stands out"
+  // rough: it puts 5 V on the plus contact only while the robot sits on it
+  sketch plan on xy(-11.8 mm) { b = rect(20 mm, 6.4 mm) }
+  body = extrude(plan, 10.3 mm)
+  sketch button_plan on xy(-1.8 mm) { b = rect(2 mm, 3 mm, center: [3 mm, 0]) }
+  button = extrude(button_plan, out + 1.5 mm)
+  sketch lever_plan on xy(out - 0.5 mm) { l = rect(17 mm, 4 mm) }
+  lever = extrude(lever_plan, 0.4 mm)
+  sketch pin_plan on xy(-11.6 mm) { p = rect(0.6 mm, 3.2 mm) + rect(0.6 mm, 3.2 mm, center: [7.5 mm, 0]) + rect(0.6 mm, 3.2 mm, center: [-7.5 mm, 0]) }
+  pins = extrude(pin_plan, 6.5 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

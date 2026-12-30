@@ -1,0 +1,24 @@
+partdown 3
+part "Eye screens" {
+  material "Electronics" (density: 1800 kg/m3)
+  mass 11 g
+  color "#0b0c10"
+  bought
+  designation "Waveshare 0.71inch DualEye LCD Module, two round 160 x 160 screens, GC9D01, with its 11-pin cable"
+  // rough: outline from Waveshare's drawing; the thicknesses are estimates
+  let glass_thick = 2.8 mm
+  let eye_in = 1.6 mm
+  sketch glass_plan on xy(-1.7 mm - glass_thick) { glass = circle(d: 20 mm, center: [15.5 mm, 0]) + circle(d: 20 mm, center: [-15.5 mm, 0]) }
+  glass = extrude(glass_plan, glass_thick)
+  sketch board_plan on glass.start { board = circle(d: 20 mm, center: [15.5 mm, 0]) + circle(d: 20 mm, center: [-15.5 mm, 0]) + polygon([[11 mm, 9 mm], [6.5 mm, 5.1 mm], [2 mm, 3 mm], [-2 mm, 3 mm], [-6.5 mm, 5.1 mm], [-11 mm, 9 mm], [-11 mm, -9 mm], [-6.5 mm, -5.1 mm], [-2 mm, -3 mm], [2 mm, -3 mm], [6.5 mm, -5.1 mm], [11 mm, -9 mm]]) }
+  board = extrude(board_plan, 1 mm)
+  sketch back_plan on board.end {
+    nuts = circle(d: 3.8 mm, center: [20.5 mm, 0]) + circle(d: 3.8 mm, center: [-20.5 mm, 0])
+    socket = rect(13.3 mm, 3 mm, center: [0, -1.5 mm])
+    outline = nuts + socket
+  }
+  back = extrude(back_plan, 3 mm)
+  frame eye_l = place(origin: [15.5 mm - eye_in, 0, -1.7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame eye_r = place(origin: [-15.5 mm + eye_in, 0, -1.7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

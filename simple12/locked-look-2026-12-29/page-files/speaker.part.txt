@@ -1,0 +1,14 @@
+partdown 3
+part "Speaker" {
+  material "Electronics" (density: 1800 kg/m3)
+  mass 6 g
+  color "#33363c"
+  bought
+  designation "The speaker from the camera board's box"
+  // rough: its maker gives no size. Drawn 40 x 20 x 6 mm. Anything up to 44 x 24 x 10 mm fits
+  sketch plan on xy { outline = rect(40 mm, 20 mm, corner: 3 mm) }
+  body = extrude(plan, 6 mm)
+  sketch cone_plan on body.top { cone = slot(from: [-8 mm, 0], to: [8 mm, 0], width: 14 mm) }
+  cone = cut(cone_plan, depth: 0.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

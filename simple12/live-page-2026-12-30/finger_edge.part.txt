@@ -1,0 +1,13 @@
+partdown 3
+part "Finger edge" {
+  material "PLA"
+  color "#e4e4e0"
+  made by print(walls: 2, infill: 15)
+  // Thin pale strip stuck along the jaw's inner edge. It carries nothing
+  sketch side_plan on xz { strip = path([42 mm, 3.6 mm], spline([[46 mm, 4.7 mm], [54 mm, 4.4 mm], [66 mm, 2.6 mm]]), line([66 mm, 1.0 mm]), spline([[54 mm, 2.8 mm], [46 mm, 3.1 mm], [42 mm, 2.0 mm]])) }
+  strip = extrude(side_plan, 28 mm, both: true)
+  sketch top_plan on xy(20 mm) { keep = polygon([[36 mm, -12.5 mm], [71 mm, -6.6 mm], [71 mm, 6.6 mm], [36 mm, 12.5 mm]]) }
+  taper = cut(top_plan, outside: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [50 mm, 12.5 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

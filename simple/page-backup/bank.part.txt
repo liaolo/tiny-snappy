@@ -1,0 +1,18 @@
+partdown 3
+part "Power bank 5000 mAh" {
+  material "Electronics" (density: 1600 kg/m3)
+  mass 100 g
+  color "#5d6470"
+  bought
+  designation "5000 mAh power bank with a USB-A port, about 82 x 51 x 26 mm"
+  // rough: size and weight assumed from common small banks. The bay takes up to 53 wide and 27 high
+  param width = 51 mm in 40..53 mm "Width"
+  param length = 82 mm in 70..100 mm "Length"
+  param height = 26 mm in 14..27 mm "Height"
+  sketch plan on xz { outline = rect(width, height, center: [0, height / 2], corner: 5 mm) }
+  body = extrude(plan, length, down: true)
+  sketch port_plan on body.back { a = rect(13 mm, 5.6 mm, center: [8 mm, height / 2])
+    c = slot(from: [-13 mm, height / 2], to: [-7 mm, height / 2], width: 3 mm) }
+  ports = cut(port_plan, depth: 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

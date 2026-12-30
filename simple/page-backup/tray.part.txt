@@ -1,0 +1,68 @@
+partdown 3
+part "Body tray" {
+  material "PLA"
+  color "#f1efe9"
+  made by print(walls: 2, infill: 10, supports: false)
+  param bay_w = 54 mm in 48..54 mm "Width of the power bank bay"
+  param floor_t = 2 mm in 1.6..3 mm "Floor"
+  // The floor of the power bank bay, with cut corners like a crab shell
+  sketch floor_plan on xy(-1 mm) { base = polygon([[-43.3 mm, -40 mm], [-34 mm, -52 mm], [34 mm, -52 mm], [43.3 mm, -40 mm], [43.3 mm, 34 mm], [35 mm, 43 mm], [-35 mm, 43 mm], [-43.3 mm, 34 mm]], corner: 2 mm)
+    chin = rect(52 mm, 24 mm, center: [0, -53.4 mm], corner: 3 mm)
+    outline = base + chin }
+  floor = extrude(floor_plan, floor_t, down: true)
+  // Blocks that hold the four hip servos by their ears, as high as in Sesame
+  sketch block_plan on xy(-1.5 mm) { base = polygon([[-43.3 mm, -40 mm], [-34 mm, -52 mm], [34 mm, -52 mm], [43.3 mm, -40 mm], [43.3 mm, 34 mm], [35 mm, 43 mm], [-35 mm, 43 mm], [-43.3 mm, 34 mm]], corner: 2 mm)
+    bay = rect(bay_w, 140 mm)
+    front_l = rect(17.35 mm, 23.3 mm, center: [37.325 mm, -28.5 mm])
+    rear_l = rect(17.35 mm, 23.3 mm, center: [37.325 mm, 20.5 mm])
+    gap_l = rect(30 mm, 12 mm, center: [43.6 mm, -4 mm])
+    left = front_l + rear_l + gap_l
+    // Material that no servo ear or screw needs
+    outline = base - bay - left - mirror(left, across: y) }
+  blocks = extrude(block_plan, 23.5 mm)
+  // Room for each servo lead: it leaves the case at the shaft end, turns under it, and runs to the side gap
+  sketch lead_plan on xy(12.5 mm) { a = rect(13 mm, 5 mm, center: [38 mm, -42.3 mm]) + rect(13 mm, 5 mm, center: [38 mm, 34.3 mm])
+    outline = a + mirror(a, across: y) }
+  lead_rooms = cut(lead_plan, depth: 10 mm)
+  sketch duct_plan on xy(5.5 mm) { a = rect(8 mm, 9 mm, center: [35 mm, -13.4 mm]) + rect(8 mm, 9 mm, center: [35 mm, 5.4 mm])
+    outline = a + mirror(a, across: y) }
+  lead_ducts = cut(duct_plan, depth: 6.5 mm)
+  // Side walls of the bay go up to the deck, and carry its screws
+  sketch wall_plan on xy(-1.5 mm) { wall = rect(1.6 mm, 95 mm, center: [bay_w / 2 + 0.8 mm, -4.5 mm])
+    boss_f = rect(5 mm, 6 mm, center: [29 mm, -49 mm])
+    boss_r = rect(7 mm, 6 mm, center: [30.5 mm, 40 mm])
+    side = wall + boss_f + boss_r
+    outline = side + mirror(side, across: y) }
+  bay_walls = extrude(wall_plan, 28.5 mm)
+  // Front stop of the power bank, at its two corners, with room for the camera board between
+  sketch stop_plan on xy(-1.5 mm) { s = rect(6 mm, 2 mm, center: [24.6 mm, -43 mm])
+    outline = s + mirror(s, across: y) }
+  bank_stop = extrude(stop_plan, 24 mm)
+  // Cheeks that hold the black face plate in two grooves
+  sketch cheek_plan on xy(-1.5 mm) { c = rect(4.2 mm, 23.4 mm, center: [23.9 mm, -53.7 mm])
+    g = rect(1.9 mm + 0.2 mm, 2.2 mm, center: [22.6 mm, -63.2 mm])
+    outline = (c - g) + mirror(c - g, across: y) }
+  cheeks = extrude(cheek_plan, 25 mm)
+  // Screw holes for the servo ears, M2 x 5 self-tapping, same size as in Sesame
+  ear_screws = hole(blocks.top, at: [[35 mm, -42.25 mm], [35 mm, -14.75 mm], [35 mm, 34.25 mm], [35 mm, 6.75 mm], [-35 mm, -42.25 mm], [-35 mm, -14.75 mm], [-35 mm, 34.25 mm], [-35 mm, 6.75 mm]], d: 1.7 mm, depth: 8 mm)
+  deck_screws = hole(bay_walls.top, at: [[-29.2 mm, -49 mm], [29.2 mm, -49 mm], [-31 mm, 40 mm], [31 mm, 40 mm]], d: 1.7 mm, depth: 8 mm)
+  // Slots for a hook-and-loop strap across the back end of the bank
+  sketch strap_plan on yz { slot_shape = rect(2.6 mm, 14 mm, center: [40.6 mm, 11 mm]) }
+  strap_slots = cut(strap_plan)
+  // Weight saving and grip for a finger to push the bank out
+  sketch window_plan on xy(-1 mm) { outline = repeat(slot(from: [0, -9 mm], to: [0, 9 mm], width: 10 mm), at: [[-16 mm, -20 mm], [0, -20 mm], [16 mm, -20 mm], [-16 mm, 16 mm], [0, 16 mm], [16 mm, 16 mm]]) }
+  windows = cut(window_plan, depth: 4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bank = place(origin: [0, -42 mm, -1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame deck = place(origin: [0, 0, 27 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame visor = place(origin: [0, -64 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame servo_l1 = place(origin: [35 mm, -34 mm, 6.1 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame hip_l1 = place(origin: [35 mm, -34 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame servo_l2 = place(origin: [35 mm, 26 mm, 6.1 mm], z: [0, 0, 1], x: [0, -1, 0])
+  frame hip_l2 = place(origin: [35 mm, 26 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame servo_r1 = place(origin: [-35 mm, -34 mm, 6.1 mm], z: [0, 0, 1], x: [0, 1, 0])
+  frame hip_r1 = place(origin: [-35 mm, -34 mm, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame servo_r2 = place(origin: [-35 mm, 26 mm, 6.1 mm], z: [0, 0, 1], x: [0, -1, 0])
+  frame hip_r2 = place(origin: [-35 mm, 26 mm, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame print_bed = place(origin: [0, 0, -3 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

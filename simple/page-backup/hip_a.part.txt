@@ -1,0 +1,16 @@
+partdown 3
+part "Hip L2 and R1 (Sesame)" {
+  material "PLA"
+  color "#f1efe9"
+  made by print(walls: 2, infill: 10, supports: false)
+  // Shape: Sesame robot by Dorian Todd (dorianborian), Apache License 2.0, github.com/dorianborian/sesame-robot. Used unchanged
+  // Origin: on the hip servo's axis. X points away from the body, Z up
+  body = import("sesame_hip_a.stl", origin: place(origin: [1.52 mm, 0, 23.02 mm], z: [0, 1, 0], x: [0, 0, 1]))
+  frame yaw = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // The hip servo's case bottom is at z = 6.07, the horn sits in the plate
+  frame horn = place(origin: [0, 0, 6.07 mm], z: [0, 0, 1], x: [1, 0, 0])
+  // The leg servo's axis, and its shaft pointing at the hip
+  frame lift = place(origin: [36.83 mm, 0, 15.23 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame lift_horn = place(origin: [36.83 mm, 18.70 mm, 15.23 mm], z: [0, -1, 0], x: [-1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 39.36 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

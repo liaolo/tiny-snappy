@@ -1,0 +1,55 @@
+partdown 3
+part "Leg" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#d2331f"
+  made by print(walls: 3, infill: 12, layer: 0.12 mm)
+  // Motor sizes are set once, in the limb tray
+  use tray = part("limb_tray.part")
+  // Thigh and shin in one piece, bent like a crab's leg. The lift axis is Y at the origin, the thigh runs along +X
+  sketch shin_plan on xz(-15.35 mm) { shin = slot(from: [37 mm, 0], to: [-1.702 mm, -31.340 mm], width: 19.4 mm, end_width: 14 mm) }
+  shin = extrude(shin_plan, 18.9 mm)
+  frame shin_top = place(origin: [62.173 mm, 0, -31.086 mm], z: [0.62932, 0, -0.77715], x: [-0.77715, 0, -0.62932])
+  sketch taper_plan on shin_top { keep = polygon([[-30 mm, 15.35 mm], [20 mm, 15.35 mm], [70 mm, 11.9 mm], [70 mm, -1.9 mm], [20 mm, -3.55 mm], [-30 mm, -3.55 mm]]) }
+  taper = cut(taper_plan, outside: true)
+  shin_soft = fillet(edges(shin.sides, taper), 4 mm)
+  sketch thigh_plan on xz(-15.35 mm) { box = rect(36 mm, 16.4 mm, center: [6.6 mm, 0], corner: 4 mm)
+    link = slot(from: [14 mm, 0], to: [37 mm, 0], width: 16.4 mm, end_width: 18.4 mm)
+    outline = box + link }
+  thigh = extrude(thigh_plan, 18.9 mm)
+  // Round knee cap, as on Snappy's joints
+  sketch cap_plan on xz(3.55 mm) { cap = circle(d: 14 mm, center: [37 mm, 0]) }
+  cap = extrude(cap_plan, 2.6 mm)
+  cap_soft = chamfer(edges(cap.end, cap.sides), 0.8 mm)
+  sketch dish_plan on cap.end { dish = circle(d: 7 mm, center: [37 mm, 0]) }
+  dish = cut(dish_plan, depth: 1.2 mm)
+  // The lift servo drops in from the front and is held by its two ears
+  sketch room_plan on xz(3.55 mm) { room = rect(tray.servo_long + 2 * tray.fit, tray.servo_wide + 2 * tray.fit, center: [5.5 mm, 0]) }
+  servo_room = cut(room_plan, depth: 15.95 mm)
+  // Room at the far end, so that the motor can sit a little forward while its lead passes the near screw. The ledge at the bottom then pushes it back into place
+  sketch slack_plan on xy(tray.servo_wide / 2 + tray.fit) { slack = polygon([[17 mm, -3.6 mm], [18 mm, -3.6 mm], [18 mm, 11 mm], [17.1 mm, 11.9 mm], [17 mm, 11.9 mm]]) }
+  slack = cut(slack_plan, depth: tray.servo_wide + 2 * tray.fit)
+  // Channel for the lead, from the front down to the window. It stops 0.5 mm short of the screw hole, or the leg gets weak there
+  sketch lead_drop_plan on xz(3.55 mm) { drop = rect(2 mm, tray.lead_wide, center: [-6 mm, 0]) }
+  lead_drop = cut(lead_drop_plan, depth: 9 mm)
+  // The window's inner lip slopes, so that the lead can turn out through it
+  sketch lip_plan on xy(tray.lead_wide / 2) { lip = polygon([[-6 mm, 3.9 mm], [-7 mm, 3.9 mm], [-8.3 mm, 5.2 mm], [-6 mm, 5.2 mm]]) }
+  lip = cut(lip_plan, depth: tray.lead_wide)
+  ear_pilots = hole(thigh.end.near([-8.25 mm, -3.55 mm, 0]), at: [[0 mm - tray.ear_near - 0.1 mm, -3.55 mm, 0], [tray.ear_far + 0.1 mm, -3.55 mm, 0]], d: 1.7 mm, depth: 7 mm)
+  // Window for the lead and its plug. The roof slopes, so that it prints without support
+  sketch lead_plan on yz(-4 mm) { way = polygon([[11.55 mm, -4.8 mm], [6.6 mm, -4.8 mm], [5 mm, -2.6 mm], [5 mm, 2.6 mm], [6.6 mm, 4.8 mm], [11.55 mm, 4.8 mm]]) }
+  lead_way = cut(lead_plan, depth: 16 mm)
+  // Way for the hip's pin
+  sketch pin_plan on xz(-12.45 mm) { way = slot(from: [0, 0], to: [-20 mm, 0], width: 5.3 mm) }
+  pin_way = cut(pin_plan, depth: 5 mm)
+  // Opens the last film between the pin's way and the servo's pocket
+  sketch film_plan on xz(-12.36 mm) { film = circle(d: 5.3 mm) + rect(6.6 mm, 5.3 mm, center: [-3.3 mm, 0]) }
+  film_way = cut(film_plan, depth: 0.4 mm)
+  frame shin_end = place(origin: [-6.676 mm, 5 mm, -35.368 mm], z: [-0.77715, 0, -0.62932], x: [0, 1, 0])
+  sketch stub_plan on shin_end { stub = circle(d: 9 mm, center: [0, 0]) }
+  toe_stub = extrude(stub_plan, 6 mm)
+  frame prox = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame servo = place(origin: [0, 12.35 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame toe_seat = place(origin: [-7.297 mm, 5 mm, -35.871 mm], z: [-0.77715, 0, -0.62932], x: [0, 1, 0])
+  frame trim = place(origin: [0, 5.9 mm, 8.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(thigh.start, at: [0, 0])
+}

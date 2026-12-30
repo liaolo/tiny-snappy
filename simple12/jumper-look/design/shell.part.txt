@@ -1,0 +1,65 @@
+partdown 3
+part "Top shell" {
+  material "ABS"
+  color "#d2331f"
+  made by print(walls: 2, infill: 10)
+  // Low wedge with a sloping face, after KingKong Robotics' Jumper (Apache-2.0). Front toward -Y
+  sketch s0 on xz(76 mm) { outline = polygon([[27.20 mm, -22.00 mm], [34.00 mm, 14.00 mm], [31.00 mm, 43.00 mm], [-31.00 mm, 43.00 mm], [-34.00 mm, 14.00 mm], [-27.20 mm, -22.00 mm]], corner: [1 mm, 14 mm, 11 mm, 11 mm, 14 mm, 1 mm]) }
+  sketch s1 on xz(67 mm) { outline = polygon([[34.00 mm, -22.00 mm], [42.50 mm, 14.00 mm], [39.50 mm, 43.50 mm], [-39.50 mm, 43.50 mm], [-42.50 mm, 14.00 mm], [-34.00 mm, -22.00 mm]], corner: [1 mm, 14 mm, 11 mm, 11 mm, 14 mm, 1 mm]) }
+  sketch s2 on xz(59 mm) { outline = polygon([[39.20 mm, -22.00 mm], [49.00 mm, 14.00 mm], [46.00 mm, 43.50 mm], [-46.00 mm, 43.50 mm], [-49.00 mm, 14.00 mm], [-39.20 mm, -22.00 mm]], corner: [1 mm, 14 mm, 11 mm, 11 mm, 14 mm, 1 mm]) }
+  sketch s3 on xz(49 mm) { outline = polygon([[43.44 mm, -22.00 mm], [54.30 mm, 14.00 mm], [51.30 mm, 43.40 mm], [-51.30 mm, 43.40 mm], [-54.30 mm, 14.00 mm], [-43.44 mm, -22.00 mm]], corner: [1 mm, 14 mm, 11 mm, 11 mm, 14 mm, 1 mm]) }
+  sketch s4 on xz(36 mm) { outline = polygon([[46.24 mm, -22.00 mm], [57.80 mm, 14.00 mm], [54.80 mm, 43.00 mm], [-54.80 mm, 43.00 mm], [-57.80 mm, 14.00 mm], [-46.24 mm, -22.00 mm]], corner: [1 mm, 14 mm, 11 mm, 11 mm, 14 mm, 1 mm]) }
+  sketch s5 on xz(15 mm) { outline = polygon([[47.20 mm, -22.00 mm], [59.00 mm, 14.00 mm], [56.00 mm, 42.20 mm], [-56.00 mm, 42.20 mm], [-59.00 mm, 14.00 mm], [-47.20 mm, -22.00 mm]], corner: [1 mm, 14 mm, 11 mm, 11 mm, 14 mm, 1 mm]) }
+  sketch s6 on xz(-20 mm) { outline = polygon([[47.20 mm, -22.00 mm], [59.00 mm, 14.00 mm], [56.00 mm, 39.80 mm], [-56.00 mm, 39.80 mm], [-59.00 mm, 14.00 mm], [-47.20 mm, -22.00 mm]], corner: [1 mm, 14 mm, 11 mm, 11 mm, 14 mm, 1 mm]) }
+  sketch s7 on xz(-45 mm) { outline = polygon([[45.60 mm, -22.00 mm], [57.00 mm, 14.00 mm], [54.00 mm, 36.50 mm], [-54.00 mm, 36.50 mm], [-57.00 mm, 14.00 mm], [-45.60 mm, -22.00 mm]], corner: [1 mm, 14 mm, 11 mm, 11 mm, 14 mm, 1 mm]) }
+  sketch s8 on xz(-62 mm) { outline = polygon([[41.20 mm, -22.00 mm], [51.50 mm, 14.00 mm], [48.50 mm, 33.00 mm], [-48.50 mm, 33.00 mm], [-51.50 mm, 14.00 mm], [-41.20 mm, -22.00 mm]], corner: [1 mm, 14 mm, 11 mm, 11 mm, 14 mm, 1 mm]) }
+  sketch s9 on xz(-72 mm) { outline = polygon([[34.80 mm, -22.00 mm], [43.50 mm, 14.00 mm], [40.50 mm, 30.50 mm], [-40.50 mm, 30.50 mm], [-43.50 mm, 14.00 mm], [-34.80 mm, -22.00 mm]], corner: [1 mm, 14 mm, 11 mm, 11 mm, 14 mm, 1 mm]) }
+  sketch s10 on xz(-78.2 mm) { outline = polygon([[27.60 mm, -22.00 mm], [34.50 mm, 14.00 mm], [31.50 mm, 28.00 mm], [-31.50 mm, 28.00 mm], [-34.50 mm, 14.00 mm], [-27.60 mm, -22.00 mm]], corner: [1 mm, 14 mm, 11 mm, 11 mm, 14 mm, 1 mm]) }
+  dome = loft([s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10])
+  // The face leans back 30 degrees over an upright chin
+  sketch face_plan on yz { ahead = polygon([[-34.606 mm, 67.0 mm], [-66.3 mm, 12.104 mm], [-64.7 mm, -30 mm], [-160 mm, -30 mm], [-160 mm, 67.0 mm]]) }
+  face = cut(face_plan, both: true)
+  face_edge = fillet(edges(face, dome), 3 mm)
+  sketch trim_plan on xz { below = rect(240 mm, 40 mm, center: [0, -27.5 mm]) }
+  trim = cut(trim_plan, both: true)
+  hollow = shell(open: trim, wall: 1.2 mm)
+  // The black lower body starts below this wave
+  sketch wave_plan on yz { low = polygon([[-120 mm, 11 mm], [-58 mm, 11 mm], [-38 mm, 20 mm], [-27 mm, 20 mm], [-6 mm, 10 mm], [10 mm, 9.5 mm], [120 mm, 21.5 mm], [120 mm, -60 mm], [-120 mm, -60 mm]], corner: [0 mm, 10 mm, 8 mm, 8 mm, 12 mm, 20 mm, 0 mm, 0 mm, 0 mm]) }
+  wave = cut(wave_plan, both: true)
+  sketch tail_plan on xz(-62 mm) { tail = rect(52.6 mm, 27.7 mm, center: [0, 9.45 mm], corner: 4 mm)
+    notches = rect(17 mm, 4 mm, center: [0, 22.6 mm]) + rect(9 mm, 4 mm, center: [14 mm, -3.7 mm]) + rect(9 mm, 4 mm, center: [-14 mm, -3.7 mm])
+    outline = tail + notches }
+  tail = cut(tail_plan, depth: 30 mm)
+  // Posts for the six screws that come up through the bottom plate, each tied to the wall by a rib
+  sketch post_plan on xy(-2.4 mm) { posts = circle(d: 6.4 mm, center: [45.5 mm, -33 mm]) + circle(d: 6.4 mm, center: [42 mm, 12 mm]) + circle(d: 6.4 mm, center: [37 mm, 59 mm]) + circle(d: 6.4 mm, center: [-45.5 mm, -33 mm]) + circle(d: 6.4 mm, center: [-42 mm, 12 mm]) + circle(d: 6.4 mm, center: [-37 mm, 59 mm]) }
+  posts = extrude(post_plan, 28.4 mm)
+  sketch rib_plan on xy(21 mm) { ribs = rect(11.37 mm, 3 mm, center: [51.19 mm, -33 mm]) + rect(15.90 mm, 3 mm, center: [49.95 mm, 12 mm]) + rect(13.17 mm, 3 mm, center: [43.59 mm, 59 mm]) + rect(11.37 mm, 3 mm, center: [-51.19 mm, -33 mm]) + rect(15.90 mm, 3 mm, center: [-49.95 mm, 12 mm]) + rect(13.17 mm, 3 mm, center: [-43.59 mm, 59 mm]) }
+  ribs = extrude(rib_plan, 5 mm)
+  post_pilots = hole(posts.start, at: [[45.5 mm, -33 mm, -2.4 mm], [42 mm, 12 mm, -2.4 mm], [37 mm, 59 mm, -2.4 mm], [-45.5 mm, -33 mm, -2.4 mm], [-42 mm, 12 mm, -2.4 mm], [-37 mm, 59 mm, -2.4 mm]], d: 1.7 mm, depth: 9 mm)
+  frame face_middle = place(origin: [0, -57.700 mm, 27.000 mm], z: [0, -0.866025, 0.500000], x: [1, 0, 0])
+  frame face_ahead = place(origin: [0, -60.298 mm, 28.500 mm], z: [0, -0.866025, 0.500000], x: [1, 0, 0])
+  sketch visor_plan on face_ahead { opening = rect(72.5 mm, 28.5 mm, corner: 7.2 mm) }
+  visor_opening = cut(visor_plan, depth: 6 mm)
+  frame boss_at = place(origin: [0, -53.630 mm, 24.650 mm], z: [0, -0.866025, 0.500000], x: [1, 0, 0])
+  sketch boss_plan on boss_at { bosses = circle(d: 5.2 mm, center: [40.3 mm, 7 mm]) + circle(d: 5.2 mm, center: [40.3 mm, -7 mm]) + circle(d: 5.2 mm, center: [-40.3 mm, 7 mm]) + circle(d: 5.2 mm, center: [-40.3 mm, -7 mm]) }
+  bosses = extrude(boss_plan, 4.2 mm)
+  // Two slotted lugs under the roof hold the camera board's top edge
+  sketch lug_plan on xy(33.4 mm) { lugs = rect(7 mm, 4.4 mm, center: [-11.2 mm, -44.1 mm]) + rect(7 mm, 4.4 mm, center: [21.8 mm, -44.1 mm]) - (rect(9 mm, 1.9 mm, center: [-11.2 mm, -44.1 mm]) + rect(9 mm, 1.9 mm, center: [21.8 mm, -44.1 mm])) }
+  lugs = extrude(lug_plan, 9 mm)
+  // Speaker pocket under the roof, with a grille over it
+  frame speaker = place(origin: [0, 44 mm, 25.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sketch cup_plan_0 on speaker { cup = rect(43.2 mm, 23.2 mm, corner: 4 mm) - rect(40.6 mm, 20.6 mm, corner: 3 mm) - rect(60 mm, 40 mm, center: [0, 11.60 mm]) - rect(60 mm, 40 mm, center: [0, -32.00 mm]) }
+  speaker_cup_0 = extrude(cup_plan_0, 12.00 mm)
+  sketch cup_plan_1 on speaker { cup = rect(43.2 mm, 23.2 mm, corner: 4 mm) - rect(40.6 mm, 20.6 mm, corner: 3 mm) - rect(60 mm, 40 mm, center: [0, 15.00 mm]) - rect(60 mm, 40 mm, center: [0, -28.60 mm]) }
+  speaker_cup_1 = extrude(cup_plan_1, 11.45 mm)
+  sketch cup_plan_2 on speaker { cup = rect(43.2 mm, 23.2 mm, corner: 4 mm) - rect(40.6 mm, 20.6 mm, corner: 3 mm) - rect(60 mm, 40 mm, center: [0, 28.60 mm]) - rect(60 mm, 40 mm, center: [0, -15.00 mm]) }
+  speaker_cup_2 = extrude(cup_plan_2, 9.15 mm)
+  sketch cup_plan_3 on speaker { cup = rect(43.2 mm, 23.2 mm, corner: 4 mm) - rect(40.6 mm, 20.6 mm, corner: 3 mm) - rect(60 mm, 40 mm, center: [0, 32.00 mm]) - rect(60 mm, 40 mm, center: [0, -11.60 mm]) }
+  speaker_cup_3 = extrude(cup_plan_3, 8.45 mm)
+  sketch cup_side_plan on speaker { sides = rect(1.2 mm, 8 mm, center: [21.2 mm, 0]) + rect(1.2 mm, 8 mm, center: [-21.2 mm, 0]) }
+  cup_sides = extrude(cup_side_plan, 10.00 mm)
+  sketch grille_plan on xy(48 mm) { holes = move(circle(d: 1.8 mm) + repeat(circle(d: 1.8 mm), at: ring(d: 7.6 mm, count: 6)) + repeat(circle(d: 1.8 mm), at: ring(d: 15 mm, count: 12)), by: [0, 44 mm]) }
+  grille = cut(grille_plan, depth: 14 mm)
+  frame print_bed = place(origin: [0, 0, -2.4 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

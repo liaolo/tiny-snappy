@@ -1,0 +1,18 @@
+partdown 3
+part "Eye controller" {
+  material "Electronics" (density: 1800 kg/m3)
+  mass 8 g
+  color "#1f5fa8"
+  bought
+  designation "Waveshare ESP32-C3-Zero-M, pins already fitted, drawn with its jumper plugs on"
+  // Outline from Waveshare's drawing. rough: heights are estimates. The mass allows for the leads
+  sketch plan on xy { board = rect(23.5 mm, 18 mm, corner: 1 mm) }
+  board = extrude(plan, 1 mm)
+  sketch chip_plan on board.top { usb = rect(7.4 mm, 9 mm, center: [9.2 mm, 0])
+    chip = rect(5 mm, 5 mm, center: [-2 mm, 0]) }
+  usb = extrude(chip_plan, 3.2 mm)
+  sketch pin_plan on board.bottom { rows = rect(22.9 mm, 2.5 mm, center: [0, 7.6 mm]) + rect(22.9 mm, 2.5 mm, center: [0, -7.6 mm]) }
+  plugs = extrude(pin_plan, 16.5 mm)
+  color plugs "#17181a"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

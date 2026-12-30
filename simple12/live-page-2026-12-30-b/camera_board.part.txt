@@ -1,0 +1,29 @@
+partdown 3
+part "AI camera board DFR1154" {
+  material "Electronics" (density: 1800 kg/m3)
+  mass 26 g
+  color "#22252b"
+  bought
+  designation "DFRobot DFR1154 ESP32-S3 AI camera board, hardware V1.1, with its speaker and cable"
+  // Lies on xy with the camera toward -Z, x as seen from behind it. It stands upside down in the robot
+  // rough: outline and connector places from the maker's drawing, heights estimated from its photo
+  sketch plan on xy { board = rect(42 mm, 42 mm, corner: 3.5 mm) - repeat(circle(d: 3.2 mm), at: grid(center: [0, 0], count: [2, 2], step: [35 mm, 35 mm])) }
+  board = extrude(plan, 1.6 mm)
+  // Its own camera is unplugged. The longer ribbon goes into this socket
+  sketch socket_plan on board.bottom { cam_socket = rect(16.5 mm, 5 mm, center: [0, 8.4 mm]) }
+  cam_socket = extrude(socket_plan, 2.5 mm)
+  sketch terminal_plan on board.top { terminal = rect(7.4 mm, 7.6 mm, center: [-17.3 mm, -7.3 mm]) }
+  terminal = extrude(terminal_plan, 9.5 mm)
+  color terminal "#4fae62"
+  sketch plug_plan on board.top { usb = rect(9 mm, 7.4 mm, center: [-6.5 mm, -18 mm])
+    gravity = rect(12 mm, 7.6 mm, center: [6.5 mm, -17.2 mm]) }
+  sockets = extrude(plug_plan, 5.2 mm)
+  color sockets "#d9dadd"
+  sketch small_plan on board.top { chip = rect(7 mm, 7 mm, center: [0, 7 mm])
+    card = rect(15 mm, 11 mm, center: [-13.4 mm, 8 mm]) }
+  chips = extrude(small_plan, 1.6 mm)
+  sketch button_plan on board.top { b = rect(4.4 mm, 3.4 mm, center: [17.4 mm, -5.8 mm]) + rect(4.4 mm, 3.4 mm, center: [17.4 mm, -11.4 mm]) + rect(4 mm, 8 mm, center: [18.2 mm, 2.4 mm]) }
+  buttons = extrude(button_plan, 3 mm)
+  color buttons "#c9ccd1"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,44 @@
+
+24 starts 0.5 to 1.5 m away, in front of the marker, up to 50 degrees to the side, facing any way:
+  robot 11: help: I missed the dock several times, ended -104, -14 mm, -2.9 deg after 374 s
+  robot 20: help: it takes too long, ended -13, -626 mm, 81.4 deg after 636 s
+  docked within 15 mm and 10 degrees: 22 of 24; sat down 22; time median 179 s, longest 344 s (with the servos' rests)
+  worst errors when it sat: [11.3, 8.2, 2.9] (mm along, mm across, degrees); median [3.4, 2.9, 1.0]
+
+24 starts 0.5 to 1.5 m away, up to 75 degrees to the side, facing any way:
+  robot 0: help: I can't see the marker, ended 43, -685 mm, -80.2 deg after 44 s
+  robot 1: help: I can't see the marker, ended -118, -1275 mm, 24.3 deg after 43 s
+  robot 4: help: I can't see the marker, ended 48, -700 mm, -101.5 deg after 58 s
+  docked within 15 mm and 10 degrees: 21 of 24; sat down 21; time median 215 s, longest 465 s (with the servos' rests)
+  worst errors when it sat: [5.8, 8.3, 3.7] (mm along, mm across, degrees); median [2.8, 2.5, 1.0]
+== fresh starts, SEED=5000
+
+24 starts 0.5 to 1.5 m away, in front of the marker, up to 50 degrees to the side, facing any way:
+  robot 3: sit, ended -13, 7 mm, 1.0 deg after 115 s
+  robot 20: help: it takes too long, ended 62, -402 mm, -9.4 deg after 624 s
+  docked within 15 mm and 10 degrees: 22 of 24; sat down 23; time median 206 s, longest 482 s (with the servos' rests)
+  worst errors when it sat: [13.4, 9.5, 3.3] (mm along, mm across, degrees); median [2.5, 2.5, 1.0]
+
+24 starts 0.5 to 1.5 m away, up to 75 degrees to the side, facing any way:
+  robot 0: help: I can't see the marker, ended -186, -1089 mm, -38.2 deg after 43 s
+  robot 10: help: I can't see the marker, ended -387, -1046 mm, -127.3 deg after 267 s
+  robot 20: help: I can't see the marker, ended -339, 1062 mm, -25.2 deg after 132 s
+  docked within 15 mm and 10 degrees: 21 of 24; sat down 21; time median 175 s, longest 313 s (with the servos' rests)
+  worst errors when it sat: [7.8, 8.6, 2.4] (mm along, mm across, degrees); median [3.8, 2.7, 0.8]
+== fresh starts, SEED=9000
+
+24 starts 0.5 to 1.5 m away, in front of the marker, up to 50 degrees to the side, facing any way:
+  robot 20: help: it takes too long, ended 36, -782 mm, 144.1 deg after 654 s
+  docked within 15 mm and 10 degrees: 23 of 24; sat down 23; time median 197 s, longest 310 s (with the servos' rests)
+  worst errors when it sat: [7.3, 8.6, 4.9] (mm along, mm across, degrees); median [3.8, 3.7, 2.3]
+
+24 starts 0.5 to 1.5 m away, up to 75 degrees to the side, facing any way:
+  robot 0: help: I can't see the marker, ended -118, 1135 mm, -100.2 deg after 43 s
+  robot 5: help: it takes too long, ended -360, 909 mm, 118.2 deg after 621 s
+  robot 6: help: I can't see the marker, ended -52, -764 mm, -144.5 deg after 410 s
+  robot 11: help: I can't see the marker, ended -146, -1089 mm, 157.2 deg after 43 s
+  robot 13: help: I can't see the marker, ended -116, -854 mm, -145.1 deg after 167 s
+  robot 20: help: it takes too long, ended -50, -651 mm, 8.2 deg after 648 s
+  robot 22: help: I can't see the marker, ended -86, -1144 mm, -52.8 deg after 43 s
+  docked within 15 mm and 10 degrees: 17 of 24; sat down 17; time median 204 s, longest 359 s (with the servos' rests)
+  worst errors when it sat: [7.4, 10.5, 4.7] (mm along, mm across, degrees); median [3.6, 3.5, 1.3]

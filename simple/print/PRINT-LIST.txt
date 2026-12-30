@@ -1,0 +1,15 @@
+Tiny Snappy Simple, print plates
+Every part already lies the way it should print. 0.4 mm nozzle, 0.2 mm layers. Each plate fits a 180 mm bed.
+Set the walls and infill given here in your slicer: the files hold only the shapes.
+White plates are PLA, black plates are ABS. Never mix the two on one plate. For ABS keep the printer closed and a window open.
+Start with 01. If the servo is tight in the leg, print 02 at 100.5 %.
+The hips and lower legs are from the Sesame robot by Dorian Todd (github.com/dorianborian/sesame-robot), Apache License 2.0, shapes unchanged.
+Have someone qualified check the design before you use it.
+
+01-black-ABS-first-leg.3mf: leg L3. 2 walls, 10 %, 5 mm brim, no supports. Print this one first and try a servo in it.
+02-black-ABS-legs-and-face.3mf: leg L4, leg R3, leg R4, face plate. 2 walls, 10 %, 5 mm brim, no supports.
+03-white-PLA-hips-and-eyes.3mf: hip L1, hip L2, hip R1, hip R2, eyes. 2 walls, 10 %, no supports.
+04-white-PLA-claws.3mf: left claw, right claw. 4 walls, 30 %, no supports.
+05-white-PLA-tray.3mf: body tray. 2 walls, 10 %, no supports.
+06-white-PLA-deck.3mf: deck. 2 walls, 10 %, no supports.
+07-white-PLA-shell.3mf: crab shell. 2 walls, 10 %, 5 mm brim, tree supports on.

@@ -1,0 +1,17 @@
+partdown 3
+part "Eyes" {
+  material "PLA"
+  color "#8ff0f5"
+  made by print(walls: 2, infill: 10, supports: false)
+  // White plastic that glows: one light pushes into the back of each eye. Shown lit
+  // y = 0 is the back of the face plate
+  sketch bar_plan on xz { bar = slot(from: [-11 mm, 0], to: [11 mm, 0], width: 17 mm) - circle(d: 5.6 mm, center: [0, 2 mm]) }
+  bar = extrude(bar_plan, 1.4 mm, down: true)
+  sketch eye_plan on xz(2.6 mm) { outline = circle(d: 14.8 mm, center: [-11 mm, 0]) + circle(d: 14.8 mm, center: [11 mm, 0]) }
+  eyes = extrude(eye_plan, 8.2 mm, down: true)
+  dome = fillet(edges(eyes.front, eyes.sides), 1.2 mm)
+  // 5 mm light, 5.5 mm deep
+  lights = hole(eyes.back, at: [[-11 mm, 0], [11 mm, 0]], d: 5.2 mm, depth: 5.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -2.6 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

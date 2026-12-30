@@ -1,0 +1,7 @@
+grip grams falls | walk back side-left side-right mm/s | turn left right rad/s | walk servos: mean A, peak A | worst robot, any move A | hardest-worked servo, mean share
+ 0.3 633   0/360  | 51 (slowest 40) -39 44 -39 | 0.41 -0.54 | 3.3 4.2 | 5.8 rise | 1.00 wave
+ 0.4 633   0/360  | 52 (slowest 40) -39 44 -39 | 0.41 -0.54 | 3.3 4.3 | 5.8 up_forward | 1.00 wave
+ 0.6 633   0/360  | 52 (slowest 39) -39 44 -39 | 0.42 -0.54 | 3.4 4.5 | 6.1 up_forward | 1.00 wave
+ 0.9 633   0/360  | 52 (slowest 41) -38 43 -38 | 0.43 -0.54 | 3.6 4.8 | 6.5 up_forward | 1.00 wave
+ 0.3 675   0/360  | 51 (slowest 39) -39 44 -40 | 0.41 -0.54 | 3.4 4.3 | 6.1 rise | 1.00 wave
+ 0.4 675   0/360  | 52 (slowest 40) -40 44 -39 | 0.40 -0.54 | 3.4 4.4 | 6.3 rise | 1.00 wave

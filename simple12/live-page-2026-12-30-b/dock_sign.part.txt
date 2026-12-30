@@ -1,0 +1,17 @@
+partdown 3
+part "Dock sign" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#d2331f"
+  made by print(walls: 3, infill: 15, supports: false)
+  // Thick rounded sign with a wide foot. Printed lying on its back
+  sketch plan on xz(145 mm) { s = polygon([[24.00 mm, 120.00 mm], [27.14 mm, 119.84 mm], [30.24 mm, 119.34 mm], [33.27 mm, 118.53 mm], [36.20 mm, 117.41 mm], [39.00 mm, 115.98 mm], [41.63 mm, 114.27 mm], [44.07 mm, 112.29 mm], [46.29 mm, 110.07 mm], [48.27 mm, 107.63 mm], [49.98 mm, 105.00 mm], [51.41 mm, 102.20 mm], [52.53 mm, 99.27 mm], [53.34 mm, 96.24 mm], [53.84 mm, 93.14 mm], [54.00 mm, 90.00 mm], [54.00 mm, 61.10 mm], [54.12 mm, 57.24 mm], [54.46 mm, 53.44 mm], [55.04 mm, 49.75 mm], [55.83 mm, 46.23 mm], [56.83 mm, 42.92 mm], [58.02 mm, 39.88 mm], [59.39 mm, 37.15 mm], [60.91 mm, 34.76 mm], [62.56 mm, 32.77 mm], [64.33 mm, 31.18 mm], [66.17 mm, 30.03 mm], [68.07 mm, 29.33 mm], [70.00 mm, 29.10 mm], [-70.00 mm, 29.10 mm], [-68.07 mm, 29.33 mm], [-66.17 mm, 30.03 mm], [-64.33 mm, 31.18 mm], [-62.56 mm, 32.77 mm], [-60.91 mm, 34.76 mm], [-59.39 mm, 37.15 mm], [-58.02 mm, 39.88 mm], [-56.83 mm, 42.92 mm], [-55.83 mm, 46.23 mm], [-55.04 mm, 49.75 mm], [-54.46 mm, 53.44 mm], [-54.12 mm, 57.24 mm], [-54.00 mm, 61.10 mm], [-54.00 mm, 90.00 mm], [-53.84 mm, 93.14 mm], [-53.34 mm, 96.24 mm], [-52.53 mm, 99.27 mm], [-51.41 mm, 102.20 mm], [-49.98 mm, 105.00 mm], [-48.27 mm, 107.63 mm], [-46.29 mm, 110.07 mm], [-44.07 mm, 112.29 mm], [-41.63 mm, 114.27 mm], [-39.00 mm, 115.98 mm], [-36.20 mm, 117.41 mm], [-33.27 mm, 118.53 mm], [-30.24 mm, 119.34 mm], [-27.14 mm, 119.84 mm], [-24.00 mm, 120.00 mm]]) }
+  body = extrude(plan, 14 mm)
+  soft = fillet(edges(body.start), 4.5 mm)
+  sketch foot_plan on xz(149.2 mm) { foot = rect(88 mm, 20 mm, center: [0, 23.4 mm]) }
+  foot = extrude(foot_plan, 9.8 mm)
+  sketch recess_plan on xz(148.6 mm) { r = rect(84 mm, 84 mm, center: [0, 75.0 mm], corner: 18 mm) }
+  recess = cut(recess_plan, depth: 10 mm)
+  sketch pilot_plan on xy(23.4 mm) { p = circle(d: 1.7 mm, center: [34 mm, -154 mm]) + circle(d: 1.7 mm, center: [-34 mm, -154 mm]) }
+  pilots = cut(pilot_plan, depth: 10 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

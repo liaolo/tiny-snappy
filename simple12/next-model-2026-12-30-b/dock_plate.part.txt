@@ -1,0 +1,10 @@
+partdown 3
+part "Marker plate" {
+  material "ABS"
+  color "#1b1c1f"
+  made by print(walls: 2, infill: 15, supports: false, layer: 0.12 mm)
+  // Flat black plate that carries the printed marker
+  sketch plan on xz(147 mm) { plate = rect(83.6 mm, 83.6 mm, center: [0, 75.0 mm], corner: 17.8 mm) }
+  plate = extrude(plan, 1.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

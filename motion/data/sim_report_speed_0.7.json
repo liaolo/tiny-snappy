@@ -1,0 +1,137 @@
+{
+ "claws_up": {
+  "stayed_up": true,
+  "lowest_up_axis": 0.99,
+  "worst_lag_deg": 4,
+  "peak_torque_share": 0.76,
+  "share_at_full_torque": 0.0,
+  "highest_base_mm": 70,
+  "off_the_ground_s": 0.0
+ },
+ "claws_down": {
+  "stayed_up": true,
+  "lowest_up_axis": 0.99,
+  "worst_lag_deg": 4,
+  "peak_torque_share": 0.85,
+  "share_at_full_torque": 0.0,
+  "highest_base_mm": 70,
+  "off_the_ground_s": 0.0
+ },
+ "forward": {
+  "stayed_up": true,
+  "lowest_up_axis": 1.0,
+  "worst_lag_deg": 6,
+  "peak_torque_share": 1.0,
+  "share_at_full_torque": 0.01,
+  "forward_mm_s": 54,
+  "left_mm_s": -2,
+  "turn_rad_s": 0.0
+ },
+ "backward": {
+  "stayed_up": true,
+  "lowest_up_axis": 1.0,
+  "worst_lag_deg": 3,
+  "peak_torque_share": 0.6,
+  "share_at_full_torque": 0.0,
+  "forward_mm_s": -40,
+  "left_mm_s": 4,
+  "turn_rad_s": -0.02
+ },
+ "left": {
+  "stayed_up": true,
+  "lowest_up_axis": 1.0,
+  "worst_lag_deg": 4,
+  "peak_torque_share": 0.77,
+  "share_at_full_torque": 0.0,
+  "forward_mm_s": -5,
+  "left_mm_s": 2,
+  "turn_rad_s": 0.53
+ },
+ "right": {
+  "stayed_up": true,
+  "lowest_up_axis": 1.0,
+  "worst_lag_deg": 5,
+  "peak_torque_share": 0.94,
+  "share_at_full_torque": 0.0,
+  "forward_mm_s": -1,
+  "left_mm_s": 2,
+  "turn_rad_s": -0.56
+ },
+ "side_left": {
+  "stayed_up": true,
+  "lowest_up_axis": 1.0,
+  "worst_lag_deg": 11,
+  "peak_torque_share": 1.0,
+  "share_at_full_torque": 0.02,
+  "forward_mm_s": -5,
+  "left_mm_s": 45,
+  "turn_rad_s": 0.03
+ },
+ "side_right": {
+  "stayed_up": true,
+  "lowest_up_axis": 1.0,
+  "worst_lag_deg": 7,
+  "peak_torque_share": 1.0,
+  "share_at_full_torque": 0.02,
+  "forward_mm_s": 2,
+  "left_mm_s": -40,
+  "turn_rad_s": 0.0
+ },
+ "up_forward": {
+  "stayed_up": true,
+  "lowest_up_axis": 0.99,
+  "worst_lag_deg": 5,
+  "peak_torque_share": 1.0,
+  "share_at_full_torque": 0.04,
+  "forward_mm_s": 35,
+  "left_mm_s": 0,
+  "turn_rad_s": 0.01
+ },
+ "dance": {
+  "stayed_up": true,
+  "lowest_up_axis": 0.99,
+  "worst_lag_deg": 4,
+  "peak_torque_share": 0.83,
+  "share_at_full_torque": 0.0,
+  "forward_mm_s": 1,
+  "left_mm_s": -1,
+  "turn_rad_s": 0.0
+ },
+ "swing": {
+  "stayed_up": true,
+  "lowest_up_axis": 0.99,
+  "worst_lag_deg": 3,
+  "peak_torque_share": 0.51,
+  "share_at_full_torque": 0.0,
+  "forward_mm_s": 0,
+  "left_mm_s": 0,
+  "turn_rad_s": 0.0
+ },
+ "wave": {
+  "stayed_up": true,
+  "lowest_up_axis": 0.99,
+  "worst_lag_deg": 3,
+  "peak_torque_share": 0.51,
+  "share_at_full_torque": 0.0,
+  "highest_base_mm": 70,
+  "off_the_ground_s": 0.0
+ },
+ "salute": {
+  "stayed_up": true,
+  "lowest_up_axis": 1.0,
+  "worst_lag_deg": 2,
+  "peak_torque_share": 0.31,
+  "share_at_full_torque": 0.0,
+  "highest_base_mm": 66,
+  "off_the_ground_s": 0.0
+ },
+ "jump": {
+  "stayed_up": true,
+  "lowest_up_axis": 0.75,
+  "worst_lag_deg": 32,
+  "peak_torque_share": 1.0,
+  "share_at_full_torque": 0.14,
+  "highest_base_mm": 83,
+  "off_the_ground_s": 0.08
+ }
+}

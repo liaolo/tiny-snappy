@@ -1,0 +1,11 @@
+partdown 3
+part "Eye" {
+  material "Light" (density: 1 kg/m3)
+  color "#5fe9f7"
+  bought
+  designation ""
+  // Not a part to get: one of the two bars that the screen draws. Shown on the window; the real light sits about 3 mm behind it
+  sketch plan on xy { eye = rect(5.8 mm, 11.7 mm, corner: 0.8 mm) }
+  eye = extrude(plan, 0.05 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

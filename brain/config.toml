@@ -1,0 +1,45 @@
+# Everything you may want to change. The robot's character is in goal.txt.
+
+[ai]
+provider = "nvidia"          # "nvidia" (free trial) or "claude" (paid, optional)
+# NVIDIA: the first one that is still offered is used. Free models do get retired.
+nvidia_models = ["qwen/qwen4-35b-a3b", "nvidia/nemotron-3.5-super-vl-120b-a12b", "thinkingmachines/inkling-2-mini"]
+nvidia_tools = "auto"        # "auto", "native", or "json" for a model that can't call tools
+claude_model = "claude-haiku-5-5"      # or "claude-opus-5-6": cleverer, and about 30 times the price
+max_requests_a_minute = 10   # NVIDIA shows "up to 40"; it slows you down earlier when it is busy
+max_requests_a_day = 1500    # counted for every provider
+max_dollars_a_day = 1.00     # for paid providers. At this sum it stops asking until midnight
+timeout_s = 25
+
+[pictures]
+# NVIDIA's trial terms forbid personal data, and name faces. So:
+#   "no_faces"  a picture is sent only if no face is found in it (checked on this computer; it can miss one)
+#   "asked"     as no_faces, and only after you press p or ask it to look
+#   "never"     no pictures leave this computer
+#   "all"       every picture, faces too. Refused for NVIDIA
+send = "no_faces"
+width = 448                  # smaller = less detail leaves the house, and cheaper
+look_every_s = 12            # when nothing changes it looks less and less often, up to:
+look_at_most_every_s = 120
+change = 3                   # percent of the picture that must look different to count as "something changed". Higher = calmer
+
+[robot]
+kind = "simple8"             # "simple8": 8 servos, the DFRobot board. "simple12": 12 servos, simple12/firmware. "snappy18": 18 servos
+address = "tiny-snappy.local"
+# head = "tiny-snappy-head.local"     # only for the older build with two boards: take the # away
+
+[limits]
+moves_a_minute = 8
+walk_before_rest_s = 90      # after this much moving the servos cool down...
+rest_s = 60                  # ...for this long
+forward_s = 2.5              # about 13 cm, a little more than the part of the floor the camera may not see
+backward_s = 1               # it can't see behind itself
+
+[speech]
+on = true
+names = ["snappy", "snappi", "snapy", "סנאפי", "סנפי", "סנאפּי"]     # it answers to these
+stop_words = ["stop", "freeze", "halt", "עצור", "עצרי", "תעצור", "תעצרי", "סטופ"]
+languages = ["en", "he"]
+model = "large-v3-turbo"     # 1.6 GB, once. "small" is quicker but weak in Hebrew
+voices = { en = "Samantha", he = "Carmit" }      # the Mac's own voices
+keep_talking_s = 15          # after it was called by name it listens this long without the name

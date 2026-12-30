@@ -1,0 +1,15 @@
+partdown 3
+part "Servo horn" {
+  material "Nylon" (density: 1150 kg/m3)
+  mass 0.4 g
+  color "#e9e7e0"
+  bought
+  designation "Single-arm horn from the servo's bag, with its centre screw"
+  // rough: size from common MG90S bags. z = 0 at the servo's case bottom
+  sketch hub_plan on xy(27.4 mm) { outline = circle(d: 6.8 mm) }
+  hub = extrude(hub_plan, 3.6 mm)
+  sketch arm_plan on xy(28.3 mm) { outline = slot(from: [0, 0], to: [14 mm, 0], width: 5 mm, end_width: 3.6 mm) }
+  arm = extrude(arm_plan, 1.4 mm)
+  bore = hole(hub.bottom, at: [0, 0], d: 4.7 mm, depth: 2.4 mm)
+  frame shaft = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+Tiny Snappy print plates
+Every part already lies the way it should print. Do 01 first, then 02a, 02b, 03 and 04 and build that one leg, before the rest.
+0.4 mm nozzle, 0.2 mm layers. Each plate fits a 180 mm bed.
+Everything is ABS. Plates named main are all one colour (red now), plates named dark the other (black now). To change a colour, load another filament: the files stay the same. Bed 100 to 110 C, little or no part fan, closed printer if possible; on an open one use the draft shield and stay near it. Keep a window open.
+Filament shrinkage compensation X and Y: start at 0.5 % (some slicers want 99.5 % instead). Print 01, let it cool and measure its long bar: 80.0 mm, 79.9 to 80.1 is fine. For every 0.08 mm short, add 0.1 %. Do not scale the models as well.
+
+01-main-fit-test.3mf: 1 x fit test. 2 walls, 15 %, 5 mm brim, no supports.
+02a-main-first-coxa.3mf: 1 x coxa. 6 walls, 100 %, 5 mm brim, supports.
+02b-main-first-calf-lid.3mf: 1 x calf, 1 x lid. 2 walls, 15 %, 5 mm brim, supports for the calf only.
+03-dark-first-tray.3mf: 1 x tray. 2 walls, 15 %, 5 mm brim, no supports.
+04-dark-first-toe.3mf: 1 x toe. 6 walls, 100 %, 5 mm brim, no supports.
+05-main-coxas.3mf: 3 x coxa. 6 walls, 100 %, 5 mm brim, supports.
+06-main-calves-claws-lids.3mf: 3 x calf, 2 x claw, 3 x lid, 2 x palm lid. 2 walls, 15 %, 5 mm brim, supports for the calves and claws only.
+07-main-arms.3mf: 2 x arm. 6 walls, 100 %, 5 mm brim, supports from the bed only, never inside the hollow arm.
+08-main-shoulders.3mf: 1 x shoulder left, 1 x shoulder right. 6 walls, 100 %, 5 mm brim, supports.
+09-main-shell.3mf: 1 x shell. 2 walls, 10 %, 8 mm brim, supports inside. Most likely to split: keep it warm and out of drafts.
+10-dark-bottom-plate.3mf: 1 x bottom plate. 6 walls, 100 %, 8 mm brim, no supports. Must come out flat.
+11-dark-trays-visor.3mf: 3 x tray, 1 x visor. 2 walls, 15 %, 5 mm brim, no supports.
+12-dark-deck.3mf: 1 x deck. 2 walls, 15 %, 8 mm brim, no supports.
+13-dark-shelf-clamp.3mf: 1 x head shelf, 1 x camera clamp. 3 walls, 40 %, 5 mm brim, no supports.
+14-dark-toes-claw-tips.3mf: 3 x toe, 4 x claw tip. 6 walls, 100 %, 5 mm brim, no supports.

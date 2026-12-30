@@ -1,0 +1,74 @@
+{
+ "standing": {
+  "gap_mm": 20.8,
+  "between": "LM_J1 / LR_J1"
+ },
+ "rise": {
+  "gap_mm": 7.1,
+  "between": "LM_J1 / LF_J2"
+ },
+ "sit": {
+  "gap_mm": 7.1,
+  "between": "LM_J1 / LF_J2"
+ },
+ "claws_up": {
+  "gap_mm": 5.0,
+  "between": "RM_J1 / RF_J2"
+ },
+ "claws_down": {
+  "gap_mm": 5.0,
+  "between": "RM_J1 / RF_J2"
+ },
+ "forward": {
+  "gap_mm": 4.9,
+  "between": "RM_J1 / RF_J2"
+ },
+ "backward": {
+  "gap_mm": 0.9,
+  "between": "LM_J1 / LR_J1"
+ },
+ "left": {
+  "gap_mm": 4.4,
+  "between": "LM_J1 / LF_J2"
+ },
+ "right": {
+  "gap_mm": 1.6,
+  "between": "LM_J1 / LF_J2"
+ },
+ "side_left": {
+  "gap_mm": 5.4,
+  "between": "LF_J4 / RF_J4"
+ },
+ "side_right": {
+  "gap_mm": 12.8,
+  "between": "RM_J1 / RR_J2"
+ },
+ "up_forward": {
+  "gap_mm": 5.7,
+  "between": "LM_J1 / LF_J2"
+ },
+ "dance": {
+  "gap_mm": 5.7,
+  "between": "LM_J1 / LF_J2"
+ },
+ "swing": {
+  "gap_mm": 5.7,
+  "between": "LM_J1 / LF_J2"
+ },
+ "wave": {
+  "gap_mm": 5.0,
+  "between": "RM_J1 / RF_J2"
+ },
+ "salute": {
+  "gap_mm": 12.1,
+  "between": "RM_J1 / RF_J2"
+ },
+ "jump": {
+  "gap_mm": 0.2,
+  "between": "RM_J1 / RF_J2"
+ },
+ "get_up": {
+  "gap_mm": -6.3,
+  "between": "LM_J1 / LR_J2"
+ }
+}

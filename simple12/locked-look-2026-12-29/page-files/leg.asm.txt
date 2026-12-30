@@ -1,0 +1,17 @@
+partdown 3
+assembly "Leg set" {
+  param lift_home = 28 deg in -49..85 deg
+  use coxa = part("coxa.part")
+  use yaw_servo = part("servo.part")
+  joint yaw_mount = fixed(coxa.servo, yaw_servo.shaft, same_way: true)
+  use limb = part("limb.part")
+  joint lift = revolute(coxa.dist, limb.prox, same_way: true, limit: -10..85 deg, at: lift_home)
+  use lift_servo = part("servo.part")
+  joint lift_mount = fixed(limb.servo, lift_servo.shaft, same_way: true)
+  use lift_horn = part("horn.part")
+  joint lift_horn_seat = fixed(coxa.horn_seat, lift_horn.shaft, same_way: true)
+  use toe = part("toe.part")
+  joint toe_mount = fixed(limb.toe_seat, toe.seat, same_way: true)
+  use trim = part("leg_trim.part")
+  joint trim_mount = fixed(limb.trim, trim.seat, same_way: true)
+}

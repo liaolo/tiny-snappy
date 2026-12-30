@@ -1,0 +1,11 @@
+partdown 3
+part "Eye light" {
+  material "Electronics" (density: 1500 kg/m3)
+  mass 0.3 g
+  color "#e8f6f8"
+  bought
+  designation "5 mm LED with legs, white or blue"
+  sketch plan on xy { outline = circle(d: 5 mm) }
+  body = extrude(plan, 8.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,6 @@
+pillow
+numpy
+opencv-python-headless   # finds faces, on this computer
+faster-whisper           # speech to text, on this computer
+# anthropic              # only for provider = "claude"
+# pytest                 # only for the tests

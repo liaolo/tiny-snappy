@@ -1,0 +1,27 @@
+{
+ "source": "CAD version 1798496537-49bc, its FINAL lines, at 415 g with wires and screws",
+ "hip_x": 30.0,
+ "hip_y": 35.0,
+ "lift_out": 36.83,
+ "lift_side": 7.0,
+ "lift_z": 18.2,
+ "leg_length": 47.4,
+ "tip_radius": 5.0,
+ "tip_width": 9.5,
+ "body_box": [
+  90,
+  70,
+  60
+ ],
+ "body_com": [
+  9.4,
+  0,
+  25
+ ],
+ "grams": {
+  "body": 328,
+  "upper": 4.6,
+  "lower": 3.2,
+  "lift_servo": 13.4
+ }
+}

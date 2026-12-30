@@ -1,0 +1,10 @@
+partdown 3
+part "Printed marker" {
+  material "Paper" (density: 800 kg/m3)
+  color "#fafafa"
+  bought
+  designation "Paper print of AprilTag 36h11 number 7, black square 60 mm, with a 7.5 mm white border"
+  sketch plan on xy { card = rect(75 mm, 75 mm, corner: 12 mm) }
+  card = extrude(plan, 0.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

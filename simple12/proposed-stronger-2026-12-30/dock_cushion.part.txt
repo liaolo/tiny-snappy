@@ -1,0 +1,13 @@
+partdown 3
+part "Dock cushion" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#d2331f"
+  made by print(walls: 2, infill: 12, supports: false)
+  // The robot's shoulders stop against this
+  sketch c3 on xy(4.2 mm) { p = rect(48 mm, 15 mm, center: [0, -90.2 mm], corner: 7 mm) }
+  body = extrude(c3, 37.8 mm)
+  soft = fillet(edges(body.end), 5.5 mm)
+  sketch pilot_plan on xy(13.4 mm) { p = circle(d: 1.7 mm, center: [15 mm, -90.2 mm]) + circle(d: 1.7 mm, center: [-15 mm, -90.2 mm]) }
+  pilots = cut(pilot_plan, depth: 9.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

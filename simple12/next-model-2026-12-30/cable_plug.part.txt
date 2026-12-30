@@ -1,0 +1,12 @@
+partdown 3
+part "Power cable" {
+  material "Electronics" (density: 1200 kg/m3)
+  mass 9 g
+  color "#2a2c31"
+  bought
+  designation "USB-A plug to two bare wires, 5 V 3 A, about 20 cm"
+  // rough: the plug's grip with room for its cable to turn
+  sketch plan on xz { outline = rect(15 mm, 8 mm, corner: 2 mm) }
+  grip = extrude(plan, 20 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,33 @@
+partdown 3
+part "Belly block" {
+  material "ABS"
+  color "#1b1c1f"
+  made by print(walls: 3, infill: 15, supports: false, layer: 0.12 mm)
+  // Hangs between the hip motors, 7 mm above their undersides. The docked robot rests on it, so the motors can switch off.
+  // Its top (z = 0) screws to the bottom plate. Wires come up through its open top and the plate's window
+  param drop = 19.6 mm in 12..22 mm "Height"
+  sketch plan on xy(-drop) { p = rect(38 mm, 42 mm, center: [0, -13 mm], corner: 3 mm) }
+  block = extrude(plan, drop)
+  sketch room_plan on xy(0 mm) { room = rect(35.6 mm, 39.6 mm, center: [0, -13 mm], corner: 1.8 mm) }
+  room = cut(room_plan, depth: drop - 1.6 mm)
+  sketch post_plan on xy(-drop + 1 mm) { posts = circle(d: 6 mm, center: [15 mm, -30 mm]) + circle(d: 6 mm, center: [-15 mm, -30 mm]) + circle(d: 6 mm, center: [15 mm, -12 mm]) + circle(d: 6 mm, center: [-15 mm, -12 mm]) }
+  posts = extrude(post_plan, drop - 1 mm)
+  pilots = hole(posts.end, at: [[15 mm, -30 mm, 0], [-15 mm, -30 mm, 0], [15 mm, -12 mm, 0], [-15 mm, -12 mm, 0]], d: 1.7 mm, depth: 8 mm)
+  // Openings between the posts save weight. The four posts and the floor carry the robot
+  sketch side_open on yz(0) { o = rect(9 mm, drop - 8 mm, center: [-21 mm, -drop / 2 + 0.6 mm], corner: 3 mm) + rect(12 mm, drop - 8 mm, center: [-0.5 mm, -drop / 2 + 0.6 mm], corner: 3 mm) }
+  side_openings = cut(side_open, both: true)
+  sketch end_open on xz(0) { o = rect(20 mm, drop - 8 mm, center: [0, -drop / 2 + 0.6 mm], corner: 3 mm) }
+  end_openings = cut(end_open, both: true)
+  sketch strip_post_plan on xy(-drop + 1 mm) { p = circle(d: 6 mm, center: [-6 mm, -24 mm]) + circle(d: 6 mm, center: [-6 mm, -4 mm]) }
+  strip_posts = extrude(strip_post_plan, 5 mm)
+  strip_pilots = hole(strip_posts.end, at: [[-6 mm, -24 mm, -drop + 6 mm], [-6 mm, -4 mm, -drop + 6 mm]], d: 1.7 mm, depth: 4.8 mm)
+  // Two metal strips lie flush in the underside, and their ends fold up through these slots
+  sketch strip_plan on xy(-drop + 0.2 mm) { strips = rect(30.4 mm, 15.4 mm, center: [2 mm, -24 mm]) + rect(30.4 mm, 15.4 mm, center: [2 mm, -3 mm]) }
+  strip_pockets = cut(strip_plan, depth: 2 mm)
+  sketch slot_plan on xy(-drop + 4 mm) { s = rect(1.4 mm, 8.6 mm, center: [-12.6 mm, -24 mm]) + rect(1.4 mm, 8.6 mm, center: [-12.6 mm, -4 mm]) }
+  slots = cut(slot_plan, depth: 10 mm)
+  frame plus = place(origin: [2 mm, -24 mm, -drop], z: [0, 0, 1], x: [1, 0, 0])
+  frame minus = place(origin: [2 mm, -3 mm, -drop], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -13 mm, -drop], z: [0, 0, -1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

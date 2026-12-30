@@ -1,0 +1,501 @@
+{
+ "title": "Try it",
+ "about": "Tap a label to drive it. This is a live simulation",
+ "show": "world",
+ "format": "4.161",
+ "physics": 8,
+ "result": "simulated",
+ "place": {
+  "like": "desk",
+  "edge": "-900 mm"
+ },
+ "design": {
+  "finish": {
+   "visor": "gloss",
+   "shell": "gloss",
+   "eye_l": "glow",
+   "eye_r": "glow"
+  }
+ },
+ "props": {
+  "mug": {
+   "model": "mug",
+   "at": [
+    "190 mm",
+    "190 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "40 deg"
+   ]
+  },
+  "notes": {
+   "model": "sticky_note",
+   "at": [
+    "-210 mm",
+    "120 mm",
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    "15 deg"
+   ]
+  },
+  "key_fwd": {
+   "on": "design",
+   "at": [
+    "0 mm",
+    "-95 mm",
+    "25 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ball": "14 mm",
+     "ghost": true
+    }
+   ]
+  },
+  "key_back": {
+   "on": "design",
+   "at": [
+    "0 mm",
+    "85 mm",
+    "30 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ball": "14 mm",
+     "ghost": true
+    }
+   ]
+  },
+  "key_left": {
+   "on": "design",
+   "at": [
+    "120 mm",
+    "30 mm",
+    "30 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ball": "14 mm",
+     "ghost": true
+    }
+   ]
+  },
+  "key_right": {
+   "on": "design",
+   "at": [
+    "-120 mm",
+    "30 mm",
+    "30 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ball": "14 mm",
+     "ghost": true
+    }
+   ]
+  },
+  "key_wave": {
+   "on": "design",
+   "at": [
+    "110 mm",
+    "-70 mm",
+    "95 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ball": "14 mm",
+     "ghost": true
+    }
+   ]
+  },
+  "key_pinch": {
+   "on": "design",
+   "at": [
+    "-95 mm",
+    "-90 mm",
+    "70 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ball": "14 mm",
+     "ghost": true
+    }
+   ]
+  },
+  "key_sit": {
+   "on": "design",
+   "at": [
+    "0 mm",
+    "0 mm",
+    "125 mm"
+   ],
+   "opacity": 0,
+   "shapes": [
+    {
+     "ball": "14 mm",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "joints": {
+  "yaw_lm": {
+   "sound": "motor"
+  },
+  "leg_lm.lift": {
+   "sound": "motor"
+  },
+  "yaw_rm": {
+   "sound": "motor"
+  },
+  "leg_rm.lift": {
+   "sound": "motor"
+  },
+  "yaw_lr": {
+   "sound": "motor"
+  },
+  "leg_lr.lift": {
+   "sound": "motor"
+  },
+  "yaw_rr": {
+   "sound": "motor"
+  },
+  "leg_rr.lift": {
+   "sound": "motor"
+  },
+  "arm_l.roll": {
+   "sound": "motor"
+  },
+  "arm_r.roll": {
+   "sound": "motor"
+  },
+  "arm_l.claw": {
+   "sound": "motor"
+  },
+  "arm_r.claw": {
+   "sound": "motor"
+  }
+ },
+ "camera": {
+  "from": [
+   "-28 deg",
+   "12 deg"
+  ],
+  "at": [
+   "design",
+   0,
+   "-10 mm",
+   "60 mm"
+  ],
+  "span": "430 mm"
+ },
+ "electronics": {
+  "sensors": {
+   "t_fwd": {
+    "touch": "key_fwd"
+   },
+   "t_back": {
+    "touch": "key_back"
+   },
+   "t_left": {
+    "touch": "key_left"
+   },
+   "t_right": {
+    "touch": "key_right"
+   },
+   "t_wave": {
+    "touch": "key_wave"
+   },
+   "t_pinch": {
+    "touch": "key_pinch"
+   },
+   "t_sit": {
+    "touch": "key_sit"
+   }
+  },
+  "loop": {
+   "k_fwd": "rose(t_fwd > 0.001 N)",
+   "k_back": "rose(t_back > 0.001 N)",
+   "k_left": "rose(t_left > 0.001 N)",
+   "k_right": "rose(t_right > 0.001 N)",
+   "k_wave": "rose(t_wave > 0.001 N)",
+   "k_pinch": "rose(t_pinch > 0.001 N)",
+   "k_sit": "rose(t_sit > 0.001 N)",
+   "down": "if(k_sit, 1 - down, if(max(k_fwd, k_back, k_left, k_right) > 0, 0, down))",
+   "mode": "if(k_fwd, 1, if(k_back, 2, if(k_left, 3, if(k_right, 4, if(k_wave, 5, if(k_pinch, 6, if(k_sit, 0, if(done, 0, mode))))))))",
+   "walks": "(mode > 0.5) * (mode < 4.5)",
+   "want": "if(mode > 2.5, 3, mode)",
+   "ready": "(up > 0.99) * (cr > 0.99) * (cm > 0.99) * (ch > 0.99) * (sm < 0.01) * (sr < 0.01) * is(gait, want) * is(side, mode) * (settled > 0.99)",
+   "amp": "clamp(amp + if(walks * ready, 1, -1) * hz * dt / 1 s, 0, 1)",
+   "still": "amp < 0.001",
+   "side": "if(still * walks, mode, side)",
+   "gait": "if((still * walks * not(is(gait, want))), want, gait)",
+   "settled": "if((still * walks * not(is(gait, want))), 0, min(settled + dt / 0.8 s, 1))",
+   "busy": "if(walks * ready * not(max(k_fwd, k_back, k_left, k_right)), busy + dt / 1 s, 0)",
+   "hz": "if(gait > 2.5, 1.295, if(gait > 1.5, 1.477, 1.186))",
+   "phase": "if(still, 0, mod(phase + hz * dt / 1 s, 1))",
+   "up": "clamp(up + if(max(walks, max(cr, ch)) > 0, 1, -1) * dt / 1.2 s, 0, 1)",
+   "dn": "clamp(dn + if(max(down, max(sm, sr)) > 0, 1, -1) * dt / 0.9 s, 0, 1)",
+   "sm": "clamp(sm + if(down * (dn > 0.99) * (max(cr, max(cm, ch)) < 0.01), 1, -1) * dt / 0.9 s, 0, 1)",
+   "sr": "clamp(sr + if(down * (sm > 0.99), 1, if(sm < 0.01, -1, 0)) * dt / 0.9 s, 0, 1)",
+   "go": "walks * (up > 0.99) * (sr < 0.01) * (sm < 0.01)",
+   "cr": "clamp(cr + if(go, 1, if(still * not(walks), -1, 0)) * dt / 0.8 s, 0, 1)",
+   "cm": "clamp(cm + if(go, 1, if(still * not(walks) * (cr < 0.01), -1, 0)) * dt / 0.8 s, 0, 1)",
+   "ch": "clamp(ch + if(go, 1, if(still * not(walks) * (cm < 0.01), -1, 0)) * dt / 0.8 s, 0, 1)",
+   "s_up": "up * up * (3 - 2 * up)",
+   "s_sm": "sm * sm * (3 - 2 * sm)",
+   "s_sr": "sr * sr * (3 - 2 * sr)",
+   "s_cr": "cr * cr * (3 - 2 * cr)",
+   "s_cm": "cm * cm * (3 - 2 * cm)",
+   "s_ch": "ch * ch * (3 - 2 * ch)",
+   "p_mid": "if(time < 0.05 s, if(gait > 2.5, -17.18, if(gait > 1.5, -15.82, -12.05)), p_mid + clamp(if(gait > 2.5, -17.18, if(gait > 1.5, -15.82, -12.05)) - p_mid, -50 * dt / 1 s, 50 * dt / 1 s))",
+   "p_rear": "if(time < 0.05 s, if(gait > 2.5, 17.44, if(gait > 1.5, 15.9, 14.11)), p_rear + clamp(if(gait > 2.5, 17.44, if(gait > 1.5, 15.9, 14.11)) - p_rear, -50 * dt / 1 s, 50 * dt / 1 s))",
+   "p_lift": "if(time < 0.05 s, if(gait > 2.5, 32.4, if(gait > 1.5, 36.11, 46.89)), p_lift + clamp(if(gait > 2.5, 32.4, if(gait > 1.5, 36.11, 46.89)) - p_lift, -50 * dt / 1 s, 50 * dt / 1 s))",
+   "p_rearLift": "if(time < 0.05 s, if(gait > 2.5, -2.564, if(gait > 1.5, 2.091, 13.15)), p_rearLift + clamp(if(gait > 2.5, -2.564, if(gait > 1.5, 2.091, 13.15)) - p_rearLift, -50 * dt / 1 s, 50 * dt / 1 s))",
+   "p_reach": "if(gait > 2.5, 8.79, if(gait > 1.5, 10.18, 12.15))",
+   "p_height": "if(gait > 2.5, 15.62, if(gait > 1.5, 13.99, 15.22))",
+   "p_duty": "if(gait > 2.5, 0.521, if(gait > 1.5, 0.503, 0.5082))",
+   "p_rearHeight": "if(gait > 2.5, 0.6, if(gait > 1.5, 0.6, 0.6957))",
+   "s_amp": "amp * amp * (3 - 2 * amp)",
+   "dir_l": "if(is(side, 2) + is(side, 3) > 0, -1, 1)",
+   "dir_r": "if(is(side, 2) + is(side, 4) > 0, -1, 1)",
+   "f_a": "mod(phase + 0, 1)",
+   "u_a": "180 deg * max((f_a - p_duty) / (1 - p_duty), 0)",
+   "a_a": "s_amp * p_reach * if(f_a < p_duty, 1 - 2 * f_a / p_duty, -cos(u_a))",
+   "f_b": "mod(phase + 0.5, 1)",
+   "u_b": "180 deg * max((f_b - p_duty) / (1 - p_duty), 0)",
+   "a_b": "s_amp * p_reach * if(f_b < p_duty, 1 - 2 * f_b / p_duty, -cos(u_b))",
+   "since5": "if(is(mode, 5), since5 + dt / 1 s, 0)",
+   "since6": "if(is(mode, 6), since6 + dt / 1 s, 0)",
+   "arm": "if(s_up > 0, min((-75 - 85 * dn), -75 - 102 * s_up), (-75 - 85 * dn))",
+   "wv": "clamp(min(since5 / 1.2, (5.6 - since5) / 1.2), 0, 1)",
+   "wv_s": "wv * wv * (3 - 2 * wv)",
+   "wave": "if((since5 > 1.2) * (since5 < 4.4), -154 - 21 * cos((since5 - 1.2) * 450 deg), -175)",
+   "pn": "clamp(min(since6 / 0.7, (5.4 - since6) / 0.7), 0, 1)",
+   "pn_s": "pn * pn * (3 - 2 * pn)",
+   "arm_a": "arm + wv_s * (wave - arm) + pn_s * (-115 - arm)",
+   "arm_b": "arm + pn_s * (-115 - arm)",
+   "claw": "if((since6 > 0.7) * (since6 < 1.7), -24 + 24 * cos((since6 - 0.7) * 360 deg), if((since6 > 2.7) * (since6 < 3.7), -24 + 24 * cos((since6 - 2.7) * 360 deg), 0))",
+   "done": "max(walks * (busy > 5), max(is(mode, 5) * (since5 > 5.6), is(mode, 6) * (since6 > 5.4)))"
+  },
+  "outputs": [
+   {
+    "motor": "yaw_lm",
+    "to": "(-26 + s_ch * (p_mid - -26) - a_a * dir_l) * 1 deg",
+    "speed": "if(gait > 2.5, 441, if(gait > 1.5, 427, 254)) * 1 deg / 1 s",
+    "most": "0.177 N·m"
+   },
+   {
+    "motor": "leg_lm.lift",
+    "to": "(28 + s_cm * (p_lift - 28) + s_sm * 57 + s_amp * p_height * sin(u_a)) * 1 deg",
+    "speed": "if(gait > 2.5, 241, if(gait > 1.5, 247, 200)) * 1 deg / 1 s",
+    "most": "0.177 N·m"
+   },
+   {
+    "motor": "yaw_rm",
+    "to": "(-26 + s_ch * (p_mid - -26) - a_b * dir_r) * -1 deg",
+    "speed": "if(gait > 2.5, 441, if(gait > 1.5, 427, 254)) * 1 deg / 1 s",
+    "most": "0.177 N·m"
+   },
+   {
+    "motor": "leg_rm.lift",
+    "to": "(28 + s_cm * (p_lift - 28) + s_sm * 57 + s_amp * p_height * sin(u_b)) * 1 deg",
+    "speed": "if(gait > 2.5, 241, if(gait > 1.5, 247, 200)) * 1 deg / 1 s",
+    "most": "0.177 N·m"
+   },
+   {
+    "motor": "yaw_lr",
+    "to": "(25 + s_ch * (p_rear - 25) - a_b * dir_l) * 1 deg",
+    "speed": "if(gait > 2.5, 441, if(gait > 1.5, 427, 254)) * 1 deg / 1 s",
+    "most": "0.177 N·m"
+   },
+   {
+    "motor": "leg_lr.lift",
+    "to": "(28 + s_cr * (p_lift + p_rearLift - 28) + s_sr * 57 + s_amp * p_height * p_rearHeight * sin(u_b)) * 1 deg",
+    "speed": "if(gait > 2.5, 241, if(gait > 1.5, 247, 200)) * 1 deg / 1 s",
+    "most": "0.177 N·m"
+   },
+   {
+    "motor": "yaw_rr",
+    "to": "(25 + s_ch * (p_rear - 25) - a_a * dir_r) * -1 deg",
+    "speed": "if(gait > 2.5, 441, if(gait > 1.5, 427, 254)) * 1 deg / 1 s",
+    "most": "0.177 N·m"
+   },
+   {
+    "motor": "leg_rr.lift",
+    "to": "(28 + s_cr * (p_lift + p_rearLift - 28) + s_sr * 57 + s_amp * p_height * p_rearHeight * sin(u_a)) * 1 deg",
+    "speed": "if(gait > 2.5, 241, if(gait > 1.5, 247, 200)) * 1 deg / 1 s",
+    "most": "0.177 N·m"
+   },
+   {
+    "motor": "arm_l.roll",
+    "to": "arm_a * 1 deg",
+    "speed": "250 deg/s",
+    "most": "0.177 N·m"
+   },
+   {
+    "motor": "arm_r.roll",
+    "to": "-arm_b * 1 deg",
+    "speed": "250 deg/s",
+    "most": "0.177 N·m"
+   },
+   {
+    "motor": "arm_l.claw",
+    "to": "claw * 1 deg",
+    "speed": "300 deg/s",
+    "most": "0.177 N·m"
+   },
+   {
+    "motor": "arm_r.claw",
+    "to": "(if((since6 > 1.7) * (since6 < 2.7), -24 + 24 * cos((since6 - 1.7) * 360 deg), if((since6 > 3.7) * (since6 < 4.7), -24 + 24 * cos((since6 - 3.7) * 360 deg), 0))) * 1 deg",
+    "speed": "300 deg/s",
+    "most": "0.177 N·m"
+   }
+  ]
+ },
+ "scenes": [
+  {
+   "title": "Drive it",
+   "duration": "30 s",
+   "expect": [
+    "design stays upright"
+   ],
+   "inputs": [
+    "41 mm <= coxa.reach <= 44 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "0.2 s",
+     "push": [
+      "key_fwd",
+      0,
+      0,
+      0
+     ],
+     "force": [
+      0,
+      0,
+      "-0.02 N"
+     ],
+     "hand": false,
+     "button": "Walk forward"
+    },
+    {
+     "t": "7.5 s",
+     "for": "0.2 s",
+     "push": [
+      "key_back",
+      0,
+      0,
+      0
+     ],
+     "force": [
+      0,
+      0,
+      "-0.02 N"
+     ],
+     "hand": false,
+     "button": "Walk back"
+    },
+    {
+     "t": "13.5 s",
+     "for": "0.2 s",
+     "push": [
+      "key_left",
+      0,
+      0,
+      0
+     ],
+     "force": [
+      0,
+      0,
+      "-0.02 N"
+     ],
+     "hand": false,
+     "button": "Turn left"
+    },
+    {
+     "t": "18 s",
+     "for": "0.2 s",
+     "push": [
+      "key_right",
+      0,
+      0,
+      0
+     ],
+     "force": [
+      0,
+      0,
+      "-0.02 N"
+     ],
+     "hand": false,
+     "button": "Turn right"
+    },
+    {
+     "t": "22 s",
+     "for": "0.2 s",
+     "push": [
+      "key_sit",
+      0,
+      0,
+      0
+     ],
+     "force": [
+      0,
+      0,
+      "-0.02 N"
+     ],
+     "hand": false,
+     "button": "Sit or stand"
+    },
+    {
+     "t": "25 s",
+     "for": "0.2 s",
+     "push": [
+      "key_wave",
+      0,
+      0,
+      0
+     ],
+     "force": [
+      0,
+      0,
+      "-0.02 N"
+     ],
+     "hand": false,
+     "button": "Wave"
+    },
+    {
+     "t": "27.6 s",
+     "for": "0.2 s",
+     "push": [
+      "key_pinch",
+      0,
+      0,
+      0
+     ],
+     "force": [
+      0,
+      0,
+      "-0.02 N"
+     ],
+     "hand": false,
+     "button": "Pinch"
+    }
+   ]
+  }
+ ]
+}

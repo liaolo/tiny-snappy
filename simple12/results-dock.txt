@@ -1,0 +1,83 @@
+Design with belly block (dock2/project), simulation only, 29 December 2026. 24 varied robots, gaits-locked.json. Pad and contacts taken as rigid, contacts 2 mm above the 30 mm pad.
+
+606.1 g with 25 g of wires at the middle, centre of mass [ 2.07  0.27 62.3 ] claws down
+claws up [-0.75  0.19 67.87]
+
+606.1 g with 25 g of wires at the middle, centre of mass [ 2.07  0.27 62.3 ] claws down
+              falls  usual worst A over 3 A   for           speed (range)  sideways       veer  foot slides  feet lift, least   lift servo rms, usual/worst  peak   on the floor besides the toes
+forward         0/24   2.52    3.07     1/24  0.1s      39 (33 to 47) mm/s    6 mm/s  2.8 deg/s       7 mm/s       5.2, 2.6 mm      0.22 / 0.33 = 0.38 kg cm  1.00   
+backward        0/24   2.53    2.98     0/24  0.0s      38 (31 to 42) mm/s   10 mm/s  2.5 deg/s      21 mm/s       0.5, 0.4 mm      0.22 / 0.33 = 0.38 kg cm  0.80   
+turn left       0/24   2.53    3.02     1/24  0.0s        7 (7 to 7) deg/s                            6 mm/s       3.5, 1.3 mm      0.27 / 0.39 = 0.47 kg cm  0.99   
+turn right      0/24   2.60    3.24     3/24  0.2s        7 (7 to 7) deg/s                            6 mm/s       3.1, 1.0 mm      0.30 / 0.44 = 0.51 kg cm  1.00   
+slide left      0/24   2.59    3.15     1/24  0.0s      10 (9 to 11) deg/s                            9 mm/s       2.2, 1.2 mm      0.29 / 0.41 = 0.50 kg cm  1.00   
+slide right     0/24   2.64    3.16     1/24  0.2s      10 (9 to 11) deg/s                            9 mm/s       2.4, 0.9 mm      0.30 / 0.43 = 0.50 kg cm  0.99   
+stand           0/24   1.14    1.26     0/24  0.0s                                                                                  0.07 / 0.12 = 0.12 kg cm  0.16   
+claws up        0/24   1.45    1.54     0/24  0.0s                                                                                  0.07 / 0.12 = 0.12 kg cm  0.16   
+claws down      0/24   1.26    1.31     0/24  0.0s                                                                                  0.05 / 0.08 = 0.08 kg cm  0.11   
+sit             0/24   1.84    2.49     0/24  0.0s                                                                                  0.23 / 0.30 = 0.39 kg cm  0.86   
+get up          0/24   2.57    3.27     3/24  1.4s                                                                                  0.58 / 0.91 = 0.98 kg cm  1.00   
+pinch           0/24   1.40    1.52     0/24  0.0s                                                                                  0.08 / 0.13 = 0.13 kg cm  0.18   
+start-stop      0/24   2.67    3.33     2/24  0.1s                                                                                  0.26 / 0.39 = 0.44 kg cm  1.00   
+start-turn      0/24   2.56    3.12     2/24  0.1s                                                                                  0.29 / 0.43 = 0.48 kg cm  1.00   
+
+606.1 g with 25 g of wires at the middle, centre of mass [ 2.07  0.27 62.3 ] claws down
+height above the floor, mm, 24 robots: belly block lowest / typical robot's lowest / usual; hip motors lowest
+forward       32.5  33.3  34.1     20.1
+backward      35.0  35.7  36.3     26.9
+turn left     34.6  35.5  37.6     21.2
+turn right    34.7  35.5  37.5     22.0
+slide left    38.3  38.9  39.7     27.5
+slide right   38.0  38.6  39.7     27.4
+stand         39.7  40.1  40.1     32.3
+claws up      39.7  40.1  40.1     32.3
+claws down    39.8  40.1  40.2     32.3
+sit           28.0  29.0  31.0     20.5
+get up        28.5  29.4  34.5     20.8
+pinch         39.7  40.1  40.1     32.3
+start-stop    32.5  33.3  35.2     20.1
+start-turn    34.7  35.5  38.2     22.0
+
+606.1 g with 25 g of wires at the middle, centre of mass [ 2.07  0.27 62.3 ] claws down
+smallest gaps, mm, robots 0 2 9 12 21
+forward      2.0 body - right claw arm; 2.0 body - left claw arm; 2.8 right middle hip - right claw arm; 3.7 left middle hip - left claw arm | belly: 6.2 right middle hip; 6.2 left middle hip; 12.0 right rear hip; 12.0 left rear hip; 26.9 left claw arm; 26.9 right claw arm
+backward     2.0 body - left claw arm; 2.0 body - right claw arm; 2.7 right middle hip - right claw arm; 3.3 left middle hip - left claw arm | belly: 6.2 left middle hip; 6.2 right middle hip; 12.0 right rear hip; 12.0 left rear hip; 26.9 left claw arm; 26.9 right claw arm
+turn left    2.0 body - right claw arm; 2.0 body - left claw arm; 2.5 right middle hip - right claw arm; 3.1 left middle hip - left claw arm | belly: 6.2 right middle hip; 6.2 left middle hip; 12.2 right rear hip; 12.3 left rear hip; 26.9 left claw arm; 26.9 right claw arm
+turn right   2.0 body - right claw arm; 2.0 body - left claw arm; 2.5 right middle hip - right claw arm; 3.2 left middle hip - left claw arm | belly: 6.2 right middle hip; 6.2 left middle hip; 12.2 right rear hip; 12.3 left rear hip; 26.9 left claw arm; 26.9 right claw arm
+slide left   2.0 body - right claw arm; 2.0 body - left claw arm; 2.9 right middle hip - right claw arm; 3.6 left middle hip - left claw arm | belly: 6.2 left middle hip; 6.2 right middle hip; 12.2 right rear hip; 12.3 left rear hip; 26.9 left claw arm; 26.9 right claw arm
+slide right  2.0 body - right claw arm; 2.0 body - left claw arm; 2.9 right middle hip - right claw arm; 3.6 left middle hip - left claw arm | belly: 6.2 right middle hip; 6.2 left middle hip; 12.2 right rear hip; 12.3 left rear hip; 26.9 left claw arm; 26.9 right claw arm
+stand        2.0 body - right claw arm; 2.0 body - left claw arm; 4.5 right middle hip - right claw arm; 5.4 left middle hip - left claw arm | belly: 6.2 left middle hip; 6.2 right middle hip; 12.0 left rear hip; 12.0 right rear hip; 26.9 left claw arm; 26.9 right claw arm
+claws up     2.0 right middle hip - right claw arm; 2.0 body - right claw arm; 2.0 body - left claw arm; 2.8 body - left finger | belly: 6.2 left middle hip; 6.2 right middle hip; 12.0 left rear hip; 12.0 right rear hip; 26.9 left claw arm; 26.9 right claw arm
+claws down   2.0 body - right claw arm; 2.0 body - left claw arm; 2.0 right middle hip - right claw arm; 3.1 left middle hip - left claw arm | belly: 6.2 left middle hip; 6.2 right middle hip; 12.0 left rear hip; 12.0 right rear hip; 26.9 left claw arm; 26.9 right claw arm
+sit          1.8 right middle hip - right claw arm; 2.0 body - right claw arm; 2.0 body - left claw arm; 3.0 left middle hip - left claw arm | belly: 6.2 right middle hip; 6.2 left middle hip; 12.0 left rear hip; 12.0 right rear hip; 26.9 left claw arm; 26.9 right claw arm
+get up       2.0 body - right claw arm; 2.0 body - left claw arm; 2.1 right middle hip - right claw arm; 2.9 left middle hip - left claw arm | belly: 6.2 left middle hip; 6.2 right middle hip; 12.0 left rear hip; 12.0 right rear hip; 26.9 left claw arm; 26.9 right claw arm
+pinch        2.0 body - left claw arm; 2.0 body - right claw arm; 2.6 left finger - right finger; 4.1 right middle hip - right claw arm | belly: 6.2 left middle hip; 6.2 right middle hip; 12.0 left rear hip; 12.0 right rear hip; 26.9 left claw arm; 26.9 right claw arm
+start-stop   2.0 body - left claw arm; 2.0 body - right claw arm; 2.0 right middle hip - right claw arm; 2.7 left middle hip - left claw arm | belly: 6.2 left middle hip; 6.2 right middle hip; 12.0 right rear hip; 12.0 left rear hip; 26.9 right claw arm; 26.9 left claw arm
+start-turn   2.0 right middle hip - right claw arm; 2.0 body - left claw arm; 2.0 body - right claw arm; 2.8 left middle hip - left claw arm | belly: 6.2 right middle hip; 6.2 left middle hip; 12.0 right rear hip; 12.0 left rear hip; 26.9 right claw arm; 26.9 left claw arm
+
+606.1 g with 25 g of wires at the middle, centre of mass [ 2.07  0.27 62.3 ] claws down
+flat floor falls 0, level 0.98, travelled 210 mm (least 176), off line up to 29, peak 2.51/3.07 A; touched by: toes only
+ridge      falls 0, level 0.98, travelled 211 mm (least 178), off line up to 28, peak 2.79/3.28 A; touched by: toes only
+pad        falls 0, level 0.98, travelled 207 mm (least 97), off line up to 24, peak 2.79/3.88 A; touched by: leg_rr_yaw_servo in 18 robots (56% of the time at most), leg_lr_yaw_servo in 1 robots (1% of the time at most)
+pad 4      falls 0, level 0.98, travelled 209 mm (least 96), off line up to 26, peak 2.65/3.87 A; touched by: leg_rr_yaw_servo in 11 robots (54% of the time at most), leg_lr_yaw_servo in 1 robots (2% of the time at most)
+pad -4     falls 0, level 0.98, travelled 204 mm (least 94), off line up to 23, peak 3.14/3.96 A; touched by: leg_rr_yaw_servo in 22 robots (56% of the time at most), leg_rm_yaw_servo in 2 robots (3% of the time at most), leg_lr_yaw_servo in 1 robots (0% of the time at most)
+pad 8      falls 0, level 0.98, travelled 207 mm (least 103), off line up to 29, peak 2.63/3.84 A; touched by: leg_rr_yaw_servo in 3 robots (12% of the time at most), leg_lr_yaw_servo in 2 robots (60% of the time at most)
+pad -8     falls 0, level 0.98, travelled 106 mm (least 93), off line up to 29, peak 3.39/4.08 A; touched by: leg_rr_yaw_servo in 23 robots (67% of the time at most), leg_rm_yaw_servo in 9 robots (19% of the time at most), arm_r_forearm in 2 robots (1% of the time at most)
+
+606.1 g with 25 g of wires at the middle, centre of mass [ 2.07  0.27 62.3 ] claws down
+pad    0 mm to its left: worst peak 2.90 A, own sideways drift -1 to 10 mm, got 71 to 71 of 71 mm; touched by nothing but toes
+pad    3 mm to its left: worst peak 2.90 A, own sideways drift -1 to 10 mm, got 71 to 71 of 71 mm; touched by nothing but toes
+pad   -3 mm to its left: worst peak 2.90 A, own sideways drift -1 to 10 mm, got 71 to 71 of 71 mm; touched by nothing but toes
+pad    6 mm to its left: worst peak 2.90 A, own sideways drift -1 to 10 mm, got 71 to 71 of 71 mm; touched by nothing but toes
+pad   -6 mm to its left: worst peak 2.90 A, own sideways drift -1 to 10 mm, got 70 to 71 of 71 mm; touched by arm_r_forearm in 1, leg_rm_yaw_servo in 2
+pad    9 mm to its left: worst peak 2.90 A, own sideways drift -1 to 10 mm, got 71 to 71 of 71 mm; touched by arm_l_forearm in 2
+pad   -9 mm to its left: worst peak 2.85 A, own sideways drift -1 to 8 mm, got 68 to 73 of 71 mm; touched by arm_r_forearm in 6, leg_rm_yaw_servo in 13
+pad   12 mm to its left: worst peak 2.98 A, own sideways drift -0 to 10 mm, got 70 to 77 of 71 mm; touched by arm_l_forearm in 11, leg_lm_yaw_servo in 1
+pad  -12 mm to its left: worst peak 2.92 A, own sideways drift -1 to 5 mm, got 69 to 76 of 71 mm; touched by arm_r_forearm in 18, leg_rm_yaw_servo in 20
+sitting, thighs 60, flat floor: belly 28.2 to 29.7 mm up (middle 29.1), touching 0/24, lift rms 0.25/0.42, holding 1.42 A
+sitting, thighs 65, flat floor: belly 25.4 to 27.0 mm up (middle 26.4), touching 0/24, lift rms 0.31/0.47, holding 1.53 A
+sitting, thighs 70, flat floor: belly 22.3 to 24.2 mm up (middle 23.5), touching 0/24, lift rms 0.35/0.49, holding 1.63 A
+sitting, thighs 75, flat floor: belly 19.0 to 21.1 mm up (middle 20.3), touching 0/24, lift rms 0.41/0.58, holding 1.74 A
+sitting, thighs 60, on the pad: belly 30.6 to 31.7 mm up (middle 31.3), touching 24/24, lift rms 0.04/0.10, holding 0.98 A
+sitting, thighs 65, on the pad: belly 29.8 to 31.2 mm up (middle 30.7), touching 24/24, lift rms 0.05/0.11, holding 0.99 A
+sitting, thighs 70, on the pad: belly 29.0 to 30.6 mm up (middle 30.1), touching 24/24, lift rms 0.06/0.13, holding 0.99 A
+sitting, thighs 75, on the pad: belly 28.3 to 30.0 mm up (middle 29.4), touching 24/24, lift rms 0.06/0.13, holding 1.00 A

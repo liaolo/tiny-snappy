@@ -1,0 +1,11 @@
+partdown 3
+part "Weight lid" {
+  material "ABS"
+  color "#1b1c1f"
+  made by print(walls: 2, infill: 20, supports: false)
+  // Closes one weight pocket from below. Print two: the second is the same plate turned over
+  param side: count = 1 in -1..1 "Left or right pocket"
+  sketch plan on xy(2.2 mm) { lid = rect(72.1 mm, 28 mm, center: [side * 42.75 mm, -173 mm], corner: 1.5 mm) + rect(33.6 mm, 42.8 mm, center: [side * 62 mm, -165.6 mm], corner: 1.5 mm) + circle(d: 8 mm, center: [side * 22 mm, -157.5 mm]) + circle(d: 8 mm, center: [side * 81.5 mm, -168 mm]) - (circle(d: 2.3 mm, center: [side * 22 mm, -157.5 mm]) + circle(d: 2.3 mm, center: [side * 81.5 mm, -168 mm])) }
+  lid = extrude(plan, 1.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

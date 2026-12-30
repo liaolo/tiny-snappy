@@ -1,0 +1,21 @@
+partdown 3
+part "Micro servo MG90S, ears trimmed" {
+  material "Servo" (density: 1900 kg/m3)
+  mass 13.4 g
+  color "#2b2e35"
+  bought
+  designation "MG90S 180 deg micro servo, metal gears"
+  // Shaft on Z, case bottom at z = 0, far end toward +X.
+  // rough: common 9 g outline; clones differ by a few tenths, measure yours
+  sketch case_plan on xy { outline = rect(22.8 mm, 12.2 mm, center: [5.5 mm, 0], corner: 0.6 mm) }
+  case = extrude(case_plan, 22.7 mm)
+  // Both ears are snipped off flush with side cutters, leaving short stubs
+  sketch ear_plan on xy(15.9 mm) { outline = rect(23.2 mm, 11.8 mm, center: [5.5 mm, 0]) }
+  ears = extrude(ear_plan, 2.5 mm)
+  // Gear housing on top
+  sketch boss_plan on xy(22 mm) { outline = circle(d: 11.8 mm) + circle(d: 5.6 mm, center: [8 mm, 0]) }
+  gear_housing = extrude(boss_plan, 4.7 mm)
+  sketch spline_plan on xy(26 mm) { outline = circle(d: 4.7 mm) }
+  output_shaft = extrude(spline_plan, 3 mm)
+  frame shaft = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

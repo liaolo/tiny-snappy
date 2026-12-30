@@ -1,0 +1,474 @@
+{
+ "title": "Build it",
+ "about": "Print it, screw it, plug it together. No soldering",
+ "show": "build",
+ "format": "4.161",
+ "buy": [
+  {
+   "name": "PLA filament, white",
+   "note": "About 130 g with supports. Tray, deck, shell, eyes, claws and hips",
+   "count": 1
+  },
+  {
+   "name": "ABS filament, black",
+   "note": "About 20 g. The four lower legs and the face plate",
+   "count": 1
+  },
+  {
+   "name": "USB-A plug to two bare wires, 5 V power cable",
+   "note": "Thick wires (20 or 18 AWG), 20 to 30 cm, rated 3 A",
+   "count": 1
+  },
+  {
+   "name": "M2 x 5 mm self-tapping screws",
+   "note": "43 are needed. Take 50. The tiny horn screws come with the servos",
+   "count": 50
+  },
+  {
+   "name": "Jumper wires, socket to socket, 20 cm",
+   "note": "4 for the two eyes",
+   "count": 4
+  },
+  {
+   "name": "Jumper wires, socket to pin, 20 cm",
+   "note": "2 for the camera board's power",
+   "count": 2
+  },
+  {
+   "name": "PH2.0 4-pin plug to four single sockets, cable",
+   "note": "Only if the cable in the camera board's box does not end in single sockets",
+   "count": 1
+  },
+  {
+   "name": "5 mm lights, white or blue, with legs",
+   "note": "White, blue or pure green only. A red or yellow one keeps glowing",
+   "count": 2
+  },
+  {
+   "name": "Hook-and-loop strap, 10 to 12 mm wide, 25 cm",
+   "count": 1
+  },
+  {
+   "name": "Small cable ties",
+   "count": 4
+  }
+ ],
+ "tools": [
+  "Small Phillips screwdriver (PH0 or PH1)",
+  "Small flat screwdriver for the terminals",
+  "Side cutter for the supports"
+ ],
+ "making": [
+  {
+   "parts": [
+    "tray.part",
+    "deck.part",
+    "eyes.part",
+    "claw.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print these flat, with no supports",
+     "note": "White PLA, 0.2 mm layers, 2 walls, 10% infill. The claws get 4 walls and 30%.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "shell.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the shell with supports",
+     "note": "White PLA, standing as it sits on the robot, with tree supports and a 5 mm brim. The supports are on the inside, so the outside stays clean.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "hip_a.part",
+    "hip_b.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the four hips upside down",
+     "note": "White PLA, top plate on the bed, no supports.",
+     "do": "printer_3d"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "foot_a.part",
+    "foot_b.part",
+    "visor.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the black parts",
+     "note": "Black ABS, flat, no supports. Close the printer, use a brim, air the room.\nPrint one leg first and try a servo in it. If it is tight, print the rest at 100.5%.",
+     "do": "printer_3d"
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Test everything on the table first",
+   "note": "The camera board must be hardware V1.1. V1.0 cannot drive the servo board through this plug.\nLoad the firmware and power the camera board from its USB-C socket.\nCheck picture, sound and microphone.\nPlug one servo in and check that it turns.\nOnly then start building.",
+   "moves": [
+    {
+     "on": "tray",
+     "up": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Slide in the four hip servos",
+   "note": "From the side, shaft up and nearest the front or back edge.\nThe lead goes into the notch at the shaft end, turns under the servo and comes up in the gap in the middle of the side.\nTwo M2 x 5 mm screws each. Stop when they are snug.",
+   "moves": [
+    {
+     "add": "servo_l1",
+     "on": "tray",
+     "from": "+x",
+     "with": "screwdriver"
+    },
+    {
+     "add": "servo_r1",
+     "on": "tray",
+     "from": "-x",
+     "with": "screwdriver"
+    },
+    {
+     "add": "servo_l2",
+     "on": "tray",
+     "from": "+x",
+     "with": "screwdriver"
+    },
+    {
+     "add": "servo_r2",
+     "on": "tray",
+     "from": "-x",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Push a servo into each black leg",
+   "note": "Each leg has its name on it: L3, L4, R3, R4.\nPush the servo in from the side with the screw holes, shaft at the top end.\nTwo M2 x 5 mm screws each.",
+   "moves": [
+    {
+     "add": "servo_l3",
+     "on": "foot_l3",
+     "from": [
+      0.7071,
+      0.7071,
+      0
+     ]
+    },
+    {
+     "add": "servo_l4",
+     "on": "foot_l4",
+     "from": [
+      0.7071,
+      -0.7071,
+      0
+     ]
+    },
+    {
+     "add": "servo_r3",
+     "on": "foot_r3",
+     "from": [
+      -0.7071,
+      0.7071,
+      0
+     ]
+    },
+    {
+     "add": "servo_r4",
+     "on": "foot_r4",
+     "from": [
+      -0.7071,
+      -0.7071,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Screw a horn into each hip part",
+   "note": "Use the one-armed horns from the servo bags. Two in each hip: one under the top plate, one in the side plate.\nThe round hub goes into the deep pocket. One M2 x 5 mm screw through the outer hole holds the arm.",
+   "moves": [
+    {
+     "add": "horn_l1",
+     "on": "hip_l1",
+     "from": "-z"
+    },
+    {
+     "add": "horn_l3",
+     "on": "hip_l1",
+     "from": [
+      -0.7071,
+      -0.7071,
+      0
+     ]
+    },
+    {
+     "add": "horn_l2",
+     "on": "hip_l2",
+     "from": "-z"
+    },
+    {
+     "add": "horn_l4",
+     "on": "hip_l2",
+     "from": [
+      -0.7071,
+      0.7071,
+      0
+     ]
+    },
+    {
+     "add": "horn_r1",
+     "on": "hip_r1",
+     "from": "-z"
+    },
+    {
+     "add": "horn_r3",
+     "on": "hip_r1",
+     "from": [
+      0.7071,
+      -0.7071,
+      0
+     ]
+    },
+    {
+     "add": "horn_r2",
+     "on": "hip_r2",
+     "from": "-z"
+    },
+    {
+     "add": "horn_r4",
+     "on": "hip_r2",
+     "from": [
+      0.7071,
+      0.7071,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fit the servo board on the deck",
+   "note": "The long row of servo pins faces the right side of the robot, the screw terminal the left.\nFour M2 x 5 mm screws.",
+   "moves": [
+    {
+     "add": "servo_board",
+     "on": "deck",
+     "from": "+z",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Tie the speaker on",
+   "note": "Cone to the front. Two cable ties through the slots, snug and not tight.",
+   "moves": [
+    {
+     "add": "speaker",
+     "on": "deck",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Screw the deck on",
+   "note": "Lead every hip servo cable up through the side gaps first.\nFour M2 x 5 mm screws at the corners.",
+   "moves": [
+    {
+     "add": "deck",
+     "on": "tray",
+     "from": "+z",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Screw the eyes to the black plate",
+   "note": "One M2 x 5 mm screw in the middle, from behind.\nPush one 5 mm light into the back of each eye. Bend its legs gently to the side.",
+   "moves": [
+    {
+     "add": "eyes",
+     "on": "visor",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Screw the camera board on UPSIDE DOWN",
+   "note": "Peel the film off the lens. Turn the board so that its USB-C socket points UP to the eyes.\nThe lens looks through the round hole, the microphone sits behind the small slot.\nFour M2 x 5 mm screws.",
+   "moves": [
+    {
+     "add": "camera_board",
+     "on": "visor",
+     "from": "+y",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Slide the face into its grooves",
+   "note": "Straight down from above, until it stands on the floor.",
+   "moves": [
+    {
+     "add": "visor",
+     "on": "tray",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Plug the wires in, with the power bank out",
+   "note": "No soldering. Follow this list and tick each line off:\nChannel 0 R1, 1 R2, 2 L1, 3 L2, 4 R4, 5 R3, 6 L3, 7 L4. Brown wire to GND, orange to PWM.\nCamera plug: 43 to SDA, 44 to SCL, GND to GND, 3V3 to VCC. Leave V+ and OE on that row empty.\nCamera power: channel 15 V+ to the screw marked +, channel 15 GND to the screw marked -.\nEyes: channels 8 and 9, long leg to V+, short leg to PWM.\nSpeaker into SPK.\nPower cable: red to V+ and black to GND in the blue screw terminal. Tug each wire.",
+   "show": [
+    "servo_board",
+    "camera_board"
+   ]
+  },
+  {
+   "title": "Check the power wires twice",
+   "note": "Red to +, black to -, at both screw terminals. Swapped wires can ruin the boards.\nNo loose copper strand may touch the next screw.",
+   "show": [
+    "servo_board",
+    "camera_board"
+   ]
+  },
+  {
+   "title": "Slide the power bank in and strap it",
+   "note": "Sockets to the back. Pad a thinner bank with foam.\nPass the hook-and-loop strap through both side slots and across the bank's end.\nTo charge: open the strap, pull the bank out, charge it, slide it back.",
+   "moves": [
+    {
+     "add": "bank",
+     "on": "tray",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Centre all the servos",
+   "note": "Lay the robot on a box with no legs on. Plug the bank in and use \"Centre all servos\" in the app.\nLeave the power on for the next step. Keep fingers away from the horns.",
+   "show": [
+    "servo_l1",
+    "servo_r1",
+    "servo_l2",
+    "servo_r2"
+   ]
+  },
+  {
+   "title": "Put the legs on in the right pose",
+   "note": "Push each black leg on its hip so that it leans 45 degrees out from straight down.\nPush each hip on its servo so that it points 45 degrees out: front legs forward, back legs backward.\nIf the splines do not match, take the nearest tooth. The app trims the rest.\nThen fix every horn with the small screw from the servo bag. Switch off.",
+   "moves": [
+    {
+     "add": "foot_l3",
+     "on": "hip_l1",
+     "from": [
+      -0.7071,
+      -0.7071,
+      0
+     ]
+    },
+    {
+     "add": "foot_l4",
+     "on": "hip_l2",
+     "from": [
+      -0.7071,
+      0.7071,
+      0
+     ]
+    },
+    {
+     "add": "foot_r3",
+     "on": "hip_r1",
+     "from": [
+      0.7071,
+      -0.7071,
+      0
+     ]
+    },
+    {
+     "add": "foot_r4",
+     "on": "hip_r2",
+     "from": [
+      0.7071,
+      0.7071,
+      0
+     ]
+    },
+    {
+     "add": "hip_l1",
+     "on": "tray",
+     "from": "+z"
+    },
+    {
+     "add": "hip_l2",
+     "on": "tray",
+     "from": "+z"
+    },
+    {
+     "add": "hip_r1",
+     "on": "tray",
+     "from": "+z"
+    },
+    {
+     "add": "hip_r2",
+     "on": "tray",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Screw the claws into the shell",
+   "note": "Push each claw in all the way. The curved, longer pincer goes on the inside.\nOne M2 x 5 mm screw from below holds each.",
+   "moves": [
+    {
+     "add": "claw_l",
+     "on": "shell",
+     "from": "-y"
+    },
+    {
+     "add": "claw_r",
+     "on": "shell",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Put the shell on",
+   "note": "Tuck the wires in so that none hangs over a hip. Lower the shell straight down over the face.\nFour M2 x 5 mm screws: two at the back, one at each side of the face.\nLead the power cable out at the back.\nTo load new firmware later, take the shell off again: the camera board's USB-C, BOOT and RESET are under it.",
+   "moves": [
+    {
+     "add": "shell",
+     "on": "tray",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "First walk",
+   "note": "Put it on the floor, not on a table edge.\nMove one leg at a time in the app before you let it walk.\nIf a servo hums or gets hot, switch off and look for something that jams."
+  }
+ ]
+}

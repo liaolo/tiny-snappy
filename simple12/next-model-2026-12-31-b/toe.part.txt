@@ -1,0 +1,12 @@
+partdown 3
+part "Toe cap" {
+  material "PLA"
+  color "#e4e4e0"
+  made by print(walls: 4, infill: 60, supports: false, layer: 0.12 mm)
+  // Rounded pale cap, pushed onto the leg's ABS stub, which carries the weight
+  sketch side_view on xz { half = path([0, 0], line([6.3 mm, 0]), line([6 mm, 5 mm]), arc([0, 11 mm], radius: 6 mm, way: ccw)) }
+  tip = revolve(side_view, axis: y)
+  socket = hole(tip.bottom, at: [0, 0], d: 9.2 mm, depth: 5.6 mm)
+  frame print_bed = place(tip.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

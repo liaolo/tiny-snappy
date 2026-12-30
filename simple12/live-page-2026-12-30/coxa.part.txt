@@ -1,0 +1,73 @@
+partdown 3
+part "Coxa" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#d2331f"
+  made by print(walls: 3, infill: 25)
+  // Servo and horn sizes are set once, in the limb tray
+  use tray = part("limb_tray.part")
+  param reach = 42.5 mm in 37..46 mm "Yaw to hip lift"
+  param drop = 14.6 mm in 13..20 mm "Hip lift below the body"
+  param arm_r = 8.5 mm in 8..11 mm "Yoke end radius"
+  // Deck under the body; the yaw servo hangs from it by its ears
+  sketch deck_plan on xy(-0.4 mm) {
+    deck = rect(40 mm, 16.8 mm, center: [8.4 mm, 0], corner: 5 mm)
+    wide = polygon([[8 mm, -8.4 mm], [19.5 mm, -18.35 mm], [28.4 mm, -18.35 mm], [28.4 mm, 18.35 mm], [19.5 mm, 18.35 mm], [8 mm, 8.4 mm]])
+    outline = deck + wide
+  }
+  deck = extrude(deck_plan, 3.9 mm, down: true)
+  sketch block_plan on xy(-0.4 mm) { block = rect(37 mm, 16.8 mm, center: [6.9 mm, 0], corner: 5 mm) }
+  block = extrude(block_plan, 8.2 mm, down: true)
+  // Cross wall that carries both yoke arms
+  sketch wall_plan on yz(22.8 mm) { wall = rect(36.7 mm, 20 mm, center: [0, -10.4 mm]) }
+  wall = extrude(wall_plan, 5.6 mm)
+  // Two pockets in the cross wall save weight where it carries little
+  // One side slopes, so that it prints without sagging
+  sketch relief_plan on xy(-6.35 mm) { relief = polygon([[24.4 mm, 5 mm], [24.4 mm, 10.6 mm], [29 mm, 10.6 mm], [29 mm, 0.4 mm]]) + polygon([[24.4 mm, -6.6 mm], [24.4 mm, -1 mm], [29 mm, -1 mm], [29 mm, -11.2 mm]]) }
+  relief = cut(relief_plan, depth: 10.5 mm)
+  sketch arm_plan on xz(14.75 mm) {
+    hip_end = circle(r: arm_r, center: [reach, -drop])
+    root = polygon([[22.8 mm, -0.4 mm], [31 mm, -0.4 mm], [reach + 4.3 mm, -drop + 7.3 mm], [reach, -drop], [reach - 0.3 mm, -drop - arm_r], [22.8 mm, -20.4 mm]])
+    outline = hip_end + root
+  }
+  horn_arm = extrude(arm_plan, 3.6 mm)
+  sketch rear_plan on xz(-18.35 mm) {
+    hip_end = circle(r: arm_r, center: [reach, -drop])
+    root = polygon([[22.8 mm, -0.4 mm], [31 mm, -0.4 mm], [reach + 4.3 mm, -drop + 7.3 mm], [reach, -drop], [reach - 0.3 mm, -drop - arm_r], [22.8 mm, -20.4 mm]])
+    outline = hip_end + root
+  }
+  rear_arm = extrude(rear_plan, 2.8 mm)
+  // Raised ring that rubs on the body plate, so the servo shaft isn't bent by the leg's weight
+  sketch ring_plan on xy(-0.5 mm) {
+    ring = circle(r: 10.5 mm) & rect(40 mm, 16.8 mm) - circle(r: 7.2 mm)
+    // Wide pads on the outer side take a landing
+    pads = rect(5 mm, 6.2 mm, center: [9 mm, 7 mm], corner: 1 mm) + rect(5 mm, 6.2 mm, center: [9 mm, -7 mm], corner: 1 mm)
+    // The pads stop at the deck's edge, so no thin corner hangs over it
+    on_deck = rect(40 mm, 16.7 mm, center: [8.4 mm, 0]) + polygon([[8.1 mm, -8.3 mm], [19.5 mm, -18.2 mm], [19.5 mm, 18.2 mm], [8.1 mm, 8.3 mm]])
+    outline = ring + (pads & on_deck) - rect(7 mm, 7.4 mm, center: [9.5 mm, 0])
+  }
+  thrust_ring = extrude(ring_plan, 0.4 mm)
+  // Room for the servo's case, up to its gear housing
+  sketch case_plan on xy(-4.3 mm) { case = rect(23.1 mm + 2 * (tray.fit - 0.1 mm), 12.5 mm + 2 * (tray.fit - 0.1 mm), center: [5.5 mm, 0]) }
+  case_room = cut(case_plan, depth: 6 mm)
+  sketch gear_plan on xy { gears = circle(d: 12.3 mm) + circle(d: 6.2 mm, center: [8 mm, 0]) + rect(1.8 mm, 5.2 mm, center: [5.8 mm, 0]) }
+  gear_room = cut(gear_plan, depth: 5 mm)
+  // M2 screws come up through the servo's ears
+  ear_pilots = hole(block.bottom, at: [[-8.25 mm, 0, 0], [19.25 mm, 0, 0]], d: 1.7 mm, depth: 7 mm)
+  // Horn pocket, open on the outside
+  sketch hub_plan on xz(18.35 mm) { hub = circle(d: 7.5 mm, center: [reach, -drop]) }
+  hub_hole = cut(hub_plan, depth: 4 mm)
+  sketch horn_plan on xz(18.35 mm) { horn = slot(from: [reach, -drop], to: [reach - 12 mm, -drop], width: tray.horn_wide, end_width: tray.horn_tip) }
+  horn_pocket = cut(horn_plan, depth: tray.horn_deep)
+  // Pin that the leg turns on; the leg slides onto it from outside
+  sketch pin_plan on xz(-15.6 mm) { pin = circle(d: 5 mm, center: [reach, -drop]) }
+  pin = extrude(pin_plan, 2.6 mm)
+  // Way in for the servo's shaft, from the arm's free end; the horn's hub then locks it
+  sketch way_plan on xz(18.35 mm) { way = polygon([[reach, -drop - 2.6 mm], [reach + 6.6 mm, -drop - 2.6 mm], [reach + 9 mm, -drop - 5 mm], [reach + 12 mm, -drop - 5 mm], [reach + 12 mm, -drop + 5 mm], [reach + 9 mm, -drop + 5 mm], [reach + 6.6 mm, -drop + 2.6 mm], [reach, -drop + 2.6 mm]]) }
+  shaft_way = cut(way_plan, depth: 4 mm)
+  frame yaw = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame servo = place(origin: [0, 0, -27 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame dist = place(origin: [reach, 0, -drop], z: [0, -1, 0], x: [1, 0, 0])
+  frame horn_seat = place(origin: [reach, 12.35 mm, -drop], z: [0, -1, 0], x: [-1, 0, 0])
+  frame pivot = place(origin: [reach, 18.35 mm, -drop], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(rear_arm.start, at: [0, 0])
+}

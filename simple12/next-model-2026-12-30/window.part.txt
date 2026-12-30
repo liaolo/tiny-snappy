@@ -1,0 +1,18 @@
+partdown 3
+part "Window sheet" {
+  material "PET" (density: 1380 kg/m3)
+  color "#050608"
+  bought
+  designation "Clear plastic sheet 0.5 mm (from packaging will do), cut to 72 x 28.6 mm with 6.3 mm corners, dark window film on its back"
+  // Bends to the face by hand. One smooth dark window; the screen shines through it
+  frame side_view = place(origin: [0, 2.6731 mm, -66.2394 mm], z: [1, 0, 0], x: [0, 0.406737, -0.913545])
+  sketch plan on xy(-9 mm) { sheet = rect(72.0 mm, 28.6 mm, center: [0, 4.2 mm], corner: 6.3 mm) }
+  sheet = extrude(plan, 14 mm)
+  sketch front_curve on side_view { inside = polygon([[-67.149 mm, -40.000 mm], [-67.099 mm, 12.150 mm], [-43.297 mm, 65.610 mm], [183.400 mm, 65.610 mm], [183.400 mm, -40.000 mm]], corner: [0 mm, 8.00 mm, 0 mm, 0 mm, 0 mm]) }
+  front_face = cut(front_curve, axis: y, at: 183.400 mm, outside: true)
+  sketch back_curve on side_view { inside = polygon([[-66.649 mm, -40.000 mm], [-66.599 mm, 12.043 mm], [-42.840 mm, 65.406 mm], [183.400 mm, 65.406 mm], [183.400 mm, -40.000 mm]], corner: [0 mm, 7.50 mm, 0 mm, 0 mm, 0 mm]) }
+  back_face = cut(back_curve, axis: y, at: 183.400 mm)
+  frame eye_l = place(origin: [21.5 mm, 4.2 mm, -0.8335 mm], z: [0.079912, 0, 0.996802], x: [0.996802, 0, -0.079912])
+  frame eye_r = place(origin: [-21.5 mm, 4.2 mm, -0.8335 mm], z: [-0.079912, 0, 0.996802], x: [0.996802, 0, 0.079912])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

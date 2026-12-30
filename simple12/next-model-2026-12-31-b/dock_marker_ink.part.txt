@@ -1,0 +1,11 @@
+partdown 3
+part "Marker pattern" {
+  material "Paper" (density: 800 kg/m3)
+  color "#101114"
+  bought
+  designation ""
+  // AprilTag 36h11 number 7, from its makers' picture. Upright as the robot's camera sees it
+  sketch black_plan on xy(0.2 mm) { p = rect(60.0 mm, 7.5 mm, center: [0.0 mm, 26.25 mm]) + rect(30.0 mm, 7.5 mm, center: [-15.0 mm, 18.75 mm]) + rect(22.5 mm, 7.5 mm, center: [18.75 mm, 18.75 mm]) + rect(30.0 mm, 7.5 mm, center: [-15.0 mm, 11.25 mm]) + rect(15.0 mm, 7.5 mm, center: [22.5 mm, 11.25 mm]) + rect(15.0 mm, 7.5 mm, center: [-22.5 mm, 3.75 mm]) + rect(7.5 mm, 7.5 mm, center: [-3.75 mm, 3.75 mm]) + rect(22.5 mm, 7.5 mm, center: [18.75 mm, 3.75 mm]) + rect(7.5 mm, 7.5 mm, center: [-26.25 mm, -3.75 mm]) + rect(7.5 mm, 7.5 mm, center: [-11.25 mm, -3.75 mm]) + rect(15.0 mm, 7.5 mm, center: [22.5 mm, -3.75 mm]) + rect(30.0 mm, 7.5 mm, center: [-15.0 mm, -11.25 mm]) + rect(7.5 mm, 7.5 mm, center: [26.25 mm, -11.25 mm]) + rect(15.0 mm, 7.5 mm, center: [-22.5 mm, -18.75 mm]) + rect(7.5 mm, 7.5 mm, center: [-3.75 mm, -18.75 mm]) + rect(22.5 mm, 7.5 mm, center: [18.75 mm, -18.75 mm]) + rect(60.0 mm, 7.5 mm, center: [0.0 mm, -26.25 mm]) }
+  black = extrude(black_plan, 0.1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

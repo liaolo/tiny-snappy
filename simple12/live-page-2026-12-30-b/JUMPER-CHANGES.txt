@@ -1,0 +1,1 @@
+The body, visor, claw and leg shapes here were redrawn after measuring the visual meshes in https://github.com/KingKongRobotics/jumper (Apache-2.0). None of their mesh files is included. The left column of ../jumper-look.png shows their meshes, posed and scaled.

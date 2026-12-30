@@ -1,0 +1,11 @@
+partdown 3
+part "Camera clamp" {
+  material "ABS"
+  color "#1b1c1f"
+  made by print(walls: 3, infill: 40, layer: 0.12 mm)
+  // Presses the camera forward into its pocket, through a bit of foam tape
+  sketch plan on xy { outline = rect(21.4 mm, 5 mm, corner: 2.4 mm) + rect(9 mm, 7 mm, corner: 1 mm) - (circle(d: 2.3 mm, center: [8.2 mm, 0]) + circle(d: 2.3 mm, center: [-8.2 mm, 0])) }
+  plate = extrude(plan, 1.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

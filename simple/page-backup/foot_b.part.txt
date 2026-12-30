@@ -1,0 +1,12 @@
+partdown 3
+part "Leg L3 and R4 (Sesame)" {
+  material "ABS"
+  color "#1d1e22"
+  made by print(walls: 2, infill: 10)
+  // Shape: Sesame robot by Dorian Todd (dorianborian), Apache License 2.0, github.com/dorianborian/sesame-robot. Used unchanged
+  // Origin: on the leg servo's axis. X runs along the leg to the foot
+  body = import("sesame_foot_b.stl", origin: place(origin: [1.52 mm, 15.23 mm, -59.5 mm], z: [-1, 0, 0], x: [0, 0, -1]))
+  frame lift = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame servo = place(origin: [0, 0, -18.14 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [20 mm, 0, -11.77 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

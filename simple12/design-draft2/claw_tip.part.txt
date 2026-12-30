@@ -1,0 +1,17 @@
+partdown 3
+part "Claw tip" {
+  material "ABS"
+  color "#17181a"
+  made by print(walls: 6, infill: 100)
+  // Rounded black tip, pushed onto a jaw's stub
+  sketch cap_a on yz { outline = rect(10.8 mm, 7.6 mm, center: [0, 4.05 mm], corner: 2.5 mm) }
+  sketch cap_m on yz(3 mm) { outline = rect(10.2 mm, 7.3 mm, center: [0, 3.95 mm], corner: 2.4 mm) }
+  sketch cap_b on yz(6 mm) { outline = rect(9 mm, 6.9 mm, center: [0, 3.8 mm], corner: 2.3 mm) }
+  sketch cap_n on yz(8.4 mm) { outline = rect(6.8 mm, 5.2 mm, center: [0, 2.95 mm], corner: 1.8 mm) }
+  sketch cap_c on yz(10 mm) { outline = rect(4.6 mm, 3.4 mm, center: [0, 1.95 mm], corner: 1.4 mm) }
+  cap = loft([cap_a, cap_m, cap_b, cap_n, cap_c])
+  sketch socket_plan on cap.left { socket = rect(5.3 mm, 4.3 mm, center: [0, 4 mm], corner: 1.1 mm) }
+  socket = cut(socket_plan, depth: 5.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(cap.left, at: [0, 0])
+}

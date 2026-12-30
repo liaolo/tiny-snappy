@@ -1,0 +1,12 @@
+partdown 3
+part "Charging plug and wires" {
+  material "Electronics" (density: 1200 kg/m3)
+  mass 5 g
+  color "#2a2c31"
+  bought
+  designation "Short USB-A to USB-C cable with the USB-A end cut off and two ring terminals crimped on"
+  // rough: the plug's grip. It goes into the bank's USB-C port
+  sketch plan on xz { grip = rect(11 mm, 6 mm, corner: 2 mm) }
+  grip = extrude(plan, 19 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

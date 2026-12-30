@@ -1,0 +1,99 @@
+partdown 3
+part "Forearm" {
+  material "ABS"
+  color "#d2331f"
+  made by print(walls: 2, infill: 15)
+  // Servo and horn sizes are set once, in the limb tray
+  use tray = part("limb_tray.part")
+  param hinge = 24.5 mm in 24..30 mm "Wrist to claw hinge"
+  param bend_a = -25 deg in -80..60 deg "Fixed bend at the elbow"
+  param bend_b = -40 deg in -90..60 deg "Fixed bend at the wrist"
+  param upper = 18.2 mm in 16..26 mm "Lift axis to elbow bend"
+  param fore = 31 mm in 30..40 mm "Elbow bend to wrist bend"
+  param beam = 15 mm in 12..17 mm "Width of the arm"
+  param skin = 1 mm in 1..2.6 mm "Wall of the arm"
+  let mid = hinge + 5.5 mm
+  // Where the elbow bend and the lift horn end up, seen from the wrist bend at the origin
+  let turn = bend_a + bend_b
+  let ex = 0 mm - fore * cos(bend_b)
+  let ez = fore * sin(bend_b)
+  let rx = ex - upper * cos(turn)
+  let rz = ez + upper * sin(turn)
+  let px = rx + 12 mm * cos(turn)
+  let pz = rz - 12 mm * sin(turn)
+  // Tray round the claw servo
+  sketch box_plan on xz(-15.35 mm) {
+    box = rect(26.4 mm, 15.7 mm, center: [mid, 0], corner: 3 mm)
+    post = circle(d: 5.8 mm, center: [mid + 2 mm, 9 mm]) + circle(d: 5.8 mm, center: [mid + 2 mm, -9 mm]) + rect(5.8 mm, 18 mm, center: [mid + 2 mm, 0])
+    outline = round(box + post, 1.5 mm)
+  }
+  body = extrude(box_plan, 25.7 mm)
+  // Disc on the lift servo's horn
+  frame disc_at = place(origin: [rx + 0.1 mm * cos(turn), 0, rz - 0.1 mm * sin(turn)], z: [cos(turn), 0, 0 - sin(turn)], x: [sin(turn), 0, cos(turn)])
+  sketch disc_plan on disc_at { disc = circle(r: 13.5 mm) }
+  disc = extrude(disc_plan, 5.6 mm)
+  frame foot_at = place(origin: [rx + 3 mm * cos(turn), 0, rz - 3 mm * sin(turn)], z: [cos(turn), 0, 0 - sin(turn)], x: [sin(turn), 0, cos(turn)])
+  sketch foot_plan on foot_at { foot = rect(beam + 4 mm, 30.7 mm, corner: 3 mm) & circle(r: 16.5 mm) }
+  foot = extrude(foot_plan, 6 mm)
+  // The arm is a hollow bent beam
+  sketch beam_plan on xz(-15.35 mm) {
+    whole = slot(from: [px, pz], to: [ex, ez], width: beam) + slot(from: [ex, ez], to: [0, 0], width: beam) + slot(from: [0, 0], to: [hinge - 5.5 mm, 0], width: beam)
+    inner = slot(from: [px, pz], to: [ex, ez], width: beam - 2 * skin) + slot(from: [ex, ez], to: [0, 0], width: beam - 2 * skin) + slot(from: [0, 0], to: [hinge - 5.5 mm, 0], width: beam - 2 * skin)
+    outline = whole - inner
+  }
+  beam_wall = extrude(beam_plan, 20.4 mm)
+  // A thin skin closes the side that lies on the printer's bed
+  sketch skin_plan on xz(-15.35 mm) { skin_side = slot(from: [px, pz], to: [ex, ez], width: beam) + slot(from: [ex, ez], to: [0, 0], width: beam) + slot(from: [0, 0], to: [hinge - 5.5 mm, 0], width: beam) }
+  side_skin = extrude(skin_plan, 0.8 mm)
+  // A second skin makes the arm a closed box, so that it doesn't twist. The horn slides in through a slot
+  let qx = rx + 12 mm * cos(turn)
+  let qz = rz - 12 mm * sin(turn)
+  sketch lid_plan on xz(4.25 mm) { lid_side = slot(from: [qx, qz], to: [ex, ez], width: beam) + slot(from: [ex, ez], to: [0, 0], width: beam) + slot(from: [0, 0], to: [hinge - 5.5 mm, 0], width: beam) }
+  lid_skin = extrude(lid_plan, 0.8 mm)
+  // Rounded root, so that the raised arm passes the middle hip
+  frame root_at = place(origin: [rx + 19 mm * cos(turn), 0, rz - 19 mm * sin(turn)], z: [cos(turn), 0, 0 - sin(turn)], x: [sin(turn), 0, cos(turn)])
+  sketch root_plan on root_at { keep = circle(r: 15.4 mm) }
+  root_round = cut(root_plan, depth: 23 mm, outside: true)
+  // Thicker round the end of the horn's slot
+  let wx = rx + 18 mm * cos(turn)
+  let wz = rz - 18 mm * sin(turn)
+  sketch patch_plan on xz(4.25 mm) { patch = slot(from: [qx, qz], to: [wx, wz], width: beam) }
+  patch = extrude(patch_plan, 2 mm)
+  // Fixed jaw, curved like a crab's claw
+  sketch jaw_side on xz {
+    jaw = path([hinge + 17.5 mm, -2 mm], line([hinge + 17.5 mm, 7.85 mm]), spline([[hinge + 24 mm, 10.6 mm], [hinge + 32 mm, 10.8 mm], [hinge + 39.7 mm, 7.6 mm]]), line([hinge + 39.7 mm, 0.4 mm]), spline([[hinge + 35 mm, 1.8 mm], [hinge + 28 mm, 4.4 mm], [hinge + 22 mm, 3 mm], [hinge + 19.5 mm, -2 mm]]))
+  }
+  jaw = extrude(jaw_side, 25 mm, both: true)
+  sketch jaw_top on xy(20 mm) {
+    keep_jaw = polygon([[-90 mm, -30 mm], [hinge + 17 mm, -30 mm], [hinge + 17 mm, -10.35 mm], [hinge + 26 mm, -8 mm], [hinge + 39.7 mm, -5 mm], [hinge + 60 mm, -5 mm], [hinge + 60 mm, 5 mm], [hinge + 39.7 mm, 5 mm], [hinge + 26 mm, 8 mm], [hinge + 17 mm, 12 mm], [hinge + 17 mm, 30 mm], [-90 mm, 30 mm]])
+  }
+  jaw_taper = cut(jaw_top, outside: true)
+  sketch stub_plan on yz(hinge + 39 mm) { stub = rect(5 mm, 4 mm, center: [0, 4 mm], corner: 1 mm) }
+  tip_stub = extrude(stub_plan, 5.9 mm)
+  sketch room_plan on xz(10.35 mm) { room = rect(23.2 mm, 12.5 mm, center: [mid, 0]) }
+  servo_room = cut(room_plan, depth: 22.7 mm)
+  hinge_hole = hole(body.back, at: [hinge, 0, 0], d: 1.7 mm, depth: 2.8 mm)
+  lid_pilots = hole(body.front, at: [[mid + 2 mm, 0, 9 mm], [mid + 2 mm, 0, -9 mm]], d: 1.7 mm, depth: 9 mm)
+  // The servo's lead goes through this window into the hollow arm, and leaves by the horn's slot
+  sketch lead_plan on yz(hinge - 5 mm) { way = rect(6 mm, 9 mm, center: [8 mm, 0], corner: 1.5 mm) }
+  leads = cut(lead_plan, depth: 3.2 mm)
+  // Horn pocket: the horn slides in from the open side, then presses down
+  hub_way = hole(disc.start, at: [rx, 0, rz], d: 7.5 mm, depth: 9 mm)
+  frame pocket_at = place(origin: [rx + 14 mm * cos(turn), 0, rz - 14 mm * sin(turn)], z: [cos(turn), 0, 0 - sin(turn)], x: [sin(turn), 0, cos(turn)])
+  sketch pocket_plan on pocket_at { horn = slot(from: [0, 0], to: [0, 12 mm], width: tray.horn_wide, end_width: tray.horn_tip) }
+  horn_pocket = cut(pocket_plan, depth: 11.95 mm)
+  // Way in for the horn's hub, above the pocket
+  sketch entry_plan on pocket_at { entry = slot(from: [0, 0], to: [0, 20 mm], width: 7.8 mm) }
+  horn_entry = cut(entry_plan, depth: 6 mm)
+  // Straight way for a small screwdriver to the horn's screw
+  frame driver_at = place(origin: [rx + 40 mm * cos(turn), 0, rz - 40 mm * sin(turn)], z: [cos(turn), 0, 0 - sin(turn)], x: [sin(turn), 0, cos(turn)])
+  sketch driver_plan on driver_at { driver = circle(d: 5.4 mm) }
+  driver_way = cut(driver_plan, depth: 36 mm)
+  frame prox = place(origin: [rx, 0, rz], z: [cos(turn), 0, 0 - sin(turn)], x: [sin(turn), 0, cos(turn)])
+  frame roll_horn = place(origin: [rx - 27 mm * cos(turn), 0, rz + 27 mm * sin(turn)], z: [cos(turn), 0, 0 - sin(turn)], x: [0, -1, 0])
+  frame dist = place(origin: [hinge, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame servo = place(origin: [hinge, 12.35 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame lid_seat = place(origin: [hinge, -10.35 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame tip_seat = place(origin: [hinge + 39.7 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.start, at: [mid, 0])
+}

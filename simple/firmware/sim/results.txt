@@ -1,0 +1,17 @@
+Servo current in amps, without the camera board. CAD version 1798496537-49bc, its FINAL lines, at 415 g with wires and screws. 415 g.
+movement     upright   mean   peak  worst peak          speed, range  belly  hardest servo
+rise           24/24   1.19   1.97        2.37                         0.25           0.66
+sit            24/24   0.60   1.22        1.63                         0.47           0.33
+stand          24/24   0.32   0.78        1.15                         0.00           0.17
+forward        24/24   1.38   1.74        2.07      57 (54 to 58) mm/s   0.00           0.44
+backward       24/24   1.45   1.77        2.18     -57 (-59 to -54) mm/s   0.00           0.47
+left           24/24   1.23   1.81        2.28      26 (25 to 26) deg/s   0.00           0.37
+right          24/24   1.22   1.83        2.41     -26 (-26 to -25) deg/s   0.00           0.36
+dance          24/24   1.15   1.71        2.28                         0.00           0.50
+wave           24/24   0.78   1.09        1.43                         0.00           0.38
+look_left      24/24   1.01   1.15        1.56                         0.00           0.41
+look_right     24/24   1.02   1.16        1.63                         0.00           0.46
+look_up        24/24   0.75   1.03        1.36                         0.00           0.47
+look_down      24/24   0.76   1.04        1.51                         0.00           0.54
+look_around    24/24   0.77   1.15        1.56                         0.00           0.25
+smallest upright value in all of them 0.90 (1 = level, 0.7 = 45 degrees over)

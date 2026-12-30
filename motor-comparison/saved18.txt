@@ -1,0 +1,39 @@
+
+638 g, grip 0.4: falls 0 of 408 
+  rise                                      servos 2.6 A mean, 3.3 peak, 5.5 worst robot; hardest servo 0.58
+  sit                                       servos 2.5 A mean, 3.2 peak, 5.3 worst robot; hardest servo 0.54
+  claws_up                                  servos 1.6 A mean, 2.0 peak, 3.0 worst robot; hardest servo 0.53
+  claws_down                                servos 1.5 A mean, 2.0 peak, 2.8 worst robot; hardest servo 0.51
+  forward       60 mm/s (weakest 54)        servos 2.8 A mean, 3.4 peak, 4.3 worst robot; hardest servo 0.51
+  backward     -49 mm/s (weakest 14)        servos 2.3 A mean, 3.1 peak, 3.9 worst robot; hardest servo 0.39
+  left          0.76 rad/s (weakest 0.36)   servos 2.8 A mean, 3.4 peak, 4.7 worst robot; hardest servo 0.52
+  right        -0.74 rad/s (weakest 0.38)   servos 2.9 A mean, 3.5 peak, 4.5 worst robot; hardest servo 0.48
+  side_left     46 mm/s (weakest 34)        servos 2.4 A mean, 3.5 peak, 4.2 worst robot; hardest servo 0.48
+  side_right   -47 mm/s (weakest 31)        servos 2.5 A mean, 3.4 peak, 4.4 worst robot; hardest servo 0.51
+  up_forward    17 mm/s (weakest 7)         servos 2.2 A mean, 3.1 peak, 4.3 worst robot; hardest servo 0.38
+  dance                                     servos 2.6 A mean, 3.2 peak, 4.1 worst robot; hardest servo 0.61
+  swing                                     servos 2.1 A mean, 3.1 peak, 3.9 worst robot; hardest servo 0.48
+  wave                                      servos 1.6 A mean, 2.0 peak, 2.9 worst robot; hardest servo 0.52
+  salute                                    servos 1.2 A mean, 1.7 peak, 2.2 worst robot; hardest servo 0.29
+  rest                                      servos 2.5 A mean, 4.2 peak, 6.0 worst robot; hardest servo 0.48
+  mix                                       servos 2.2 A mean, 4.2 peak, 5.8 worst robot; hardest servo 0.44
+
+638 g, grip 0.6: falls 0 of 408 
+  rise                                      servos 2.7 A mean, 3.4 peak, 5.6 worst robot; hardest servo 0.59
+  sit                                       servos 2.6 A mean, 3.2 peak, 5.2 worst robot; hardest servo 0.54
+  claws_up                                  servos 1.6 A mean, 2.2 peak, 3.2 worst robot; hardest servo 0.52
+  claws_down                                servos 1.5 A mean, 2.2 peak, 3.1 worst robot; hardest servo 0.51
+  forward       60 mm/s (weakest 56)        servos 2.8 A mean, 3.6 peak, 4.5 worst robot; hardest servo 0.48
+  backward     -49 mm/s (weakest 14)        servos 2.5 A mean, 3.3 peak, 4.1 worst robot; hardest servo 0.40
+  left          0.76 rad/s (weakest 0.35)   servos 2.8 A mean, 3.7 peak, 4.7 worst robot; hardest servo 0.51
+  right        -0.75 rad/s (weakest 0.38)   servos 2.9 A mean, 3.7 peak, 4.7 worst robot; hardest servo 0.48
+  side_left     46 mm/s (weakest 34)        servos 2.5 A mean, 3.7 peak, 4.6 worst robot; hardest servo 0.49
+  side_right   -47 mm/s (weakest 27)        servos 2.5 A mean, 3.7 peak, 4.6 worst robot; hardest servo 0.51
+  up_forward    17 mm/s (weakest 4)         servos 2.3 A mean, 3.5 peak, 4.7 worst robot; hardest servo 0.42
+  dance                                     servos 2.8 A mean, 3.4 peak, 4.4 worst robot; hardest servo 0.63
+  swing                                     servos 2.1 A mean, 3.1 peak, 4.0 worst robot; hardest servo 0.46
+  wave                                      servos 1.6 A mean, 2.0 peak, 2.9 worst robot; hardest servo 0.52
+  salute                                    servos 1.2 A mean, 1.7 peak, 2.2 worst robot; hardest servo 0.29
+  rest                                      servos 2.7 A mean, 4.5 peak, 6.4 worst robot; hardest servo 0.49
+  mix                                       servos 2.2 A mean, 4.6 peak, 6.3 worst robot; hardest servo 0.44
+done

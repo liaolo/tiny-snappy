@@ -1,0 +1,47 @@
+{
+ "title": "Face knocked sideways",
+ "format": "5.161",
+ "target": 2,
+ "body": "tray",
+ "inputs": [
+  "tray.ysize",
+  "tray.zsize",
+  "shell.mass + camera_board.mass"
+ ],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=dmubo7n4224237484;axis=z;parts=1y3aj,8,0 2gl5t,2,0 4h9r5,8,8 5spd7,1,1 7n5jg,1,1 99d1w,2,0 bnyp0,1,1 es4ne,2,2 ojlhd,1,0 p1ejs,1,0 pecsd,2,2 pvx86,1,1 sui57,2,0 tp2r7,1,1 vxbn6,1,0;4h9r5:contact=-43.3,43.3,-43.3,-43.3,-41.1,-41.1,28.9,28.9,43.3,43.3,-43.3,-43.3,-28.9,-28.9,41.1,41.1,43.3,43.3 -65.4,43,-65.4,-65.4,-44.6,-44.6,4.4,4.4,40.1,40.1,-48.1,-48.1,-12.4,-12.4,36.6,36.6,43,43 -3,27,-3,-3,-3,-3,6.1,6.1,6.1,6.1,25.8,25.8,25.8,25.8,27,27,27,27;5spd7:contact=-43.3,43.3,-23,23 -65.4,43,-64,-55.7 -3,27,-0.7,27;7n5jg:contact=-43.3,43.3,-43.3,43.3 -65.4,43,-65.4,43 -3,27,23.8,27;bnyp0:contact=-43.3,43.3,-21,21 -65.4,43,-62.6,-44.6 -3,27,0,27;es4ne:contact=-43.3,43.3,-43.3,26,-26,43.3 -65.4,43,-65.4,11.6,-19.6,43 -3,27,8.9,8.9,27,27;pecsd:contact=-43.3,43.3,-43.3,26,-26,43.3 -65.4,43,-65.4,11.6,-19.6,43 -3,27,8.9,8.9,27,27;pvx86:contact=-43.3,43.3,-25.5,25.5 -65.4,43,-42,40 -3,27,-1,25;tp2r7:contact=-43.3,43.3,-34,34 -65.4,43,-52,43 -3,27,27,27;tray.ysize @ tray.ysize:mm1:108.4 @ tray.ysize=108.4;tray.zsize @ tray.zsize:mm1:30 @ tray.zsize=30;shell.mass + camera_board.mass @ shell.mass:g1:32.59218 camera_board.mass:g1:26 @ shell.mass+camera_board.mass=58.59218;bnyp0:layout=1790,0,0,-53.6,21.4,86.6,108.4,30;7n5jg:layout=9690,0,0,-10.5,47.9,86.6,108.4,30;making=1qe8fyg;weighed=19wkfp1,qhhciq 45god6,1pwshzv;#=bxdlwn",
+  "strength": "formed=",
+  "answer": "source=dmubo7n4224237484;axis=z;solid=3255796075;strength=2617098079;up=[0,0,1];asked=3267744972;seconds=10",
+  "edges": "1hqrkdz=y -30~43 -65.4~43 near max0:7 min0:2|windows concave [0,0,-1] from [-21,2,-3] to [-11,7,-1] 0t7z-2l6p-63-o2cn-05pp-@cffp;c08vvp=x 26~26 26~26 near min:26 min:26,y -55~-55 -65.4~-42 near min0:-52 min:-65.4,z 18~18 -3~23.5 near max:23.5 min1:-1|floor flat [0,-1,0] from [26,-52,-3] to [33.02,-52,27] 0t7z-pxy3-90-01b9-d8ay-@vakg|floor flat [0,0,1] from [-27,-65.4,-1] to [27,43,-1] 0t7z-eww0-70-xd3o-xwqf-@yngr"
+ },
+ "partBox": [
+  [-43.3,-65.4,-3],
+  [43.3,43,27]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "60 s",
+ "temperature": "25 °C",
+ "clamps": [
+  {
+   "name": "Rear half held",
+   "faces": [
+    "floor flat [0,0,-1] from [-43.3,-65.4,-3] to [43.3,43,-3] 0t7z-lpm3-77-@p34e"
+   ],
+   "between": {
+    "y": ["-30 mm","43 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Knock on the cheek",
+   "faces": [
+    "floor flat [1,0,0] from [26,-65.4,-3] to [26,-42,23.5] 0t7z-beti-88-a2ur-purk-@lh2h"
+   ],
+   "spot": ["26 mm","-55 mm","18 mm"],
+   "force": ["-20 N",0,0]
+  }
+ ]
+}

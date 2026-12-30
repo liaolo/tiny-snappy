@@ -1,0 +1,1 @@
+Locked look, artifact version 1798572957-05f1 (3.16 inch screen, red ASA, black ABS). Not print-ready: walk test at 585-599 g, strength, full collision check and real screen measurements still to do. Plates in ../jumper-look/slicer-preview are out of date.

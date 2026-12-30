@@ -1,0 +1,30 @@
+partdown 3
+assembly "Claw arm" {
+  param side: count = -1 in -1..1
+  param yaw_home = 0 deg in -160..160 deg
+  param roll_home = -55 deg in -200..200 deg
+  param claw_home = 0 deg in -50..0 deg
+  use shoulder = part("shoulder.part", side: side)
+  use roll_servo = part("servo.part")
+  joint roll_mount = fixed(shoulder.servo, roll_servo.shaft, same_way: true)
+  use forearm = part("forearm.part")
+  joint roll = revolute(shoulder.roll, forearm.prox, same_way: true, limit: side * 110 deg - 90 deg..side * 110 deg + 90 deg, at: roll_home)
+  use roll_horn = part("horn.part")
+  joint roll_horn_seat = fixed(forearm.roll_horn, roll_horn.shaft, same_way: true)
+  use claw_servo = part("servo_trimmed.part")
+  joint claw_mount = fixed(forearm.servo, claw_servo.shaft, same_way: true)
+  use palm_lid = part("palm_lid.part")
+  joint palm_lid_mount = fixed(forearm.lid_seat, palm_lid.seat, same_way: true)
+  use finger = part("finger.part")
+  joint claw = revolute(forearm.dist, finger.prox, same_way: true, limit: -50..0 deg, at: claw_home)
+  use claw_horn = part("horn.part")
+  joint claw_horn_seat = fixed(finger.horn_seat, claw_horn.shaft, same_way: true)
+  use palm_tip = part("claw_tip.part")
+  joint palm_tip_mount = fixed(forearm.tip_seat, palm_tip.seat, same_way: true)
+  use finger_tip = part("claw_tip.part")
+  joint finger_tip_mount = fixed(finger.tip_seat, finger_tip.seat, same_way: true)
+  use palm_edge = part("palm_edge.part")
+  joint palm_edge_mount = fixed(forearm.edge, palm_edge.seat, same_way: true)
+  use finger_edge = part("finger_edge.part")
+  joint finger_edge_mount = fixed(finger.edge, finger_edge.seat, same_way: true)
+}

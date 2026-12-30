@@ -1,0 +1,66 @@
+partdown 3
+part "Dock base" {
+  material "ABS"
+  color "#1b1c1f"
+  made by print(walls: 2, infill: 10, supports: false)
+  // x and y are the docked robot's, z = 0 is the desk. The robot walks in along -Y, meets the cushion with its shoulders, then sits on the pad
+  sketch pebble_plan on xy(1 mm) { p = polygon([[0.00 mm, 22.00 mm], [7.04 mm, 21.89 mm], [11.95 mm, 21.58 mm], [16.24 mm, 21.06 mm], [20.10 mm, 20.32 mm], [23.63 mm, 19.39 mm], [26.86 mm, 18.25 mm], [29.80 mm, 16.90 mm], [32.47 mm, 15.36 mm], [34.87 mm, 13.62 mm], [36.99 mm, 11.68 mm], [38.84 mm, 9.53 mm], [40.41 mm, 7.19 mm], [41.70 mm, 4.62 mm], [42.70 mm, 1.81 mm], [43.42 mm, -1.31 mm], [43.86 mm, -4.88 mm], [44.00 mm, -10.00 mm], [44.03 mm, -13.85 mm], [44.12 mm, -17.70 mm], [44.26 mm, -21.56 mm], [44.45 mm, -25.41 mm], [44.68 mm, -29.26 mm], [44.96 mm, -33.11 mm], [45.26 mm, -36.96 mm], [45.60 mm, -40.81 mm], [45.97 mm, -44.67 mm], [46.43 mm, -48.52 mm], [47.11 mm, -52.37 mm], [47.99 mm, -56.22 mm], [49.09 mm, -60.07 mm], [50.39 mm, -63.93 mm], [51.91 mm, -67.78 mm], [54.23 mm, -71.63 mm], [57.80 mm, -75.48 mm], [62.14 mm, -79.33 mm], [66.74 mm, -83.19 mm], [71.21 mm, -87.04 mm], [76.45 mm, -90.89 mm], [82.07 mm, -94.74 mm], [87.01 mm, -98.59 mm], [90.27 mm, -102.44 mm], [92.49 mm, -106.30 mm], [94.19 mm, -110.15 mm], [95.00 mm, -114.00 mm], [95.00 mm, -176.00 mm], [94.88 mm, -178.58 mm], [94.52 mm, -181.14 mm], [93.93 mm, -183.66 mm], [93.11 mm, -186.11 mm], [92.06 mm, -188.48 mm], [90.81 mm, -190.74 mm], [89.34 mm, -192.87 mm], [87.69 mm, -194.86 mm], [85.86 mm, -196.69 mm], [83.87 mm, -198.34 mm], [81.74 mm, -199.81 mm], [79.48 mm, -201.06 mm], [77.11 mm, -202.11 mm], [74.66 mm, -202.93 mm], [72.14 mm, -203.52 mm], [69.58 mm, -203.88 mm], [0.00 mm, -204.00 mm], [-69.58 mm, -203.88 mm], [-72.14 mm, -203.52 mm], [-74.66 mm, -202.93 mm], [-77.11 mm, -202.11 mm], [-79.48 mm, -201.06 mm], [-81.74 mm, -199.81 mm], [-83.87 mm, -198.34 mm], [-85.86 mm, -196.69 mm], [-87.69 mm, -194.86 mm], [-89.34 mm, -192.87 mm], [-90.81 mm, -190.74 mm], [-92.06 mm, -188.48 mm], [-93.11 mm, -186.11 mm], [-93.93 mm, -183.66 mm], [-94.52 mm, -181.14 mm], [-94.88 mm, -178.58 mm], [-95.00 mm, -176.00 mm], [-95.00 mm, -114.00 mm], [-94.19 mm, -110.15 mm], [-92.49 mm, -106.30 mm], [-90.27 mm, -102.44 mm], [-87.01 mm, -98.59 mm], [-82.07 mm, -94.74 mm], [-76.45 mm, -90.89 mm], [-71.21 mm, -87.04 mm], [-66.74 mm, -83.19 mm], [-62.14 mm, -79.33 mm], [-57.80 mm, -75.48 mm], [-54.23 mm, -71.63 mm], [-51.91 mm, -67.78 mm], [-50.39 mm, -63.93 mm], [-49.09 mm, -60.07 mm], [-47.99 mm, -56.22 mm], [-47.11 mm, -52.37 mm], [-46.43 mm, -48.52 mm], [-45.97 mm, -44.67 mm], [-45.60 mm, -40.81 mm], [-45.26 mm, -36.96 mm], [-44.96 mm, -33.11 mm], [-44.68 mm, -29.26 mm], [-44.45 mm, -25.41 mm], [-44.26 mm, -21.56 mm], [-44.12 mm, -17.70 mm], [-44.03 mm, -13.85 mm], [-44.00 mm, -10.00 mm], [-43.86 mm, -4.88 mm], [-43.42 mm, -1.31 mm], [-42.70 mm, 1.81 mm], [-41.70 mm, 4.62 mm], [-40.41 mm, 7.19 mm], [-38.84 mm, 9.53 mm], [-36.99 mm, 11.68 mm], [-34.87 mm, 13.62 mm], [-32.47 mm, 15.36 mm], [-29.80 mm, 16.90 mm], [-26.86 mm, 18.25 mm], [-23.63 mm, 19.39 mm], [-20.10 mm, 20.32 mm], [-16.24 mm, 21.06 mm], [-11.95 mm, 21.58 mm], [-7.04 mm, 21.89 mm]]) }
+  pebble = extrude(pebble_plan, 7 mm)
+  soft = fillet(edges(pebble.end), 4.5 mm)
+  // The pad grows out of the base in one soft sweep
+  sketch p0 on xy(7 mm) { p = rect(40 mm, 54 mm, center: [0, -13.5 mm], corner: 14 mm) }
+  sketch p1 on xy(9 mm) { p = rect(34 mm, 47 mm, center: [0, -13.5 mm], corner: 9 mm) }
+  sketch p2 on xy(13 mm) { p = rect(29 mm, 42 mm, center: [0, -13.5 mm], corner: 6 mm) }
+  sketch p3 on xy(25.8 mm) { p = rect(26 mm, 40 mm, center: [0, -13.5 mm], corner: 5 mm) }
+  sketch p4 on xy(27 mm) { p = rect(23.6 mm, 37.6 mm, center: [0, -13.5 mm], corner: 4 mm) }
+  pad = loft([p0, p1, p2, p3, p4])
+  // Thick plinth: holds the sign, with weight pockets below
+  sketch t0 on xy(7 mm) { p = rect(187 mm, 65 mm, center: [0, -169.5 mm], corner: 26 mm) }
+  sketch t1 on xy(9.5 mm) { p = rect(182 mm, 61 mm, center: [0, -169.5 mm], corner: 23 mm) }
+  sketch t2 on xy(24 mm) { p = rect(178 mm, 57.5 mm, center: [0, -169.5 mm], corner: 21 mm) }
+  sketch t3 on xy(27.4 mm) { p = rect(175 mm, 54 mm, center: [0, -169 mm], corner: 19 mm) }
+  sketch t4 on xy(29 mm) { p = rect(168 mm, 47 mm, center: [0, -167.5 mm], corner: 15 mm) }
+  plinth = loft([t0, t1, t2, t3, t4])
+  // The red cushion sits in this pocket
+  sketch seat_plan on xy(8 mm) { p = rect(48.4 mm, 15.4 mm, center: [0, -90.2 mm], corner: 7.2 mm) }
+  cushion_seat = cut(seat_plan, depth: 4 mm)
+  sketch cs_plan on xy(8 mm) { s = circle(d: 2.4 mm, center: [15 mm, -90.2 mm]) + circle(d: 2.4 mm, center: [-15 mm, -90.2 mm]) }
+  cushion_screws = cut(cs_plan, depth: 8 mm)
+  // Hollow below: wires, springs and switch terminals
+  sketch hollow_plan on xy(11 mm) { hollow = rect(21 mm, 32 mm, center: [0, -13.5 mm], corner: 2 mm) }
+  hollow = cut(hollow_plan, depth: 16 mm)
+  sketch channel_plan on xy(5 mm) { way = rect(8 mm, 180 mm, center: [0, -118 mm]) }
+  channel = cut(channel_plan, depth: 5 mm)
+  sketch bore_plan on xy(27 mm) { bores = circle(d: 6.8 mm, center: [3 mm, -26 mm]) + circle(d: 6.8 mm, center: [3 mm, -5 mm]) }
+  bores = cut(bore_plan, depth: 12.5 mm)
+  sketch guide_plan on xy(27 mm) { guides = circle(d: 3.4 mm, center: [3 mm, -26 mm]) + circle(d: 3.4 mm, center: [3 mm, -5 mm]) }
+  guides = cut(guide_plan, depth: 20 mm)
+  sketch switch_plan on xy(27 mm) { pocket = rect(20.6 mm, 6.8 mm, center: [0, -15.5 mm]) }
+  switch_pocket = cut(switch_plan, depth: 12 mm)
+  sketch leg_plan on xy(27 mm) { ways = rect(17 mm, 5 mm, center: [0, -15.5 mm]) }
+  switch_legs = cut(leg_plan, depth: 20 mm)
+  // Four stick-on rubber feet, half sunk
+  sketch feet_plan on xy(2.2 mm) { feet = circle(d: 8.6 mm, center: [85 mm, -191 mm]) + circle(d: 8.6 mm, center: [-85 mm, -191 mm]) + circle(d: 8.6 mm, center: [84 mm, -117 mm]) + circle(d: 8.6 mm, center: [-84 mm, -117 mm]) + circle(d: 8.6 mm, center: [32 mm, 8 mm]) + circle(d: 8.6 mm, center: [-32 mm, 8 mm]) }
+  feet = cut(feet_plan, depth: 2.2 mm)
+  sketch slot_plan on xy(29 mm) { slot = rect(88.4 mm, 10.3 mm, center: [0, -154.1 mm]) }
+  slot = cut(slot_plan, depth: 16 mm)
+  sketch lid_plan on xy(4 mm) { lids = rect(72.5 mm, 28.4 mm, center: [42.75 mm, -173 mm], corner: 1.5 mm) + rect(34 mm, 43.2 mm, center: [62 mm, -165.6 mm], corner: 1.5 mm) + circle(d: 8.4 mm, center: [22 mm, -157.5 mm]) + circle(d: 8.4 mm, center: [81.5 mm, -168 mm]) + rect(72.5 mm, 28.4 mm, center: [-42.75 mm, -173 mm], corner: 1.5 mm) + rect(34 mm, 43.2 mm, center: [-62 mm, -165.6 mm], corner: 1.5 mm) + circle(d: 8.4 mm, center: [-22 mm, -157.5 mm]) + circle(d: 8.4 mm, center: [-81.5 mm, -168 mm]) }
+  lid_room = cut(lid_plan, depth: 4 mm)
+  // Two closed pockets for free weight: coins, nuts or bagged sand
+  sketch pocket_plan on xy(25.8 mm) { pockets = rect(69.5 mm, 22 mm, center: [41.25 mm, -173 mm], corner: 1 mm) + rect(28 mm, 37 mm, center: [62 mm, -165.5 mm], corner: 1 mm) + rect(69.5 mm, 22 mm, center: [-41.25 mm, -173 mm], corner: 1 mm) + rect(28 mm, 37 mm, center: [-62 mm, -165.5 mm], corner: 1 mm) }
+  pockets = cut(pocket_plan, depth: 26 mm)
+  sketch cable_plan on xy(9 mm) { way = rect(8 mm, 70 mm, center: [0, -176 mm]) }
+  cable_way = cut(cable_plan, depth: 9 mm)
+  sketch heads_plan on xy(10 mm) { heads = circle(d: 5 mm, center: [34 mm, -154 mm]) + circle(d: 5 mm, center: [-34 mm, -154 mm]) }
+  heads = cut(heads_plan, depth: 10 mm)
+  sketch through_plan on xy(13 mm) { through = circle(d: 2.4 mm, center: [34 mm, -154 mm]) + circle(d: 2.4 mm, center: [-34 mm, -154 mm]) }
+  through = cut(through_plan, depth: 13 mm)
+  sketch lidpilot_plan on xy(10.5 mm) { p = circle(d: 1.7 mm, center: [22 mm, -157.5 mm]) + circle(d: 1.7 mm, center: [81.5 mm, -168 mm]) + circle(d: 1.7 mm, center: [-22 mm, -157.5 mm]) + circle(d: 1.7 mm, center: [-81.5 mm, -168 mm]) }
+  lid_pilots = cut(lidpilot_plan, depth: 10.5 mm)
+  frame plus = place(origin: [3 mm, -26 mm, 27 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame minus = place(origin: [3 mm, -5 mm, 27 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame switch = place(origin: [0, -15.5 mm, 27 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame marker = place(origin: [0, -146.8 mm, 75.0 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, -90 mm, 1 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

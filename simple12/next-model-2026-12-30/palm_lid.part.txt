@@ -1,0 +1,14 @@
+partdown 3
+part "Palm lid" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#d2331f"
+  made by print(walls: 2, infill: 15, layer: 0.12 mm)
+  // Holds the claw servo down
+  sketch plan on xy {
+    outline = rect(26.4 mm, 15.7 mm, center: [5.5 mm, 0], corner: 3 mm) + rect(20 mm, 8 mm, center: [7.5 mm, 9 mm], corner: 3 mm) - slot(from: [0, 0], to: [8 mm, 0], width: 12.3 mm, end_width: 6.2 mm)
+  }
+  plate = extrude(plan, 2 mm)
+  screws = hole(plate.top, at: [[1.5 mm, 9.4 mm], [13.5 mm, 9.4 mm]], d: 2.3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

@@ -1,0 +1,32 @@
+partdown 3
+part "Black face plate" {
+  material "ABS"
+  color "#1d1e22"
+  made by print(walls: 2, infill: 10, supports: false)
+  param t = 1.8 mm in 1.6..2.4 mm "Thickness"
+  param stand = 6.5 mm in 4..9 mm "Room for the camera in front of its board"
+  // Slides down into the grooves of the tray. Front face at y = 0
+  sketch plan on xz(-1.8 mm) { plate = rect(46 mm, 59.2 mm, center: [0, 28.9 mm], corner: [2 mm, 2 mm, 11 mm, 11 mm])
+    lens = circle(d: 13 mm, center: [0, 15 mm])
+    eyes = circle(d: 15.4 mm, center: [-11 mm, 49.5 mm]) + circle(d: 15.4 mm, center: [11 mm, 49.5 mm])
+    // Beside the camera: its two pairs of night lights
+    lights = slot(from: [-15.5 mm, 11 mm], to: [-15.5 mm, 20.5 mm], width: 5 mm) + slot(from: [15.5 mm, 11 mm], to: [15.5 mm, 20.5 mm], width: 5 mm)
+    // Over the microphone, with room for a guess that is 2 mm off
+    mic = slot(from: [13 mm, 30 mm], to: [17 mm, 30 mm], width: 3 mm)
+    outline = plate - lens - eyes - lights - mic }
+  plate = extrude(plan, t)
+  // Four posts on the camera board's 35 mm hole square
+  sketch post_plan on xz(-1 mm) { outline = repeat(circle(d: 5.6 mm), at: grid(center: [0, 21 mm], count: [2, 2], step: [35 mm, 35 mm])) }
+  posts = extrude(post_plan, stand + 0.8 mm, down: true)
+  // One post for the eyes' screw
+  sketch eye_post_plan on xz(-1 mm) { outline = circle(d: 5 mm, center: [0, 51.5 mm]) }
+  eye_post = extrude(eye_post_plan, 5.5 mm, down: true)
+  board_screws = hole(posts.back, at: [[-17.5 mm, 3.5 mm], [17.5 mm, 3.5 mm], [-17.5 mm, 38.5 mm], [17.5 mm, 38.5 mm]], d: 1.7 mm, depth: 6.5 mm)
+  eye_screw = hole(eye_post.back, at: [0, 51.5 mm], d: 1.7 mm, depth: 5.4 mm)
+  // A wide camera needs a wide opening
+  lens_flare = chamfer(edges(plate.side(lens.rim), plate.front), 1.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame board = place(origin: [0, t + stand, 21 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame eyes = place(origin: [0, t, 49.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(plate.front, at: [0, 0])
+}

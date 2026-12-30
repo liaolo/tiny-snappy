@@ -1,0 +1,56 @@
+partdown 3
+part "Bottom plate" {
+  material "ABS"
+  color "#1b1c1f"
+  made by print(walls: 3, infill: 25, supports: false)
+  use tray = part("limb_tray.part")
+  let hull = formula(s, is: polygon([[30.1 mm * s, -0.5 mm - 78.4 mm * s], [50.2 mm * s, -0.5 mm - 46.5 mm * s], [52.5 mm * s, -0.5 mm - 19 mm * s], [42 mm * s, -0.5 mm + 73.0 mm * s], [30.5 mm * s, -0.5 mm + 89.5 mm * s], [-30.5 mm * s, -0.5 mm + 89.5 mm * s], [-42 mm * s, -0.5 mm + 73.0 mm * s], [-52.5 mm * s, -0.5 mm - 19 mm * s], [-50.2 mm * s, -0.5 mm - 46.5 mm * s], [-30.1 mm * s, -0.5 mm - 78.4 mm * s]], corner: [4.5 mm * s, 15.7 mm * s, 31 mm * s, 12.5 mm * s, 8 mm * s, 8 mm * s, 12.5 mm * s, 31 mm * s, 15.7 mm * s, 4.5 mm * s]))
+  sketch plan on xy(-7.7 mm) {
+    inside = offset(hull(0.9664), -1.95 mm)
+    outline = inside - rect(140 mm, 40 mm, center: [0, -83.7 mm]) - rect(43.4 mm, 24 mm, center: [0, -55.8 mm], corner: 1 mm) - rect(27 mm, 24 mm, center: [0, -53.6 mm], corner: 1 mm) - polygon([[42.62 mm, -43.06 mm], [13.95 mm, -82.80 mm], [55.64 mm, -112.87 mm], [84.31 mm, -73.13 mm]]) - polygon([[-42.62 mm, -43.06 mm], [-13.95 mm, -82.80 mm], [-55.64 mm, -112.87 mm], [-84.31 mm, -73.13 mm]]) - polygon([[19.000 mm, -63.700 mm], [28.000 mm, -61.900 mm], [34.000 mm, -60.200 mm], [40.000 mm, -58.200 mm], [48.000 mm, -54.900 mm], [60.000 mm, -49.000 mm], [60.000 mm, -90.000 mm], [19.000 mm, -90.000 mm]]) - polygon([[-19.000 mm, -63.700 mm], [-28.000 mm, -61.900 mm], [-34.000 mm, -60.200 mm], [-40.000 mm, -58.200 mm], [-48.000 mm, -54.900 mm], [-60.000 mm, -49.000 mm], [-60.000 mm, -90.000 mm], [-19.000 mm, -90.000 mm]]) - rect(9 mm, 8 mm, center: [14 mm, 86.8 mm]) - rect(9 mm, 8 mm, center: [-14 mm, 86.8 mm])
+  }
+  plate = extrude(plan, 3.6 mm)
+  // Each hip servo's horn drops into a pocket from above
+  hip_holes = hole(plate.top, at: [[37.6 mm, -22 mm], [30.8 mm, 28 mm], [-37.6 mm, -22 mm], [-30.8 mm, 28 mm]], d: 7.5 mm)
+  sketch horn_plan on plate.top {
+    a = slot(from: [37.6 mm, -22.0 mm], to: [25.6 mm, -22.0 mm], width: tray.horn_wide, end_width: tray.horn_tip) + slot(from: [30.8 mm, 28.0 mm], to: [30.8 mm, 16.0 mm], width: tray.horn_wide, end_width: tray.horn_tip)
+    outline = a + mirror(a, across: y) }
+  horn_pockets = cut(horn_plan, depth: tray.horn_deep)
+  // Rails that guide the power bank, and two stops in front of it
+  sketch rail_plan on plate.top { r = rect(1.6 mm, 16 mm, center: [27 mm, 15.0 mm]) + rect(6 mm, 1.6 mm, center: [23.4 mm, 5.0 mm])
+    outline = r + mirror(r, across: y) }
+  rails = extrude(rail_plan, 9 mm)
+  // Four posts for the servo board, over the bank's plug
+  sketch post_plan on plate.top { posts = repeat(circle(d: 5.4 mm), at: grid(center: [0, -7.70 mm], count: [2, 2], step: [56 mm, 19 mm])) }
+  posts = extrude(post_plan, 21 mm)
+  board_pilots = hole(posts.end.near([28 mm, 1.80 mm, 16.9 mm]), at: [[28 mm, 1.80 mm], [-28 mm, 1.80 mm], [28 mm, -17.20 mm], [-28 mm, -17.20 mm]], d: 1.7 mm, depth: 7 mm)
+  // Ways up for the servo leads
+  sketch lead_plan on plate.top { w = slot(from: [37.5 mm, -4 mm], to: [36.5 mm, 5 mm], width: 5 mm)
+    outline = w + mirror(w, across: y) }
+  lead_ways = cut(lead_plan)
+  // Groove for the camera board's lower corner
+  sketch groove_plan on plate.top { groove = rect(8.2 mm, 28.0 mm, center: [24.2 mm, -52.6 mm]) + rect(9 mm, 7 mm, center: [17.3 mm, -37.40 mm]) + rect(18 mm, 6 mm, center: [8.6 mm, -37.80 mm]) + rect(46 mm, 3.4 mm, center: [5 mm, -39.20 mm]) }
+  groove = cut(groove_plan, depth: 2.4 mm)
+  // Window under the power bank: its button can be reached from below, and the plate gets lighter
+  sketch window_plan on plate.top { window = rect(36 mm, 22 mm, center: [0, 11 mm], corner: 5 mm) + rect(36 mm, 26 mm, center: [0, 42 mm], corner: 5 mm) }
+  windows = cut(window_plan)
+  shoulder_screws = hole(plate.top, at: [[30.60 mm, -46.73 mm, 0], [26.24 mm, -59.61 mm, 0], [19.00 mm, -41.44 mm, 0], [-30.60 mm, -46.73 mm, 0], [-26.24 mm, -59.61 mm, 0], [-19.00 mm, -41.44 mm, 0]], d: 2.3 mm, counterbore_d: 4.4 mm, counterbore_depth: 2.2 mm)
+  shell_screws = hole(plate.bottom, at: [[45.5 mm, -33 mm, 0], [42 mm, 12 mm, 0], [37 mm, 59 mm, 0], [-45.5 mm, -33 mm, 0], [-42 mm, 12 mm, 0], [-37 mm, 59 mm, 0]], d: 2.3 mm, counterbore_d: 4.4 mm, counterbore_depth: 1.4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tail = place(origin: [0, 10.0 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame hip_lm = place(origin: [37.6 mm, -22.0 mm, -7.7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame horn_lm = place(origin: [37.6 mm, -22.0 mm, -34.7 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame hip_rm = place(origin: [-37.6 mm, -22.0 mm, -7.7 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame horn_rm = place(origin: [-37.6 mm, -22.0 mm, -34.7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame hip_lr = place(origin: [30.8 mm, 28.0 mm, -7.7 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame horn_lr = place(origin: [30.8 mm, 28.0 mm, -34.7 mm], z: [0, 0, 1], x: [0, -1, 0])
+  frame hip_rr = place(origin: [-30.8 mm, 28.0 mm, -7.7 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame horn_rr = place(origin: [-30.8 mm, 28.0 mm, -34.7 mm], z: [0, 0, 1], x: [0, -1, 0])
+  frame arm_l = place(origin: [24.528295612149194 mm, -53.440722839918834 mm, -7.7 mm], z: [0, 0, 1], x: [0.81106, -0.58496, 0])
+  frame arm_r = place(origin: [-24.528295612149194 mm, -53.440722839918834 mm, -7.7 mm], z: [0, 0, 1], x: [-0.81106, -0.58496, 0])
+  frame bank = place(origin: [0, 88.0 mm, -4.05 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame plug = place(origin: [-8 mm, 5.8 mm, 8.95 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame servo_board = place(origin: [0, -7.70 mm, 16.9 mm], z: [0, 0, 1], x: [-1, 0, 0])
+  frame camera_board = place(origin: [6 mm, -40.9 mm, 15.2 mm], z: [0, 1, 0], x: [0, 0, -1])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

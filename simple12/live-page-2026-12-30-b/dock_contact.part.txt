@@ -1,0 +1,17 @@
+partdown 3
+part "Spring contact" {
+  material "304 stainless"
+  color "#d9b45a"
+  bought
+  designation "M3 x 25 screw with a dome nut on top, a soft spring under it (0.5 mm wire, 6 mm outside, 10 mm long), and a ring terminal between two nuts below"
+  param out = 0 mm in 0..3 mm "How far it stands out"
+  // z = 0 is the pad's top
+  sketch dome_plan on xy(out - 5 mm) { d = circle(d: 5.5 mm) }
+  dome = extrude(dome_plan, 5 mm)
+  round = fillet(edges(dome.end), 1.6 mm)
+  sketch rod_plan on xy(out - 4 mm) { rod = circle(d: 2.9 mm) }
+  rod = extrude(rod_plan, 20.5 mm, down: true)
+  sketch nut_plan on xy(out - 19.9 mm) { nuts = circle(d: 5.6 mm) }
+  nuts = extrude(nut_plan, 4 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,54 @@
+partdown 3
+part "Limb tray" {
+  material "ABS"
+  color "#1f2023"
+  made by print(walls: 2, infill: 15, layer: 0.12 mm)
+  param link = 35 mm in 34.6..40 mm "Joint to joint"
+  // MEASURE THE REAL MOTOR AND PUT ITS SIZES HERE. Every motor pocket and ear screw hole follows
+  param servo_long = 22.8 mm in 22..24 mm "Motor case length"
+  param servo_wide = 12.2 mm in 11.5..13 mm "Motor case width"
+  param ear_near = 8.25 mm in 7.5..9 mm "Shaft to the near ear hole"
+  param ear_far = 19.25 mm in 18.5..20 mm "Shaft to the far ear hole"
+  param fit = 0.2 mm in 0..0.4 mm "Gap round the motors, each side"
+  param horn_wide = 6.8 mm in 5.6..7.6 mm "Horn pocket at the shaft"
+  param horn_tip = 4.4 mm in 3.6..5.4 mm "Horn pocket at the tip"
+  param horn_deep = 1.75 mm in 1.4..2.2 mm "Horn pocket depth"
+  param wall = 1.6 mm in 1.2..2.4 mm "Wall"
+  let half = 6.1 mm + fit
+  let near = 5.9 mm + 0.2 mm + fit
+  // One box round both servos; the limb runs along +X, the shafts point to -Y
+  sketch box_plan on xz(-15.35 mm) {
+    box = rect(link + 2 * near + 2 * wall, 2 * half + 2 * wall, center: [link / 2, 0], corner: 4 mm)
+    // Screw posts for the lid, halfway along where the limb never folds onto itself
+    post = circle(d: 5.8 mm, center: [link / 2, 9 mm]) + circle(d: 5.8 mm, center: [link / 2, -9 mm]) + rect(5.8 mm, 18 mm, center: [link / 2, 0])
+    outline = round(box + post, 1.5 mm)
+  }
+  body = extrude(box_plan, 25.7 mm)
+  sketch room_plan on xz(10.35 mm) { room = rect(link + 2 * near, 2 * half, center: [link / 2, 0]) }
+  servo_room = cut(room_plan, depth: 22.7 mm)
+  // M3 nuts drop in here before the servos, which then hold them
+  sketch nut_plan on xz(-12.35 mm) { pockets = ngon(6, across: 5.7 mm) + move(ngon(6, across: 5.7 mm), by: [link, 0]) }
+  nut_pockets = cut(nut_plan, depth: 2.45 mm)
+  pivot_holes = hole(body.back, at: [[0, 0, 0], [link, 0, 0]], d: 3.3 mm)
+  lid_pilots = hole(body.front, at: [[link / 2, 0, 9 mm], [link / 2, 0, -9 mm]], d: 1.7 mm, depth: 9 mm)
+  // Ways out for the servo leads at both ends, wide enough for their plugs, and in the middle
+  sketch lead_plan on yz(link / 2) { ways = rect(5.5 mm, 8.4 mm, center: [9.55 mm, 0]) }
+  end_leads = cut(lead_plan, depth: 120 mm, both: true)
+  sketch side_lead_plan on xy { ways = rect(5 mm, 5 mm, center: [link / 2, 9.85 mm]) }
+  side_leads = cut(side_lead_plan)
+  // Notch in the screw posts, so that a lead can run along the limb
+  let side = half + wall
+  sketch notch_plan on yz(link / 2) {
+    notch = polygon([[12 mm, side], [6.8 mm, side], [2.4 mm, side + 4.6 mm], [12 mm, side + 4.6 mm]])
+    outline = notch + mirror(notch, across: x)
+  }
+  notches = cut(notch_plan, depth: 8 mm, both: true)
+  frame prox = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame dist = place(origin: [link, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame servo_a = place(origin: [0, 12.35 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame servo_b = place(origin: [link, 12.35 mm, 0], z: [0, -1, 0], x: [-1, 0, 0])
+  frame nut_a = place(origin: [0, 14.8 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame nut_b = place(origin: [link, 14.8 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame lid_seat = place(origin: [0, -10.35 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(body.start, at: [0, 0])
+}

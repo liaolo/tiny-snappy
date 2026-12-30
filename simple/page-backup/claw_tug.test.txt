@@ -1,0 +1,56 @@
+{
+ "title": "Claw tugged",
+ "format": "5.161",
+ "target": 2,
+ "body": "claw_l",
+ "inputs": [
+  "claw_l.ysize",
+  "claw_l.zsize",
+  "claw_l.mass"
+ ],
+ "partMaterial": "PLA",
+ "madeFor": {
+  "loads": "source=dmubo7n4224237484;axis=z;parts=1y3aj,8,0 2gl5t,1,0 4h9r5,8,0 5spd7,1,1 7n5jg,1,1 99d1w,2,0 bnyp0,1,0 es4ne,2,0 ojlhd,1,0 p1ejs,1,0 pecsd,2,0 pvx86,1,0 rvfg0,1,0 sui57,2,0 tp2r7,1,0 vxbn6,1,0;5spd7:contact=-9.5,18.5,-9.5,-9 -54.5,10.6,1.6,9.9 -4.5,4.5,-4.5,4.5;7n5jg:contact=-9.5,18.5,-9.5,12 -54.5,10.6,0,10.6 -4.5,4.5,-4.5,4.5;7n5jg:material=PLA;claw_l.ysize @ claw_l.ysize:mm1:65.1 @ claw_l.ysize=65.1;claw_l.zsize @ claw_l.zsize:mm1:9 @ claw_l.zsize=9;claw_l.mass @ claw_l.mass:g1:7.568871 @ claw_l.mass=7.568871;making=1qe8fyg;weighed=1t59xhp,118cgnt;#=4ud5s3",
+  "touches": "0=1;0:7n5jg=1;1=0;2=0",
+  "strength": "formed=",
+  "answer": "source=dmubo7n4224237484;axis=z;solid=2919351501;strength=3849568387;up=[0,0,1];asked=792418052;seconds=5",
+  "edges": "ecappe=x -5~-5 -8.53~17.51 near min0:-3.48 min:-8.53,y -42~-42 -53.5~10.6 near min0:-41.47 min1:-42.8,z 4.5~4.5 4.5~4.5 near min:4.5 min:4.5|soft curved [0.61,0.11,0.64] from [-3.48,-41.47,3.5] to [-2.27,-39.97,4.5] 0t7z-cbw2-115-ql5x-u741-@xp4c|soft curved [0.6,0.19,0.64] from [-3.24,-42.8,3.5] to [-1.88,-41.23,4.5] 0t7z-c10b-97-gtxz-0x1x-@xp4c;1e3j06i=x 5~5 -8.53~17.51 near max0:3.01 min1:11.78,y -27~-27 -53.5~10.6 near min0:-29.28 min2:-18.34,z 4.5~4.5 4.5~4.5 near min:4.5 min:4.5|soft curved [-0.48,0.33,0.63] from [-7,-29.28,3.5] to [3.01,-15.2,4.5] 0t7z-fz3a-20-32hj-5ql9-@id0d|soft curved [0.6,0.16,0.63] from [12.93,-30.08,3.5] to [17,-18.68,4.5] 0t7z-m35v-40-cvxc-r74l-@id0d|soft curved [0.51,0.2,0.7] from [11.03,-18.34,3.5] to [12.4,-16.48,4.5] 0t7z-r6xl-88-h71t-ps8v-@o36u"
+ },
+ "partBox": [
+  [-9.53,-54.5,-4.5],
+  [18.5,10.6,4.5]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "60 s",
+ "temperature": "25 °C",
+ "clamps": [
+  {
+   "name": "Tongue in the shell",
+   "faces": [
+    "tongue flat [1,0,0] from [6,-1.2,-4.5] to [6,10.6,4.5] 0t7z-lpm3-92-@awep",
+    "tongue flat [-1,0,0] from [-6,-1.2,-4.5] to [-6,10.6,4.5] 0t7z-lpm3-92-@1goo"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Sideways tug",
+   "faces": [
+    "tongue flat [0,0,1] from [-8.53,-53.5,4.5] to [17.51,10.6,4.5] 0t7z-lpm3-55-@82ft"
+   ],
+   "spot": ["-5 mm","-42 mm","4.5 mm"],
+   "force": ["15 N",0,0],
+   "supports": false
+  },
+  {
+   "name": "Push down",
+   "faces": [
+    "tongue flat [0,0,1] from [-8.53,-53.5,4.5] to [17.51,10.6,4.5] 0t7z-lpm3-55-@82ft"
+   ],
+   "spot": ["5 mm","-27 mm","4.5 mm"],
+   "force": [0,0,"-15 N"],
+   "supports": false
+  }
+ ]
+}

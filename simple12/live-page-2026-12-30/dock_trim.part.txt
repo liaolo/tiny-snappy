@@ -1,0 +1,10 @@
+partdown 3
+part "White line" {
+  material "PLA"
+  color "#f3f3ef"
+  made by print(walls: 2, infill: 100, supports: false)
+  // Thin white line round the marker plate
+  sketch plan on xz(146 mm) { ring = rect(83.6 mm, 83.6 mm, center: [0, 75.0 mm], corner: 17.8 mm) - rect(80.6 mm, 80.6 mm, center: [0, 75.0 mm], corner: 16.3 mm) }
+  ring = extrude(plan, 1.0 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

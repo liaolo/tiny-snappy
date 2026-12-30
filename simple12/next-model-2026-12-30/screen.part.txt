@@ -1,0 +1,33 @@
+partdown 3
+part "Eye screen and controller" {
+  material "Electronics" (density: 1800 kg/m3)
+  mass 42.0 g
+  color "#0b0c10"
+  bought
+  designation "Waveshare ESP32-S3-LCD-3.16, 320 x 820, clear back cover taken off"
+  // MEASURE THE REAL SCREEN AND PUT ITS SIZES HERE. The window tray follows
+  param glass_long = 76.6 mm in 75..77.5 mm "Metal frame length"
+  param glass_wide = 31.2 mm in 30..31.8 mm "Metal frame width"
+  param board_long = 78.85 mm in 77..79.5 mm "Board length"
+  param board_wide = 33.35 mm in 32..34 mm "Board width"
+  // Sizes from Waveshare's drawing. rough: heights of the parts on its back are read off photos. z = 0 is the glass
+  // Turned so that its cable sockets are along the lower edge and its USB-C end is at -x
+  sketch lcd_plan on xy { lcd = rect(glass_long, glass_wide, corner: 0.5 mm) }
+  lcd = extrude(lcd_plan, 2.4 mm, down: true)
+  sketch foam_plan on lcd.end { foam = rect(72 mm, 27 mm) }
+  foam = extrude(foam_plan, 0.4 mm)
+  sketch pcb_plan on foam.end { pcb = rect(board_long, board_wide, corner: 2 mm) }
+  pcb = extrude(pcb_plan, 1.1 mm)
+  sketch post_plan on xy(-3.9 mm) { posts = repeat(circle(d: 3.5 mm), at: grid(center: [0, 0], count: [2, 2], step: [72.75 mm, 27.35 mm])) }
+  posts = extrude(post_plan, 3.5 mm, down: true)
+  sketch usb_plan on xy(-3.9 mm) { usb_c = rect(7.4 mm, 9 mm, center: [-35.8 mm, 0]) + rect(8 mm, 3 mm, center: [-27.3 mm, 14.4 mm]) }
+  usb_c = extrude(usb_plan, 3.3 mm, down: true)
+  sketch chip_plan on xy(-3.9 mm) { chips = rect(15 mm, 15 mm, center: [16.3 mm, 6 mm]) + rect(5.5 mm, 19 mm, center: [0, 0.5 mm]) }
+  chips = extrude(chip_plan, 1.9 mm, down: true)
+  // The sockets face straight back. Drawn with their plugs in and 3 mm for the wires to turn
+  sketch plug_plan on xy(-3.9 mm) { plugs = rect(8 mm, 4.4 mm, center: [17 mm, -14.3 mm]) + rect(10.5 mm, 4.6 mm, center: [0, -14.2 mm]) }
+  plugs = extrude(plug_plan, 8.5 mm, down: true)
+  color posts "#c9a24a"
+  color plugs "#d9dadd"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

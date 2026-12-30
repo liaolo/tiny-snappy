@@ -1,0 +1,31 @@
+uneven grip, forward     falls 0/24 median 60.15, weakest 56.06, turns up to 0.04 rad/s
+uneven grip, backward    falls 0/24 median -48.85, weakest 17.54, turns up to 0.20 rad/s
+uneven grip, left        falls 0/24 median 0.76, weakest 0.36, turns up to 0.80 rad/s
+uneven grip, right       falls 0/24 median -0.75, weakest 0.38, turns up to 0.80 rad/s
+uneven grip, side_left   falls 0/24 median 46.05, weakest 34.88, turns up to 0.07 rad/s
+uneven grip, side_right  falls 0/24 median -46.68, weakest 30.99, turns up to 0.12 rad/s
+uneven grip, dance       falls 0/24 
+uneven grip, wave        falls 0/24 
+uneven grip, mix         falls 0/24 
+foot lift mm (highest in the walk): {'LM_calf_link': np.float64(4.0), 'LR_calf_link': np.float64(11.6), 'LF_finger_link': np.float64(0.0), 'RM_calf_link': np.float64(4.0), 'RR_calf_link': np.float64(16.5), 'RF_finger_link': np.float64(1.0)}
+flat 0: 24 of 24, fell 0
+ledge 2: 24 of 24, fell 0
+ledge 4: 24 of 24, fell 0
+ledge 6: 24 of 24, fell 0
+ledge 8: 23 of 24, fell 0
+ledge 10: 18 of 24, fell 0
+ledge 15: 1 of 24, fell 0
+up 3: 0 of 24, fell 24
+up 5: 0 of 24, fell 21
+up 10: 0 of 24, fell 20
+up 15: 0 of 24, fell 18
+down 5: 3 of 24, fell 21
+down 10: 11 of 24, fell 13
+down 15: 18 of 24, fell 6
+rug 5: 24 of 24, fell 0
+rug 10: 23 of 24, fell 0
+pace 0.5: 43 mm/s, servos 2.55 A mean, 3.4 peak, 4.3 worst, 294 J a metre, falls 0
+pace 0.6: 51 mm/s, servos 2.65 A mean, 3.5 peak, 4.4 worst, 259 J a metre, falls 0
+pace 0.7: 60 mm/s, servos 2.77 A mean, 3.6 peak, 4.4 worst, 232 J a metre, falls 0
+pace 0.85: 72 mm/s, servos 2.95 A mean, 3.8 peak, 4.6 worst, 206 J a metre, falls 0
+pace 1.0: 83 mm/s, servos 3.17 A mean, 4.1 peak, 5.0 worst, 192 J a metre, falls 0

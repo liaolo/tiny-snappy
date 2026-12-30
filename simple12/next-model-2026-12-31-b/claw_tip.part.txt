@@ -1,0 +1,15 @@
+partdown 3
+part "Claw tip" {
+  material "PLA"
+  color "#e4e4e0"
+  made by print(walls: 4, infill: 40, layer: 0.12 mm)
+  // Rounded pale tip, pushed onto a jaw's stub
+  sketch cap_a on yz { outline = rect(13 mm, 7 mm, center: [0, 3.9 mm], corner: 2.8 mm) }
+  sketch cap_b on yz(5 mm) { outline = rect(11.4 mm, 6.3 mm, center: [0, 3.6 mm], corner: 2.8 mm) }
+  sketch cap_c on yz(8 mm) { outline = rect(7 mm, 3.6 mm, center: [0, 2.6 mm], corner: 1.7 mm) }
+  cap = loft([cap_a, cap_b, cap_c])
+  sketch socket_plan on cap.left { socket = rect(5.3 mm, 2.9 mm, center: [0, 3.6 mm], corner: 0.8 mm) }
+  socket = cut(socket_plan, depth: 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(cap.left, at: [0, 0])
+}

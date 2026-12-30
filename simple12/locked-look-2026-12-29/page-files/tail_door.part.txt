@@ -1,0 +1,20 @@
+partdown 3
+part "Tail door" {
+  material "ABS"
+  color "#1b1c1f"
+  made by print(walls: 3, infill: 25)
+  // Two hooks go in at the bottom, then the spring clip clicks in at the top. No tool
+  sketch plan on xz(-78.2 mm) { plate = rect(52 mm, 26.8 mm, center: [0, 9.6 mm], corner: 5.2 mm) + rect(16 mm, 4 mm, center: [0, 22.9 mm]) + rect(8 mm, 4 mm, center: [14 mm, -3.9 mm]) + rect(8 mm, 4 mm, center: [-14 mm, -3.9 mm]) }
+  plate = extrude(plan, 1.6 mm, down: true)
+  sketch clip_plan on yz(-7 mm) { clip = polygon([[78.3 mm, 23.1 mm], [63.0 mm, 23.1 mm], [63.0 mm, 24 mm], [68.0 mm, 24.95 mm], [72.4 mm, 24.95 mm], [72.4 mm, 24.2 mm], [78.3 mm, 24.2 mm]]) }
+  clip = extrude(clip_plan, 14 mm)
+  sketch hook_plan on yz(10.5 mm) { hook = polygon([[78.3 mm, -5.5 mm], [73.6 mm, -5.5 mm], [73.6 mm, -7.2 mm], [74.8 mm, -7.2 mm], [74.8 mm, -5.6 mm], [78.3 mm, -5.6 mm]]) + polygon([[78.3 mm, -5.5 mm], [73.6 mm, -5.5 mm], [73.6 mm, -4.3 mm], [78.3 mm, -4.3 mm]]) }
+  hook_l = extrude(hook_plan, 7 mm)
+  sketch hook_plan_r on yz(-17.5 mm) { hook = polygon([[78.3 mm, -5.5 mm], [73.6 mm, -5.5 mm], [73.6 mm, -7.2 mm], [74.8 mm, -7.2 mm], [74.8 mm, -5.6 mm], [78.3 mm, -5.6 mm]]) + polygon([[78.3 mm, -5.5 mm], [73.6 mm, -5.5 mm], [73.6 mm, -4.3 mm], [78.3 mm, -4.3 mm]]) }
+  hook_r = extrude(hook_plan_r, 7 mm)
+  sketch pull_plan on xz(-79.8 mm) { pull = slot(from: [-7 mm, 18.6 mm], to: [7 mm, 18.6 mm], width: 2.4 mm) }
+  pull = extrude(pull_plan, 2.2 mm, down: true)
+  sketch vent_plan on xz(-72 mm) { slots = repeat(slot(from: [0, 3 mm], to: [0, 13 mm], width: 2 mm), at: [[-15 mm, 0], [-10 mm, 0], [-5 mm, 0], [0, 0], [5 mm, 0], [10 mm, 0], [15 mm, 0]]) }
+  vents = cut(vent_plan, depth: 20 mm, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
