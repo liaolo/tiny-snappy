@@ -1,0 +1,109 @@
+<mujoco model="crab_hd1910">
+  
+  <!-- From Snappy, github.com/visnia-ai/snappy-and-harambot, MIT, Copyright (c) 2026 Denis Shtefan and Pierre Barreau, see LICENSE-MIT-snappy.txt. Changed: only the bodies and joints are kept --><compiler angle="radian" meshdir="." />
+  <option timestep="0.002" integrator="implicitfast" />
+  <default>
+    <default class="hd1910">
+      <joint damping="0.1" armature="0.005" frictionloss="0.01" />
+      <position kp="20" kv="0.3" forcerange="-1.471 1.471" inheritrange="1" />
+    </default>
+    <default class="visual"><geom contype="0" conaffinity="0" group="1" density="0" /></default>
+    <default class="collision"><geom contype="1" conaffinity="1" group="3" density="0" /></default>
+    <default class="foot"><geom contype="1" conaffinity="1" condim="3" friction="0.8 0.02 0.001" density="0" /></default>
+  </default>
+  <worldbody>
+    <body name="base_link" pos="0 0 0.0968">
+      <freejoint name="root" />
+      <inertial pos="-0.00102 -0.00032 0.00758" mass="0.4352" fullinertia="4.529e-04 1.042e-03 1.278e-03 -9.165e-07 -2.916e-05 -4.950e-06" />
+      <site name="imu" pos="-0.0184 0.0124 0.0377" />
+      <body name="LM_hip_link" pos="0.01000 0.04800 -0.01735">
+        <joint name="LM_J0_joint" axis="0 0 1" range="-0.700 0.425" class="hd1910" />
+        <inertial pos="-0.00008 0.02001 -0.01040" mass="0.0400" fullinertia="2.185e-05 8.037e-06 2.327e-05 -2.830e-08 -3.044e-08 3.316e-07" />
+        <body name="LM_thigh_link" pos="0.01740 0.05500 -0.01450">
+          <joint name="LM_J1_joint" axis="1 0 0" range="-0.850 1.350" class="hd1910" />
+          <inertial pos="-0.01532 0.02472 0.00013" mass="0.0457" fullinertia="1.796e-05 4.811e-06 1.925e-05 -1.741e-07 7.733e-08 -9.241e-08" />
+          <body name="LM_calf_link" pos="0.00000 0.05000 0.00000">
+            <joint name="LM_J2_joint" axis="1 0 0" range="-2.725 1.775" class="hd1910" />
+            <inertial pos="-0.01736 0.03503 0.00006" mass="0.0193" fullinertia="1.792e-05 4.133e-06 2.138e-05 -1.345e-08 4.855e-11 -4.866e-08" />
+            </body>
+        </body>
+      </body>
+      <body name="LR_hip_link" pos="-0.05300 0.02900 -0.01735">
+        <joint name="LR_J0_joint" axis="0 0 1" range="-0.125 1.500" class="hd1910" />
+        <inertial pos="0.00001 0.02001 -0.01038" mass="0.0398" fullinertia="2.176e-05 7.958e-06 2.318e-05 2.692e-08 -2.518e-08 3.335e-07" />
+        <body name="LR_thigh_link" pos="0.01740 0.05500 -0.01450">
+          <joint name="LR_J1_joint" axis="1 0 0" range="-0.850 1.350" class="hd1910" />
+          <inertial pos="-0.01532 0.02472 0.00013" mass="0.0457" fullinertia="1.796e-05 4.811e-06 1.925e-05 -1.741e-07 7.733e-08 -9.241e-08" />
+          <body name="LR_calf_link" pos="0.00000 0.05000 0.00000">
+            <joint name="LR_J2_joint" axis="1 0 0" range="-2.725 1.775" class="hd1910" />
+            <inertial pos="-0.01736 0.03503 0.00006" mass="0.0193" fullinertia="1.792e-05 4.133e-06 2.138e-05 -1.345e-08 4.855e-11 -4.866e-08" />
+            </body>
+        </body>
+      </body>
+      <body name="LF_shoulder_link" pos="0.06200 0.04100 -0.01200">
+        <joint name="LF_J0_joint" axis="0 0 1" range="-2.225 -0.075" class="hd1910" />
+        <inertial pos="0.00682 0.00060 -0.01683" mass="0.0387" fullinertia="6.400e-06 7.412e-06 7.022e-06 2.161e-07 5.684e-07 1.179e-07" />
+        <body name="LF_upper_arm_link" pos="0.00000 0.01400 -0.02150">
+          <joint name="LF_J1_joint" axis="0 1 0" range="-4.725 1.375" class="hd1910" />
+          <inertial pos="-0.00024 0.01532 -0.00011" mass="0.0154" fullinertia="2.519e-06 3.324e-06 5.035e-06 4.152e-09 -2.773e-08 -1.206e-08" />
+          <body name="LF_forearm_link" pos="0.01740 0.02600 0.00000">
+            <joint name="LF_J2_joint" axis="1 0 0" range="-1.525 1.625" class="hd1910" />
+            <inertial pos="-0.01543 0.02504 0.00004" mass="0.0462" fullinertia="1.805e-05 4.907e-06 1.938e-05 2.386e-08 2.482e-08 2.617e-08" />
+            <body name="LF_palm_link" pos="0.00000 0.05000 0.00000">
+              <joint name="LF_J3_joint" axis="1 0 0" range="-1.775 1.625" class="hd1910" />
+              <inertial pos="-0.01532 0.04303 0.00166" mass="0.0442" fullinertia="3.568e-05 6.608e-06 3.900e-05 1.999e-07 1.333e-07 -2.693e-06" />
+              <body name="LF_finger_link" pos="0.00000 0.03500 0.00000">
+                <joint name="LF_J4_joint" axis="1 0 0" range="-1.575 -0.000" class="hd1910" />
+                <inertial pos="-0.01639 0.02602 -0.00496" mass="0.0186" fullinertia="1.165e-05 4.379e-06 1.479e-05 5.490e-08 -1.046e-08 1.577e-06" />
+                </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="RM_hip_link" pos="0.01000 -0.04800 -0.01735">
+        <joint name="RM_J0_joint" axis="0 0 1" range="-0.425 0.700" class="hd1910" />
+        <inertial pos="-0.00008 -0.02001 -0.01040" mass="0.0400" fullinertia="2.185e-05 8.037e-06 2.327e-05 2.830e-08 -3.044e-08 -3.316e-07" />
+        <body name="RM_thigh_link" pos="0.01740 -0.05500 -0.01450">
+          <joint name="RM_J1_joint" axis="1 0 0" range="-1.350 0.850" class="hd1910" />
+          <inertial pos="-0.01532 -0.02472 0.00013" mass="0.0457" fullinertia="1.796e-05 4.811e-06 1.925e-05 1.741e-07 7.733e-08 9.241e-08" />
+          <body name="RM_calf_link" pos="0.00000 -0.05000 0.00000">
+            <joint name="RM_J2_joint" axis="1 0 0" range="-1.775 2.725" class="hd1910" />
+            <inertial pos="-0.01736 -0.03503 0.00006" mass="0.0193" fullinertia="1.792e-05 4.133e-06 2.138e-05 1.345e-08 4.855e-11 4.866e-08" />
+            </body>
+        </body>
+      </body>
+      <body name="RR_hip_link" pos="-0.05300 -0.02900 -0.01735">
+        <joint name="RR_J0_joint" axis="0 0 1" range="-1.500 0.125" class="hd1910" />
+        <inertial pos="0.00001 -0.02001 -0.01038" mass="0.0398" fullinertia="2.176e-05 7.958e-06 2.318e-05 -2.692e-08 -2.518e-08 -3.335e-07" />
+        <body name="RR_thigh_link" pos="0.01740 -0.05500 -0.01450">
+          <joint name="RR_J1_joint" axis="1 0 0" range="-1.350 0.850" class="hd1910" />
+          <inertial pos="-0.01532 -0.02472 0.00013" mass="0.0457" fullinertia="1.796e-05 4.811e-06 1.925e-05 1.741e-07 7.733e-08 9.241e-08" />
+          <body name="RR_calf_link" pos="0.00000 -0.05000 0.00000">
+            <joint name="RR_J2_joint" axis="1 0 0" range="-1.775 2.725" class="hd1910" />
+            <inertial pos="-0.01736 -0.03503 0.00006" mass="0.0193" fullinertia="1.792e-05 4.133e-06 2.138e-05 1.345e-08 4.855e-11 4.866e-08" />
+            </body>
+        </body>
+      </body>
+      <body name="RF_shoulder_link" pos="0.06200 -0.04100 -0.01200">
+        <joint name="RF_J0_joint" axis="0 0 1" range="0.075 2.225" class="hd1910" />
+        <inertial pos="0.00682 -0.00060 -0.01683" mass="0.0387" fullinertia="6.400e-06 7.412e-06 7.022e-06 -2.161e-07 5.684e-07 -1.179e-07" />
+        <body name="RF_upper_arm_link" pos="0.00000 -0.01400 -0.02150">
+          <joint name="RF_J1_joint" axis="0 1 0" range="-4.725 1.375" class="hd1910" />
+          <inertial pos="-0.00024 -0.01532 -0.00011" mass="0.0154" fullinertia="2.519e-06 3.324e-06 5.035e-06 -4.152e-09 -2.773e-08 1.206e-08" />
+          <body name="RF_forearm_link" pos="0.01740 -0.02600 0.00000">
+            <joint name="RF_J2_joint" axis="1 0 0" range="-1.625 1.525" class="hd1910" />
+            <inertial pos="-0.01543 -0.02504 0.00004" mass="0.0462" fullinertia="1.805e-05 4.907e-06 1.938e-05 -2.386e-08 2.482e-08 -2.617e-08" />
+            <body name="RF_palm_link" pos="0.00000 -0.05000 0.00000">
+              <joint name="RF_J3_joint" axis="1 0 0" range="-1.625 1.775" class="hd1910" />
+              <inertial pos="-0.01532 -0.04303 0.00166" mass="0.0442" fullinertia="3.568e-05 6.608e-06 3.900e-05 -1.999e-07 1.333e-07 2.693e-06" />
+              <body name="RF_finger_link" pos="0.00000 -0.03500 0.00000">
+                <joint name="RF_J4_joint" axis="1 0 0" range="0.000 1.575" class="hd1910" />
+                <inertial pos="-0.01639 -0.02602 -0.00496" mass="0.0186" fullinertia="1.165e-05 4.379e-06 1.479e-05 -5.490e-08 -1.046e-08 -1.577e-06" />
+                </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  </mujoco>

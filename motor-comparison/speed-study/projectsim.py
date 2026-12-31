@@ -5,7 +5,7 @@ sys.path[:0]=[S+'simple12/firmware/sim', S+'motor-comparison/speed-study']
 import numpy as np, multiprocessing as mp
 import walk as W, race, sprint
 from fast import bot
-assert W.LIB.exists()
+W.build()
 def one(a):
     f,k,delay=a; W.D.use(""); p,pw,o=race.saved(f); p=np.array(p); r=W.Robot(k); r.go(1); r.wait()
     m=bot.model(12)[0]; import mujoco; b=bot.Bot(12,m=m,d=mujoco.MjData(m),stall=1.0,trim=np.zeros(16)); b.place(bot.middle(p[:16]))

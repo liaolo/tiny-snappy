@@ -200,7 +200,7 @@ def look(root, asset, size):
 
 def _home():
     """Where each link's frame is with every joint at the 3D model's own angles."""
-    r = ET.parse(MJCF).getroot()
+    r = ET.parse(MJCF if MJCF.exists() else Path(__file__).resolve().parent / "part-data/crab_hd1910-frames.xml").getroot()          # the small file has the same frames
     r.find("compiler").set("meshdir", str(MJCF.parent))
     m = mujoco.MjModel.from_xml_string(ET.tostring(r, encoding="unicode"))
     d = mujoco.MjData(m)
