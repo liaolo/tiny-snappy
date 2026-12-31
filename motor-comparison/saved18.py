@@ -12,7 +12,7 @@ from pathlib import Path
 import model
 from model import IX, PLATE_Z, SCALE
 
-SAVED = Path(os.environ.get("SAVED18", "/tmp/tiny-snappy/b18.json"))
+SAVED = Path(os.environ.get("SAVED18", Path(__file__).resolve().parent / "part-data/b18.json"))
 PRINTED, WIRES = 202.5, 18.0             # grams: the 3D model's own figure for the printed parts; wires, solder and glue (12 to 18, not in it)
 SOLID = ("plate", "coxa", "shoulder", "forearm", "toe", "palm_tip", "finger_tip")    # printed at 100 %
 ARM = {"shoulder": ("shoulder", "yaw_horn", "roll_servo"),

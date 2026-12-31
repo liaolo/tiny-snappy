@@ -1,0 +1,44 @@
+L3 flat      none        3 N/mm: shaft usual 2.5, worst 3.6 kg cm | 127 mm/s, peak 3.18/3.74 A, mean 2.44, clearance 4.9/1.2 mm, lift load 33%, falls 0
+L3 flat      none       10 N/mm: shaft usual 4.8, worst 5.6 kg cm | 123 mm/s, peak 3.06/3.43 A, mean 2.42, clearance 4.3/0.5 mm, lift load 34%, falls 0
+L3 flat      none       30 N/mm: shaft usual 8.1, worst 10.5 kg cm | 120 mm/s, peak 3.10/3.41 A, mean 2.43, clearance 4.0/0.3 mm, lift load 34%, falls 0
+L3 flat      none      100 N/mm: shaft usual 14.0, worst 17.8 kg cm | 119 mm/s, peak 3.06/3.48 A, mean 2.43, clearance 4.4/0.8 mm, lift load 34%, falls 0
+L3 flat      soft95     10 N/mm: shaft usual 3.5, worst 4.4 kg cm | 121 mm/s, peak 3.14/3.44 A, mean 2.41, clearance 3.5/1.4 mm, lift load 33%, falls 0
+L3 flat      soft95     30 N/mm: shaft usual 4.4, worst 5.2 kg cm | 120 mm/s, peak 3.12/3.49 A, mean 2.42, clearance 4.0/0.9 mm, lift load 34%, falls 0
+L3 flat      soft95    100 N/mm: shaft usual 4.2, worst 4.8 kg cm | 124 mm/s, peak 3.13/3.41 A, mean 2.44, clearance 4.5/0.8 mm, lift load 34%, falls 0
+L3 flat      firm95     10 N/mm: shaft usual 3.9, worst 5.2 kg cm | 119 mm/s, peak 3.12/3.44 A, mean 2.41, clearance 3.6/1.4 mm, lift load 34%, falls 0
+L3 flat      firm95     30 N/mm: shaft usual 4.9, worst 6.6 kg cm | 118 mm/s, peak 3.08/3.41 A, mean 2.41, clearance 3.8/0.6 mm, lift load 34%, falls 0
+L3 flat      firm95    100 N/mm: shaft usual 5.3, worst 6.6 kg cm | 121 mm/s, peak 3.07/3.42 A, mean 2.42, clearance 3.5/0.3 mm, lift load 34%, falls 0
+L3 flat      saver      30 N/mm: shaft usual 2.1, worst 2.5 kg cm | 130 mm/s, peak 3.17/3.37 A, mean 2.48, clearance 4.6/1.4 mm, lift load 34%, falls 0
+L3 5 mm edge none        3 N/mm: shaft usual 2.3, worst 3.0 kg cm | 7 mm/s, peak 3.80/4.38 A, mean 2.88, clearance 2.6/1.1 mm, lift load 52%, falls 0
+L3 5 mm edge none       10 N/mm: shaft usual 4.4, worst 6.1 kg cm | 51 mm/s, peak 3.54/4.42 A, mean 2.72, clearance 2.6/0.6 mm, lift load 43%, falls 0
+L3 5 mm edge none       30 N/mm: shaft usual 7.0, worst 10.5 kg cm | 73 mm/s, peak 3.73/4.42 A, mean 2.69, clearance 2.8/0.4 mm, lift load 45%, falls 0
+L3 5 mm edge none      100 N/mm: shaft usual 13.2, worst 17.3 kg cm | 83 mm/s, peak 3.62/4.41 A, mean 2.63, clearance 3.5/0.7 mm, lift load 44%, falls 0
+L3 5 mm edge soft95     10 N/mm: shaft usual 3.2, worst 5.2 kg cm | 6 mm/s, peak 3.67/4.41 A, mean 2.76, clearance 3.1/1.1 mm, lift load 44%, falls 0
+L3 5 mm edge soft95     30 N/mm: shaft usual 3.7, worst 5.4 kg cm | 7 mm/s, peak 3.53/4.39 A, mean 2.70, clearance 2.9/1.4 mm, lift load 45%, falls 0
+L3 5 mm edge soft95    100 N/mm: shaft usual 3.8, worst 5.2 kg cm | 6 mm/s, peak 3.66/4.38 A, mean 2.78, clearance 2.6/0.8 mm, lift load 47%, falls 0
+L3 5 mm edge firm95     10 N/mm: shaft usual 3.6, worst 5.6 kg cm | 97 mm/s, peak 3.47/4.17 A, mean 2.65, clearance 2.7/1.0 mm, lift load 42%, falls 0
+L3 5 mm edge firm95     30 N/mm: shaft usual 4.5, worst 6.1 kg cm | 5 mm/s, peak 3.57/4.29 A, mean 2.71, clearance 2.3/0.7 mm, lift load 45%, falls 0
+L3 5 mm edge firm95    100 N/mm: shaft usual 5.2, worst 6.9 kg cm | 46 mm/s, peak 3.59/4.31 A, mean 2.68, clearance 2.5/0.7 mm, lift load 44%, falls 0
+L3 5 mm edge saver      30 N/mm: shaft usual 1.7, worst 3.1 kg cm | 3 mm/s, peak 3.64/4.37 A, mean 2.90, clearance 1.4/0.1 mm, lift load 45%, falls 0
+L36 flat      none        3 N/mm: shaft usual 3.2, worst 4.1 kg cm | 169 mm/s, peak 3.78/4.67 A, mean 3.17, clearance 3.7/1.1 mm, lift load 51%, falls 0
+L36 flat      none       10 N/mm: shaft usual 6.4, worst 8.1 kg cm | 163 mm/s, peak 3.71/4.50 A, mean 3.13, clearance 3.5/0.8 mm, lift load 50%, falls 0
+L36 flat      none       30 N/mm: shaft usual 11.7, worst 13.7 kg cm | 156 mm/s, peak 3.64/4.19 A, mean 3.11, clearance 3.7/0.8 mm, lift load 50%, falls 0
+L36 flat      none      100 N/mm: shaft usual 20.8, worst 25.9 kg cm | 153 mm/s, peak 3.68/4.15 A, mean 3.12, clearance 3.6/0.6 mm, lift load 50%, falls 0
+L36 flat      soft95     10 N/mm: shaft usual 4.7, worst 6.2 kg cm | 152 mm/s, peak 3.76/4.70 A, mean 3.11, clearance 4.2/1.5 mm, lift load 49%, falls 0
+L36 flat      soft95     30 N/mm: shaft usual 5.7, worst 6.5 kg cm | 158 mm/s, peak 3.65/4.32 A, mean 3.12, clearance 3.7/1.1 mm, lift load 49%, falls 0
+L36 flat      soft95    100 N/mm: shaft usual 5.7, worst 7.2 kg cm | 164 mm/s, peak 3.69/4.16 A, mean 3.14, clearance 3.8/0.8 mm, lift load 50%, falls 0
+L36 flat      firm95     10 N/mm: shaft usual 5.3, worst 6.2 kg cm | 147 mm/s, peak 3.65/4.69 A, mean 3.09, clearance 4.3/1.3 mm, lift load 48%, falls 0
+L36 flat      firm95     30 N/mm: shaft usual 6.5, worst 9.9 kg cm | 155 mm/s, peak 3.72/4.41 A, mean 3.10, clearance 4.1/1.0 mm, lift load 49%, falls 0
+L36 flat      firm95    100 N/mm: shaft usual 7.6, worst 12.1 kg cm | 166 mm/s, peak 3.67/4.04 A, mean 3.13, clearance 4.0/1.0 mm, lift load 49%, falls 0
+L36 flat      saver      30 N/mm: shaft usual 2.4, worst 3.3 kg cm | 171 mm/s, peak 3.74/4.06 A, mean 3.14, clearance 3.2/0.6 mm, lift load 49%, falls 0
+L36 5 mm edge none        3 N/mm: shaft usual 3.5, worst 4.5 kg cm | 158 mm/s, peak 4.08/4.79 A, mean 3.22, clearance 3.7/1.2 mm, lift load 52%, falls 0
+L36 5 mm edge none       10 N/mm: shaft usual 6.5, worst 7.9 kg cm | 164 mm/s, peak 3.91/4.66 A, mean 3.17, clearance 3.8/0.7 mm, lift load 50%, falls 0
+L36 5 mm edge none       30 N/mm: shaft usual 11.6, worst 13.0 kg cm | 152 mm/s, peak 3.84/4.65 A, mean 3.13, clearance 3.8/0.3 mm, lift load 50%, falls 0
+L36 5 mm edge none      100 N/mm: shaft usual 21.5, worst 22.6 kg cm | 142 mm/s, peak 3.93/4.63 A, mean 3.13, clearance 3.4/0.7 mm, lift load 51%, falls 0
+L36 5 mm edge soft95     10 N/mm: shaft usual 4.7, worst 5.5 kg cm | 154 mm/s, peak 3.91/4.82 A, mean 3.10, clearance 4.1/1.7 mm, lift load 48%, falls 0
+L36 5 mm edge soft95     30 N/mm: shaft usual 5.5, worst 6.8 kg cm | 154 mm/s, peak 3.88/4.74 A, mean 3.13, clearance 4.4/1.0 mm, lift load 50%, falls 0
+L36 5 mm edge soft95    100 N/mm: shaft usual 5.9, worst 7.5 kg cm | 159 mm/s, peak 3.90/5.14 A, mean 3.17, clearance 3.6/0.5 mm, lift load 51%, falls 0
+L36 5 mm edge firm95     10 N/mm: shaft usual 5.2, worst 6.3 kg cm | 146 mm/s, peak 3.86/4.85 A, mean 3.09, clearance 4.4/1.5 mm, lift load 49%, falls 0
+L36 5 mm edge firm95     30 N/mm: shaft usual 7.0, worst 9.4 kg cm | 152 mm/s, peak 4.01/4.82 A, mean 3.12, clearance 4.0/0.9 mm, lift load 49%, falls 0
+L36 5 mm edge firm95    100 N/mm: shaft usual 8.5, worst 14.3 kg cm | 153 mm/s, peak 3.96/4.77 A, mean 3.15, clearance 4.0/0.7 mm, lift load 50%, falls 0
+L36 5 mm edge saver      30 N/mm: shaft usual 2.5, worst 3.1 kg cm | 168 mm/s, peak 3.91/4.41 A, mean 3.15, clearance 3.2/0.7 mm, lift load 50%, falls 0

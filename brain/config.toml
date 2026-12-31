@@ -24,16 +24,17 @@ look_at_most_every_s = 120
 change = 3                   # percent of the picture that must look different to count as "something changed". Higher = calmer
 
 [robot]
-kind = "simple8"             # "simple8": 8 servos, the DFRobot board. "simple12": 12 servos, simple12/firmware. "snappy18": 18 servos
+kind = "simple12"            # "simple8": 8 servos, the DFRobot board. "simple12": 12 servos, simple12/firmware. "snappy18": 18 servos
 address = "tiny-snappy.local"
 # head = "tiny-snappy-head.local"     # only for the older build with two boards: take the # away
 
 [limits]
 moves_a_minute = 8
-walk_before_rest_s = 90      # after this much moving the servos cool down...
+walk_before_rest_s = 90      # after this much moving the servos cool down... (simple12 has a stricter rule of its own: 30 s of walking, then 60 s of rest)
 rest_s = 60                  # ...for this long
-forward_s = 2.5              # about 13 cm, a little more than the part of the floor the camera may not see
-backward_s = 1               # it can't see behind itself
+forward_s = 2                # simple12: about 6 cm, at most 7. The camera can't see the last 8 cm in front of its feet, so one walk must stay shorter than that.
+                             # If you set the speed to 1 on the robot's page: 1.5 here
+backward_s = 1               # about 2 cm. It can't see behind itself
 
 [speech]
 on = true

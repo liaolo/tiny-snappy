@@ -1,0 +1,17 @@
+partdown 3
+part "Belly charging strip" {
+  material "Nickel" (density: 8900 kg/m3)
+  color "#c9ccd1"
+  made by drill
+  designation "Pure nickel strip 0.15 mm thick, cut with scissors, 46 x 15 mm, folded twice"
+  param shift = 0 mm in 0..2 mm "Side step of the folded end"
+  // Lies flush under the belly block. z = 0 is the block's underside
+  sketch flat_plan on xy { flat = rect(29.6 mm, 15 mm) }
+  flat = extrude(flat_plan, 0.15 mm)
+  sketch up_plan on xy { up = rect(0.15 mm, 8 mm, center: [-14.7 mm, -shift]) }
+  riser = extrude(up_plan, 6.2 mm)
+  sketch tab_plan on xy(6 mm) { tab = rect(9.6 mm, 8 mm, center: [-10 mm, -shift]) }
+  tab = extrude(tab_plan, 0.15 mm)
+  screw_hole = hole(tab.end, at: [-8 mm, -shift, 6.15 mm], d: 2.3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Servo horn" {
+  material "Nylon" (density: 1150 kg/m3)
+  color "#e9e7e0"
+  bought
+  designation ""
+  // Same axes as the servo: z = 0 at the case bottom. The arm is cut to 14 mm.
+  // rough: single-arm horn from the servo's bag, with its centre screw
+  sketch hub_plan on xy(27.2 mm) { outline = circle(d: 7 mm) }
+  hub = extrude(hub_plan, 3.3 mm)
+  sketch arm_plan on xy(29.1 mm) { outline = slot(from: [0, 0], to: [12 mm, 0], width: 6.4 mm, end_width: 4 mm) }
+  arm = extrude(arm_plan, 1.4 mm)
+  bore = hole(hub.bottom, at: [0, 0], d: 4.7 mm, depth: 1.8 mm)
+  sketch screw_plan on hub.top { outline = circle(d: 4.4 mm) }
+  screw_head = extrude(screw_plan, 1.5 mm)
+  sketch slot_plan on screw_head.top { outline = rect(3 mm, 0.7 mm) + rect(0.7 mm, 3 mm) }
+  cross_slot = cut(slot_plan, depth: 0.7 mm)
+  frame shaft = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -16,6 +16,9 @@ class Refused(Exception):
     """The body said no: a person is in charge, or it can't do this now."""
 
 
+AWAKE_S = 12                                                   # after a movement it stands ready this long, for the next look and the next answer
+
+
 class Board:
     def __init__(self, address):
         self.host, _, port = address.partition(":")
@@ -53,6 +56,9 @@ class Body:
         self.seen = 0.0
         self.mic = self.listening = False
         self.alive_until = 0.0                                 # the main loop promises to be alive until then
+        self.awake_until = 0.0                                 # until then it stays ready for the next movement; afterwards it may sit down and rest
+        self.refusing = False                                  # a person's stop that the robot has not confirmed yet
+        self._stopping = 0
         self._run = False
 
     def _post(self, path, **args):
@@ -61,27 +67,45 @@ class Body:
             raise Refused("A person is in charge of the robot now. Wait.")
         if code != 200:
             raise Refused(f"The robot can't do that ({code}).")
+        return self._news(data)
+
+    def _news(self, data):
         try:
-            self.state = json.loads(data)
-            self.seen = time.monotonic()
+            state = json.loads(data)
         except ValueError:
+            state = None
+        if not isinstance(state, dict):
             raise Lost("The robot answered nonsense")
-        return self.state
+        self.state, self.seen = state, time.monotonic()
+        return state
 
     def beat(self):
         return self._post("/api/brain", mic=int(self.mic), listen=int(self.listening))
 
+    def look(self):
+        """Asks how it is, without a sign of life: for a robot that has nothing to do."""
+        code, _, data = self.board.ask("GET", "/api/status", timeout=1.2)
+        if code != 200:
+            raise Lost(f"The robot answered {code}")
+        return self._news(data)
+
+    def stay_awake(self):
+        self.awake_until = time.monotonic() + AWAKE_S
+
+    def _check(self, stops):
+        if stops != self.stops or self.refusing:
+            raise Refused("Stopped by the person.")
+        self.stay_awake()
+
     def move(self, cmd, ms, stops):
         with self.lock:
-            if stops != self.stops:
-                raise Refused("Stopped by the person.")
+            self._check(stops)
             return self._post("/api/brain", cmd=cmd, ms=ms, mic=int(self.mic), listen=int(self.listening))
 
     def order(self, cmd, stops, **amount):
         """12 servos: a movement with an amount, which ends by itself: turn deg=, go mm=, line x=, dock, leave."""
         with self.lock:
-            if stops != self.stops:
-                raise Refused("Stopped by the person.")
+            self._check(stops)
             return self._post("/api/brain", cmd=cmd, mic=int(self.mic), listen=int(self.listening), **amount)
 
     def told(self, x, y, heading, learn):
@@ -92,6 +116,8 @@ class Body:
         return self._post("/api/brain", face=name, mic=int(self.mic), listen=int(self.listening))
 
     def allow(self, on):
+        if on:                                                 # only a person's r gets here: it ends a stop that is still on its way
+            self.refusing = False
         return self._post("/api/ai", allow=int(on))
 
     def halt(self):
@@ -100,15 +126,27 @@ class Body:
 
     def stop_now(self):
         """The person's stop. The AI is off until the person allows it again. Said twice, so that a movement that was
-        already on its way is stopped too."""
+        already on its way is stopped too. If the robot can't be reached, _beats() goes on until it has heard it."""
         self.stops += 1
+        self.refusing = True
+        self._stopping += 1
+        mine = self.stops
         def send():
-            for pause in (0, 0.15, 0.5):
-                time.sleep(pause)
-                try:
-                    self.allow(False)
-                except (Lost, Refused):
-                    pass
+            heard = False
+            try:
+                for pause in (0, 0.15, 0.5):
+                    time.sleep(pause)
+                    if mine == self.stops and not self.refusing:       # the person allowed it again meanwhile
+                        return
+                    try:
+                        self.allow(False)
+                        heard = True
+                    except (Lost, Refused):
+                        heard = False
+                if heard and mine == self.stops:
+                    self.refusing = False
+            finally:
+                self._stopping -= 1
         t = threading.Thread(target=send)
         t.start()
         return t
@@ -122,12 +160,24 @@ class Body:
 
     def _beats(self):
         # If the main loop hangs, the beats end and the body stops by itself.
+        # Every beat also tells the robot "don't sit down yet". So they are only sent while it moves or soon may; otherwise it is just asked how it is,
+        # and by its own rules it sits down and switches its servos off.
+        signs = None
         while self._run:
-            if time.monotonic() < self.alive_until:
-                try:
-                    self.beat()
-                except (Lost, Refused):
-                    pass
+            now = time.monotonic()
+            try:
+                if self.refusing and not self._stopping:       # a stop that never got there: again and again, whatever the main loop does
+                    self.allow(False)
+                    self.refusing = False
+                elif now < self.alive_until:
+                    new = (self.mic, self.listening)
+                    if self.state.get("busy") or now < self.awake_until or new != signs:
+                        self.beat()
+                        signs = new
+                    else:
+                        self.look()
+            except (Lost, Refused):
+                pass
             time.sleep(0.25 if self.state.get("busy") or self.state.get("servos", True) else 0.5)      # less radio while it only sits
 
     def lost(self):
@@ -170,7 +220,9 @@ class Head:
 
     def speak(self, pcm):
         """Plays it, and comes back when it is over."""
-        self.board.ask("POST", "/speak", body=pcm, timeout=len(pcm) / 32000 + 5, port=self.speak_port)
+        code = self.board.ask("POST", "/speak", body=pcm, timeout=len(pcm) / 32000 + 5, port=self.speak_port)[0]
+        if code != 200:
+            raise Lost(f"The speaker did not play it ({code})")
 
     def hush(self):
         try:

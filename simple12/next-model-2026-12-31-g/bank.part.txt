@@ -1,0 +1,15 @@
+partdown 3
+part "Power bank 5000 mAh" {
+  material "Electronics" (density: 1391 kg/m3)
+  mass 98 g
+  color "#5d6470"
+  bought
+  designation "5000 mAh power bank, at most 80.5 x 40.5 x 27 mm, no built-in plug. Sockets: both on one short end, or USB-A at one end and USB-C at the other (then at most 75 mm long)"
+  // Drawn as the Futurizta Pixy Mini: 75 x 35 mm and 98 g by its maker. Thickness 25 mm from a review, as the maker says 20 mm. Where the sockets sit on each end is guessed: the middle
+  param width = 35 mm in 30..40.5 mm "Width"
+  param length = 75 mm in 70..80.5 mm "Length"
+  param height = 25 mm in 14..27 mm "Height"
+  sketch plan on xz { outline = rect(width, height, center: [0, height / 2], corner: 5 mm) }
+  body = extrude(plan, length, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

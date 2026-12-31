@@ -1,0 +1,14 @@
+partdown 3
+part "USB-C 9 V trigger" {
+  material "Electronics" (density: 1500 kg/m3)
+  mass 8 g
+  color "#2f6d4f"
+  bought
+  designation "Joy-it COM-ZY12PDN-ST, 31.5 x 15 x 14 mm, screw terminal"
+  // Outside size from the maker. Its weight is guessed. The plug of a USB-C cable is drawn on its left end
+  sketch plan on xy(26.4 mm) { b = rect(31.5 mm, 15 mm, center: [10.2 mm, -13.4 mm]) }
+  body = extrude(plan, 14 mm)
+  sketch plug_plan on yz(-5.6 mm) { p = rect(12.4 mm, 6.5 mm, center: [-13.4 mm, 32 mm], corner: 2.4 mm) }
+  plug = extrude(plug_plan, 20 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

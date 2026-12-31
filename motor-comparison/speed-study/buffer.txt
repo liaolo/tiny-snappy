@@ -1,0 +1,18 @@
+L3: average usual 2.59, worst robot 3.11 A, robots averaging over 3 A: 1/24
+  draws x1.0 1 mF only        : bank peak usual 3.64, worst 4.35 A; over 3 A for 18% of the time, robots never over 3.3 A: 3/24
+  draws x1.0 1.5 F, 320 mohm  : bank peak usual 3.33, worst 3.90 A; over 3 A for 13% of the time, robots never over 3.3 A: 8/24
+  draws x1.0 5 F, 130 mohm    : bank peak usual 3.10, worst 3.78 A; over 3 A for 10% of the time, robots never over 3.3 A: 19/24
+  draws x1.0 two 5 F, 65 mohm : bank peak usual 2.96, worst 3.69 A; over 3 A for 9% of the time, robots never over 3.3 A: 20/24
+  draws x1.3 1 mF only        : bank peak usual 4.50, worst 5.43 A; over 3 A for 64% of the time, robots never over 3.3 A: 0/24
+  draws x1.3 1.5 F, 320 mohm  : bank peak usual 4.10, worst 4.85 A; over 3 A for 68% of the time, robots never over 3.3 A: 0/24
+  draws x1.3 5 F, 130 mohm    : bank peak usual 3.81, worst 4.69 A; over 3 A for 72% of the time, robots never over 3.3 A: 0/24
+  draws x1.3 two 5 F, 65 mohm : bank peak usual 3.62, worst 4.58 A; over 3 A for 74% of the time, robots never over 3.3 A: 0/24
+L36: average usual 3.20, worst robot 3.72 A, robots averaging over 3 A: 21/24
+  draws x1.0 1 mF only        : bank peak usual 4.17, worst 5.03 A; over 3 A for 75% of the time, robots never over 3.3 A: 0/24
+  draws x1.0 1.5 F, 320 mohm  : bank peak usual 4.00, worst 4.63 A; over 3 A for 75% of the time, robots never over 3.3 A: 0/24
+  draws x1.0 5 F, 130 mohm    : bank peak usual 3.87, worst 4.33 A; over 3 A for 72% of the time, robots never over 3.3 A: 0/24
+  draws x1.0 two 5 F, 65 mohm : bank peak usual 3.73, worst 4.14 A; over 3 A for 68% of the time, robots never over 3.3 A: 0/24
+  draws x1.3 1 mF only        : bank peak usual 5.20, worst 6.32 A; over 3 A for 80% of the time, robots never over 3.3 A: 0/24
+  draws x1.3 1.5 F, 320 mohm  : bank peak usual 4.97, worst 5.80 A; over 3 A for 80% of the time, robots never over 3.3 A: 0/24
+  draws x1.3 5 F, 130 mohm    : bank peak usual 4.80, worst 5.40 A; over 3 A for 81% of the time, robots never over 3.3 A: 0/24
+  draws x1.3 two 5 F, 65 mohm : bank peak usual 4.62, worst 5.16 A; over 3 A for 82% of the time, robots never over 3.3 A: 0/24

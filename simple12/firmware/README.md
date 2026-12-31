@@ -26,6 +26,8 @@
 1. In `tiny-snappy-12`, copy `wifi-secrets.example.h` to `wifi-secrets.h` and type your own passwords in it. Copy that file into `eye-screen` too. Git ignores both.
 2. Arduino IDE, esp32 by Espressif 4.0.0, board **ESP32S3 Dev Module**, for both. *USB CDC On Boot* **Enabled**, *PSRAM* **OPI PSRAM**, *Flash Size* **16MB**,
    *Partition Scheme* **16M Flash (3MB APP/9.9MB FATFS)**. No extra library.
+   - **Never plug a computer into the screen while its power plug is in.** First pull the screen's power plug from channel 14. On this screen the USB-C socket and the power plug are the same line, so the computer and the power bank would push against each other. The camera board has a separate diode for each input, so it doesn't have this problem.
+   - The screen has a slide switch for its power. Slide it until the eyes light up, and leave it there.
 3. The robot's page is `http://tiny-snappy.local`, or `http://192.168.4.1` on its own hotspot. A picture: `http://tiny-snappy.local:83/frame`.
    If the picture lies on its head, change `CAMERA_ROTATE` in `config.h`. If the eyes do, change `UPSIDE_DOWN` in `eye-screen.ino`.
 4. Page > Settings > Servo Setup > *Centre all servos*, before any horn goes on. Then put the horns on with the joints like this, trim, and save:
@@ -37,7 +39,8 @@
 
 Sit, stand, forward, backward, left, right, dance, wave, pinch, claws up, claws down, look up, look down, sit on the dock, leave the dock.
 
-**Limits that nothing can get around**, as they are applied to what goes to the servos: end stops, speeds, and the three rules in [notes-locked.md](../notes-locked.md).
+**Limits:** end stops, speeds, and the three rules in [notes-locked.md](../notes-locked.md). They are applied last, to what goes to the servos, so every command is meant to pass them.
+They don't cover everything: with a middle hip 12 to 14 degrees back and the rear hip on that side 3 to 4 degrees forward, the parts overlap in the 3D model, and the program still allows it. Its own walks don't go there.
 
 **Heat and current:** servos wake one by one, and switch off when it sits. After 30 s of walking it rests for 60 s. It stops 1 s after the phone or the AI goes silent. In the
 simulation the usual peak is 2.8 A, the worst robot reaches 3.5 A for a moment, and the bank is rated for 3 A. So the speed starts at 80 percent. It can't measure current.

@@ -1,0 +1,12 @@
+partdown 3
+part "5 V 5 A converter" {
+  material "Electronics" (density: 1500 kg/m3)
+  mass 12 g
+  color "#222831"
+  bought
+  designation "Lumenier UBEC, 46 x 25 x 7 mm, or SoloGood 43 x 21 x 8 mm"
+  // Size and weight from a shop listing
+  sketch plan on xy(26.6 mm) { b = rect(46 mm, 25 mm, center: [0, 10.6 mm], corner: 1 mm) }
+  body = extrude(plan, 7 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

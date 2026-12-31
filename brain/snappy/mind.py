@@ -1,4 +1,5 @@
 """The loop: look, decide whether it is worth asking, ask, check the answer, act, look again."""
+import math
 import queue
 import threading
 import time
@@ -43,6 +44,7 @@ class Mind:
         self.pace = Pace(cfg["ai"]["max_requests_a_minute"], clock)
         self.said = queue.Queue()
         self.notes, self.results, self.turns = [], [], 0
+        self.done_names = []                           # which tool each of the results belongs to
         self.look_every = cfg["pictures"]["look_every_s"]
         self.next_look = self.not_before = self.moving_until = 0.0
         self.next_glance = self.stirred = 0.0
@@ -54,6 +56,7 @@ class Mind:
         self.charging = lambda: None                   # whoever can tell whether it charges puts a function here: True, False, None = unknown
         self.told = None
         self.held = None                               # words of the person that still wait for an answer
+        self.before = None                             # the last movement and where the robot was before it
         self.voice_lock = threading.Lock()
 
     # ----- what the person does; called from other threads
@@ -130,7 +133,8 @@ class Mind:
                 self.out(self.homing.end)
                 self.next_look = self.clock() + self.look_every
             return pause
-        may_move = bool(s.get("ai")) and not s.get("personDriving") and not s.get("batteryLow")
+        broken = "The robot's servo board does not answer, so its servos are off. Check its plugs." if s.get("servoFault") or s.get("servoBoard") is False else None
+        may_move = bool(s.get("ai")) and not s.get("personDriving") and not s.get("batteryLow") and not self.body.refusing and not broken
         if s.get("busy") or now < self.moving_until:
             return 0.1
         while not self.said.empty():                   # keep the newest words
@@ -139,7 +143,9 @@ class Mind:
             return 0.2
         if not may_move and not self.held:
             self.tell("The robot's battery is low. It sat down: charge it." if s.get("batteryLow") else
-                      "Waiting: the AI is off. Press r, or the button on the robot's page." if not s.get("ai") else "You are driving. The AI waits.")
+                      broken if broken else
+                      "Waiting: the AI is off. Press r, or the button on the robot's page." if not s.get("ai") or self.body.refusing else
+                      "You are driving. The AI waits.")
             return 0.3
         due = self.held or self.follow_up or now >= self.next_look
         if not due and now < self.next_look - self.look_every + 2:
@@ -194,13 +200,14 @@ class Mind:
         if not may_move:
             lines.append("Your battery is low, so you can't move until a person charges you. You can still talk." if s.get("batteryLow") else
                          "The person has switched your movements off for now. You can still talk.")
-        if self.limits.resting():
+        if self.limits.resting() or s.get("resting"):
             lines.append("Your servos are resting.")
         if self.turns == 0 and self.notes:
             lines.append("Your notes from before: " + "; ".join(self.notes))
         if self.held:
             lines.append("The person says: " + self.held)
         text = "\n".join(lines)
+        self.how_it_went()
         if self.turns == 0:
             self.ai.start(self.system, tools.TOOLS)
             self.results = []
@@ -238,7 +245,7 @@ class Mind:
             self.tell(r.note)
             return
         self.turns = (self.turns + 1) % TURNS
-        self.results = []
+        self.results, self.done_names = [], [n for _, n, _ in r.calls]
         if stops != self.body.stops:                   # the person said stop while it was thinking
             self.results = [(i, "Not done: the person said stop.") for i, _, _ in r.calls]
             return
@@ -290,22 +297,50 @@ class Mind:
             if name == "home":
                 self.go_home()
                 return "You are on your way home." if self.homing and not self.homing.end else "Not done: you can't go home from here."
-            if self.body.state.get("onDock") and not (name == "posture" and a["position"] == "sit"):
+            s = self.body.state
+            if s.get("onDock") and self.limits.place == "table" and not (name == "posture" and a["position"] == "sit"):
+                return "Not done: you sit on the charging dock, and to get off it you would walk backward. On a table without a border you never walk."
+            if s.get("onDock") and not (name == "posture" and a["position"] == "sit"):
                 self.body.order("leave", stops)        # any other way its legs would meet the dock
                 self.moving_until, self.follow_up = self.clock() + 0.4, True
                 self.out("  (off the dock first)")
                 return "Not yet: you sat on the charging dock, so you are backing off it first. Then ask again."
             a = self.limits.shorten(name, a)
+            if name in ("walk", "turn") and "walkLeftMs" in s:            # 12 servos: it sits down for a minute in the middle of a walk when its time is up
+                if s["walkLeftMs"] < a["seconds"] * 1000 + (3000 if s.get("posture") == "ready" else 12000):
+                    return "Not done: your servos need a short break first. Wait."
+                if name == "walk" and a["direction"] == "forward" and s.get("posture") == "sitting":
+                    self.body.order("turn", stops, deg=2)      # getting up takes 10 s and raises the camera: the picture would be old by then
+                    self.moving_until, self.follow_up = self.clock() + 0.4, True
+                    self.out("  (up first)")
+                    return "Not yet: you sat, so you are getting up first. Look at the next picture, then ask again."
             cmd, ms = tools.to_firmware(name, a)
             self.body.move(cmd, ms, stops)
             seconds = ms / 1000 or 3.0
             self.limits.did(seconds, hard=cmd in ("dance", "swing", "wave", "claws_up"))
             self.moving_until = self.clock() + 0.4     # until the body itself reports that it is busy
             self.follow_up = True
+            self.before = (name, s.get("place"))
             self.out(f"  {name} {' '.join(str(v) for v in a.values())}")
             return "Done."
         except (Lost, Refused) as e:
             return f"Not done: {e}"
+
+    def how_it_went(self):
+        """12 servos: the robot counts its own steps and turns. So "Done." becomes what it really did, or that it did nothing."""
+        was, self.before = self.before, None
+        now = self.body.state.get("place")
+        if not was or was[0] not in ("walk", "turn") or not isinstance(was[1], dict) or not isinstance(now, dict):
+            return
+        x, y, h = (now[k] - was[1][k] for k in ("x", "y", "heading"))
+        mm, h = math.hypot(x, y), (h + 180) % 360 - 180
+        if was[0] == "walk" and mm < 3 or was[0] == "turn" and abs(h) < 1:
+            text = "Not done: you did not move."
+        elif was[0] == "walk":
+            text = f"Done: about {max(1, round(mm / 10))} cm."
+        else:
+            text = f"Done: about {abs(h):.0f} degrees to the {'left' if h > 0 else 'right'}."
+        self.results = [(i, text if t == "Done." and n == was[0] else t) for (i, t), n in zip(self.results, self.done_names)]
 
     def _speak(self, text, stops):
         with self.voice_lock:

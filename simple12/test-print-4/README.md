@@ -14,6 +14,9 @@ Open `TEST4-hip-ASA.3mf`, or load the STL. Do not turn the part: the flat deck l
 | Slicer supports | off (two pull-out supports are already in the file) |
 | Brim | outer brim only, 5 mm |
 
+- **Air:** ABS and ASA give off fumes. Print them in a room with fresh air, and don't sit or sleep beside the printer.
+- **Dry spools:** ABS and ASA must be properly dry. [Bambu lists 80 °C for 8 hours](https://wiki.bambulab.com/en/filament-acc/filament/dry-filament) in a hotter dryer. The AMS 2 Pro only reaches 65 °C, and Bambu says that may not dry them fully. Never dry them together with PLA.
+- Open the 3MF **as a project** (File > Open Project), not with *Import*: by Bambu Studio's own code, an import throws the stored settings away.
 - Set the brim yourself: it is not in the file. It holds the corners and the two narrow supports down.
 - Check in the slicer that the walls, infill and layer height were kept. Set them by hand if you use the STL.
 - Keep the printer closed while it prints, and leave the part inside until it has cooled.

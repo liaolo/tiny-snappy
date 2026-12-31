@@ -18,7 +18,7 @@ sys.dont_write_bytecode = True
 from check_sim import MJCF  # noqa: E402
 from config import JOINTS, SCALE, SERVO_NOLOAD, SERVO_STALL_NM  # noqa: E402
 
-MESHES = Path(os.environ.get("MESHES", "/tmp/tiny-snappy/mc/built.json"))
+MESHES = Path(os.environ.get("MESHES", Path(__file__).resolve().parent / "part-data/built.json"))
 IX = {j[:5]: i for i, j in enumerate(JOINTS)}
 AS_PRINTED = 675.0                       # grams, the 3D model's own figure: printed parts are not solid
 PLATE_Z = 66.4                           # mm: the 3D model's bottom plate is Snappy's base_link

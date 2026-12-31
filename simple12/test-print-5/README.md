@@ -18,6 +18,9 @@ Print the coupons first. Print the full leg and hip only after a real motor with
 | `TEST5-coupon-plate-piece.stl` | Same plate piece | 3 | 25% |
 
 - Nozzle 0.4 mm, layer height 0.12 mm, slicer supports off. Do not turn the parts.
+- **Air:** ABS and ASA give off fumes. Print them in a room with fresh air, and don't sit or sleep beside the printer.
+- **Dry spools:** ABS and ASA must be properly dry. [Bambu lists 80 °C for 8 hours](https://wiki.bambulab.com/en/filament-acc/filament/dry-filament) in a hotter dryer. The AMS 2 Pro only reaches 65 °C, and Bambu says that may not dry them fully. Never dry them together with PLA.
+- Open the 3MF **as a project** (File > Open Project), not with *Import*: by Bambu Studio's own code, an import throws the stored settings away.
 - ASA: keep the printer closed until it has cooled. Set an outer brim of 5 mm by hand for the hip.
 - PLA works for these fit tests: choose a PLA preset. PLA shrinks less than ASA, so holes and pockets come out slightly bigger. A tight fit in PLA will be tighter in ASA.
 - The coupons are about 16 g together, the leg about 12 g, the hip about 11 g (slicer support and brim not counted).
@@ -32,13 +35,13 @@ See `how-the-motor-goes-in.png`.
 3. Press it down. Near the bottom it slides back into place by itself.
 4. Put in the two ear screws (M2 x 8).
 
-The claw arm works the same way: the plug goes down the slanted way first. The hip has no channel: the motor's round top goes in first and the cable stays outside.
+Cut both ears off each claw motor, flush with its case, or it doesn't go into the claw pocket. Then it works the same way: the plug goes down the slanted way first. The hip has no channel: the motor's round top goes in first and the cable stays outside.
 
 ## Shell post coupon
 
 The old posts were hardly joined to the shell. See `shell-holders-before-after.png`.
 
-- These need **slicer supports ON, from the bed only**, for the shell post and the hull tab. The 3MF files have them on. This is the opposite of the other coupons.
+- These need **slicer supports ON, from the bed only**, for the shell post and the hull tab. The 3MF files have supports on; tick *On build plate only* yourself. This is the opposite of the other coupons.
 - About 5 g red ASA and 2 g black ABS, supports not counted.
 
 1. Stack them: plate piece at the bottom with the wide screw recess facing down, hull tab on it, shell post on top.
@@ -61,4 +64,4 @@ These are test parts. The final parts wait until the real motors and screen have
 
 ## Results
 
-- 2026-12-30: toe cap (`TEST5-toe-cap-one.stl`, 9.2 mm hole) fits the 9.0 mm peg of the printed PLA leg "perfect", says the user. Keep this size. Recheck on the first ASA leg.
+- 2026-12-30: toe cap (`TEST5-toe-cap-one.stl`, 9.2 mm hole) fits the 9.0 mm peg of the printed PLA leg perfectly. Keep this size. **That was a PLA leg:** the fit on an ASA leg is not known yet, so try it on the first one.

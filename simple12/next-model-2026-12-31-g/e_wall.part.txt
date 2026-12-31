@@ -1,0 +1,74 @@
+partdown 3
+part "Electronics wall" {
+  material "ABS"
+  color "#3a3d44"
+  made by print(walls: 4, infill: 30, supports: false, layer: 0.16 mm)
+  // A small removable bracket. It holds the toy robot's two circuit boards upright: the camera board in front, the servo board behind.
+  // Three screws from above hold it to the bottom plate. It prints standing on its feet
+  sketch web_plan on xz(24.5 mm) { w = rect(5.30 mm, 29.40 mm, center: [24.65 mm, 13.60 mm]) + rect(5.30 mm, 29.40 mm, center: [-24.65 mm, 13.60 mm]) + rect(6.00 mm, 8.70 mm, center: [28.20 mm, 23.95 mm]) + rect(6.00 mm, 8.70 mm, center: [-28.20 mm, 23.95 mm]) + rect(62.40 mm, 4.00 mm, center: [0.00 mm, 26.30 mm]) + rect(54.00 mm, 3.80 mm, center: [0.00 mm, 14.30 mm]) + rect(2.40 mm, 15.60 mm, center: [0.00 mm, 20.20 mm]) + rect(2.40 mm, 15.60 mm, center: [14.00 mm, 20.20 mm]) + rect(2.40 mm, 15.60 mm, center: [-14.00 mm, 20.20 mm]) + rect(2.40 mm, 11.00 mm, center: [6.80 mm, 8.50 mm]) + rect(6.20 mm, 4.70 mm, center: [28.10 mm, 1.25 mm]) + rect(6.20 mm, 4.70 mm, center: [-28.10 mm, 1.25 mm]) + rect(10.20 mm, 4.40 mm, center: [33.40 mm, 1.10 mm]) + rect(10.20 mm, 4.40 mm, center: [-33.40 mm, 1.10 mm]) + rect(6.80 mm, 20.10 mm, center: [35.10 mm, 8.95 mm]) + rect(6.80 mm, 20.10 mm, center: [-35.10 mm, 8.95 mm]) + rect(54.00 mm, 4.40 mm, center: [0.00 mm, 1.10 mm]) + rect(10.60 mm, 15.10 mm, center: [-7.30 mm, 6.45 mm]) + rect(5.40 mm, 11.10 mm, center: [-11.50 mm, 29.85 mm]) + rect(5.40 mm, 11.10 mm, center: [23.50 mm, 29.85 mm]) }
+  web = extrude(web_plan, 2.7 mm)
+  sketch pad_plan on xz(27 mm) { w = rect(6.00 mm, 4.70 mm, center: [28.20 mm, 1.25 mm]) + rect(6.00 mm, 4.70 mm, center: [-28.20 mm, 1.25 mm]) + rect(13.30 mm, 15.10 mm, center: [31.85 mm, 6.45 mm]) + rect(13.30 mm, 15.10 mm, center: [-31.85 mm, 6.45 mm]) + rect(7.50 mm, 20.10 mm, center: [34.75 mm, 8.95 mm]) + rect(7.50 mm, 20.10 mm, center: [-34.75 mm, 8.95 mm]) + polygon([[25.2 mm, 13.6 mm], [31.2 mm, 19.6 mm], [31.2 mm, 24.3 mm], [25.2 mm, 24.3 mm]]) + polygon([[-25.2 mm, 24.3 mm], [-31.2 mm, 24.3 mm], [-31.2 mm, 19.6 mm], [-25.2 mm, 13.6 mm]]) }
+  pads = extrude(pad_plan, 2.2 mm)
+  // Feet, and a flange that joins them. The left foot is lower where the camera board's cable socket is
+  sketch feet_plan on xy(-1.1 mm) { w = rect(10.20 mm, 11.80 mm, center: [33.40 mm, -31.90 mm]) + rect(13.50 mm, 11.80 mm, center: [-31.75 mm, -31.90 mm]) + rect(4.60 mm, 12.30 mm, center: [36.20 mm, -43.15 mm]) + rect(4.60 mm, 12.30 mm, center: [-36.20 mm, -43.15 mm]) + rect(10.20 mm, 10.80 mm, center: [-7.50 mm, -31.40 mm]) + rect(54.00 mm, 4.40 mm, center: [0.00 mm, -28.20 mm]) }
+  feet = extrude(feet_plan, 4.40 mm)
+  sketch low_foot_plan on xy(-1.1 mm) { w = rect(4.00 mm, 11.80 mm, center: [27.00 mm, -31.90 mm]) }
+  low_foot = extrude(low_foot_plan, 3.40 mm)
+  // Ribs
+  sketch rib_l_plan on yz(22.3 mm) { w = polygon([[-26 mm, -1.1 mm], [-37.8 mm, -1.1 mm], [-37.8 mm, 2.3 mm], [-33.5 mm, 2.3 mm], [-33.2 mm, 16 mm], [-33.2 mm, 28.3 mm], [-26 mm, 28.3 mm]]) }
+  rib_l = extrude(rib_l_plan, 5.9 mm)
+  sketch rib_r_plan on yz(-27.3 mm) { w = polygon([[-26 mm, -1.1 mm], [-37.8 mm, -1.1 mm], [-37.8 mm, 3.3 mm], [-34 mm, 10 mm], [-33.2 mm, 16 mm], [-31.5 mm, 28.3 mm], [-26 mm, 28.3 mm]]) }
+  rib_r = extrude(rib_r_plan, 3 mm)
+  sketch rib_c_plan on yz(-12.6 mm) { w = polygon([[-26 mm, -1.1 mm], [-36.8 mm, -1.1 mm], [-36.8 mm, 3.3 mm], [-34 mm, 9 mm], [-34 mm, 28.3 mm], [-26 mm, 28.3 mm]]) }
+  rib_c = extrude(rib_c_plan, 2.8 mm)
+  sketch rib_c2_plan on yz(-4.1 mm) { w = polygon([[-26 mm, -1.1 mm], [-36.8 mm, -1.1 mm], [-36.8 mm, 3.3 mm], [-31 mm, 8.5 mm], [-26 mm, 8.5 mm]]) }
+  rib_c2 = extrude(rib_c2_plan, 1.7 mm)
+  sketch out_l_plan on yz(36.1 mm) { w = polygon([[-26 mm, -1.1 mm], [-49.3 mm, -1.1 mm], [-49.3 mm, 1.4 mm], [-38 mm, 9.5 mm], [-33 mm, 16 mm], [-30.5 mm, 19 mm], [-26 mm, 19 mm]]) }
+  out_l = extrude(out_l_plan, 2.4 mm)
+  sketch out_r_plan on yz(-38.5 mm) { w = polygon([[-26 mm, -1.1 mm], [-49.3 mm, -1.1 mm], [-49.3 mm, 1.4 mm], [-38 mm, 9.5 mm], [-33 mm, 16 mm], [-30.5 mm, 19 mm], [-26 mm, 19 mm]]) }
+  out_r = extrude(out_r_plan, 2.4 mm)
+  sketch rib_l2_plan on yz(28.1 mm) { w = polygon([[-27.05 mm, -1.1 mm], [-37.8 mm, -1.1 mm], [-37.8 mm, 3.3 mm], [-35.6 mm, 8 mm], [-34.2 mm, 16 mm], [-33.2 mm, 20 mm], [-33.2 mm, 28.3 mm], [-27.05 mm, 28.3 mm]]) }
+  rib_l2 = extrude(rib_l2_plan, 2.9 mm)
+  sketch beam_l_plan on yz(-3.6 mm) { w = polygon([[-26.6 mm, 24.3 mm], [-27.2 mm, 24.3 mm], [-30.8 mm, 27.9 mm], [-30.8 mm, 28.3 mm], [-26.6 mm, 28.3 mm]]) }
+  beam_l = extrude(beam_l_plan, 26.1 mm)
+  sketch beam_m_plan on yz(-10 mm) { w = polygon([[-26.6 mm, 24.3 mm], [-27.2 mm, 24.3 mm], [-29.2 mm, 26.3 mm], [-29.2 mm, 28.3 mm], [-26.6 mm, 28.3 mm]]) }
+  beam_m = extrude(beam_m_plan, 6.6 mm)
+  sketch beam_r_plan on yz(-24.5 mm) { w = polygon([[-26.6 mm, 24.3 mm], [-27.2 mm, 24.3 mm], [-30.8 mm, 27.9 mm], [-30.8 mm, 28.3 mm], [-26.6 mm, 28.3 mm]]) }
+  beam_r = extrude(beam_r_plan, 12.1 mm)
+  sketch bar_l_plan on yz(-3.6 mm) { w = polygon([[-26.6 mm, 12.4 mm], [-27.2 mm, 12.4 mm], [-30.6 mm, 15.8 mm], [-30.6 mm, 17.4 mm], [-26.6 mm, 17.4 mm]]) }
+  bar_l = extrude(bar_l_plan, 26.1 mm)
+  sketch bar_m_plan on yz(-10 mm) { w = polygon([[-26.6 mm, 12.4 mm], [-27.2 mm, 12.4 mm], [-29.2 mm, 14.4 mm], [-29.2 mm, 17.4 mm], [-26.6 mm, 17.4 mm]]) }
+  bar_m = extrude(bar_m_plan, 6.6 mm)
+  sketch bar_r_plan on yz(-24.5 mm) { w = polygon([[-26.6 mm, 12.4 mm], [-27.2 mm, 12.4 mm], [-30.6 mm, 15.8 mm], [-30.6 mm, 17.4 mm], [-26.6 mm, 17.4 mm]]) }
+  bar_r = extrude(bar_r_plan, 12.1 mm)
+  // The camera board drops into two grooves below and has two screws above
+  sketch groove_r_plan on xy(-1.1 mm) { w = rect(3.40 mm, 7.00 mm, center: [-15.50 mm, -39.50 mm]) + rect(6.50 mm, 3.00 mm, center: [-13.95 mm, -35.50 mm]) }
+  groove_r = extrude(groove_r_plan, 4.40 mm)
+  sketch groove_l_plan on xy(-1.1 mm) { w = rect(3.80 mm, 7.00 mm, center: [26.90 mm, -39.50 mm]) }
+  groove_l = extrude(groove_l_plan, 3.40 mm)
+  sketch top_l_plan on yz(21 mm) { w = polygon([[-26 mm, 24.3 mm], [-32.6 mm, 26.6 mm], [-33.6 mm, 26.9 mm], [-39.3 mm, 30.4 mm], [-39.3 mm, 35.4 mm], [-26 mm, 35.4 mm]]) }
+  top_l = extrude(top_l_plan, 5 mm)
+  sketch top_r_plan on yz(-14 mm) { w = polygon([[-26 mm, 24.3 mm], [-33.4 mm, 24.3 mm], [-39.3 mm, 30.2 mm], [-39.3 mm, 35.4 mm], [-26 mm, 35.4 mm]]) }
+  top_r = extrude(top_r_plan, 5 mm)
+  sketch slot_r_plan on yz(-7.3 mm) { w = polygon([[-37.7 mm, -2 mm], [-39.15 mm, 1.6 mm], [-39.15 mm, 5 mm], [-42.6 mm, 5 mm], [-41.95 mm, 3.3 mm], [-41.05 mm, 0 mm], [-41.05 mm, -2 mm]]) }
+  slot_r = cut(slot_r_plan, depth: 8 mm)
+  sketch slot_l_plan on yz(27.3 mm) { w = polygon([[-37.7 mm, -2 mm], [-39.15 mm, 1.6 mm], [-39.15 mm, 5 mm], [-42.6 mm, 5 mm], [-41.95 mm, 3.3 mm], [-41.05 mm, 0 mm], [-41.05 mm, -2 mm]]) }
+  slot_l = cut(slot_l_plan, depth: 7.3 mm)
+  sketch cam_pilot_plan on xz(39.3 mm) { p = circle(d: 1.7 mm, center: [23.5 mm, 32.7 mm]) + circle(d: 1.7 mm, center: [-11.5 mm, 32.7 mm]) }
+  cam_pilots = cut(cam_pilot_plan, depth: 7 mm)
+  sketch servo_pilot_plan on xz(29.2 mm) { p = circle(d: 1.7 mm, center: [28 mm, 2.1 mm]) + circle(d: 1.7 mm, center: [28 mm, 21.1 mm]) + circle(d: 1.7 mm, center: [-28 mm, 2.1 mm]) + circle(d: 1.7 mm, center: [-28 mm, 21.1 mm]) }
+  servo_pilots = cut(servo_pilot_plan, depth: 5 mm)
+  // Room for the solder points of the servo board's screw terminal
+  sketch relief_plan on xz(27.3 mm) { w = rect(10 mm, 6.4 mm, center: [0, 3.2 mm]) }
+  relief = cut(relief_plan, depth: 5 mm)
+  // Room for the solder points under the four groups of servo pins
+  sketch pins_plan on xz(26.8 mm) { w = rect(10.40 mm, 8.00 mm, center: [-20.32 mm, 20.30 mm]) + rect(10.40 mm, 8.00 mm, center: [-7.62 mm, 20.30 mm]) + rect(10.40 mm, 8.00 mm, center: [7.62 mm, 20.30 mm]) + rect(10.40 mm, 8.00 mm, center: [20.32 mm, 20.30 mm]) }
+  pins_room = cut(pins_plan, depth: 4 mm)
+  // Foot holes. Below, each has a cone-shaped seat that centres on the plate's cone
+  sketch foot_plan on xy(3.3 mm) { c = circle(d: 2.4 mm, center: [33 mm, -31.5 mm]) + circle(d: 2.4 mm, center: [-33 mm, -31.5 mm]) + circle(d: 2.4 mm, center: [-6.3 mm, -31.5 mm]) }
+  foot_holes = cut(foot_plan, depth: 6 mm)
+  sketch seat_plan on xy(0.65 mm) { c = circle(d: 2.4 mm, center: [33 mm, -31.5 mm]) + circle(d: 2.4 mm, center: [-33 mm, -31.5 mm]) + circle(d: 2.4 mm, center: [-6.3 mm, -31.5 mm]) }
+  seats = cut(seat_plan, depth: 1.75 mm, draft: -45 deg)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, -1.1 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -30,6 +30,8 @@ def load(path=None):
     lim["forward_s"] = min(4, lim["forward_s"])
     lim["rest_s"] = max(20, lim["rest_s"])
     lim["walk_before_rest_s"] = min(180, lim["walk_before_rest_s"])
+    if c["robot"]["kind"] == "simple12":
+        lim["forward_s"] = min(2, lim["forward_s"])                      # further than that is floor it has not seen (see config.toml)
     pic["width"] = max(224, min(640, pic["width"]))
     return c
 

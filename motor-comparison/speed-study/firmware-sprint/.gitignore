@@ -1,0 +1,4 @@
+sim/build/
+tests/build/
+wifi-secrets.h
+__pycache__/

@@ -1,0 +1,5 @@
+{"title": "The numbers, 24 varied robots each",
+ "rows": [["Walking speed", "100 mm/s", "82 mm/s", 1], ["Turning", "44° a second", "45° a second", 0], ["Up a 5 mm edge", "24 of 24", "24 of 24", 0], ["Up a 10 mm edge", "24 of 24", "22 of 24", 1],
+          ["Can raise its body", "1 mm", "21 mm", 2], ["Average current, walking", "2.5 A", "3.0 A", 1], ["Highest current, turning (bank: 3 A)", "4.5 A", "5.9 A", 1], ["Weight with wires", "637 g", "715 g", 1],
+          ["Walking on a full battery, rough", "70 min", "59 min", 1], ["Extra motors", "none", "about 32 shekels", 1]],
+ "verdict": "Knees add a higher, livelier body. They do not make it walk better.", "foot": "Simulation only. Both walks were newly searched with the same effort; the robot's present walk is slower, about 40 mm/s."}

@@ -1,2 +1,4 @@
-Electronics wall in black ABS: 4 walls, 30% infill, 0.16 mm layers, no supports, standing on its feet as in the file (PLA is fine for a fit test). Check that the slicer kept these settings.
+Electronics wall in black ABS: 4 walls, 30% infill, 0.16 mm layers, no supports, standing on its feet as in the file (PLA is fine for a fit test). Check that the slicer kept these settings. Open the 3MF **as a project** (File > Open Project), not with *Import*: by Bambu Studio's own code, an import throws the stored settings away.
+**Air:** ABS and ASA give off fumes. Print them in a room with fresh air, and don't sit or sleep beside the printer.
+**Dry spools:** ABS and ASA must be properly dry. [Bambu lists 80 °C for 8 hours](https://wiki.bambulab.com/en/filament-acc/filament/dry-filament) in a hotter dryer. The AMS 2 Pro only reaches 65 °C, and Bambu says that may not dry them fully. Never dry them together with PLA.
 Print it only once you have a real camera board or servo board to try on it. The boards should slide and screw on without force; the three feet can only be tried on the bottom plate.

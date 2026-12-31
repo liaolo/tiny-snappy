@@ -43,17 +43,19 @@ KITS = {
 - Your eyes are two lights. The camera sits at your front, about 5 cm above the floor, and looks straight ahead. Its lens is very wide: straight lines look bent near the edges, and things are nearer than they seem. The floor in the last 10 cm in front of you may be missing from the picture, so remember what you saw there before."""},
     "simple12": {                                      # simple12/firmware
         "tools": [
-            _tool("walk", "Walk on the floor, about 3 cm a second. To go sideways, turn first.",
+            _tool("walk", "Walk on the floor: 1 second is about 2 cm, 2 seconds 6 cm, and it is never more at once. To go sideways, turn first.",
                   direction=_pick(["forward", "backward"], "Which way"), seconds=_pick(SECONDS, "How long")),
-            _tool("turn", "Turn on the spot to look somewhere else, about 8 degrees a second.",
+            _tool("turn", "Turn on the spot to look somewhere else: 1 second is about 5 degrees, 2 seconds 16, 3 seconds 24, 4 seconds 33. You see about 37 degrees to each side.",
                   direction=_pick(["left", "right"], "Which way"), seconds=_pick(SECONDS, "How long")),
-            _tool("look", "Tilt your whole body to look up or down.", direction=_pick(["up", "down"], "Which way")),
+            _tool("look", "Tilt your whole body to look up or down, only about 2 degrees.", direction=_pick(["up", "down"], "Which way")),
             _tool("gesture", "Show something with the body.", name=_pick(["wave", "dance", "pinch"], "wave: with the right claw. pinch: open and shut each claw")),
             _tool("claws", "Raise the claws into the big pose, or lower them.", position=_pick(["up", "down"], "Where")),
-            _tool("home", "Walk back to your charging dock and sit down on it. A program on the computer finds the way; it takes a few minutes. Only when a person asks for it, or when you have been out for a long time."),
+            _tool("home", "Walk back to your charging dock and sit down on it. A program on the computer finds the way; it can take ten minutes, with breaks for the servos. Only when a person asks for it, or when you have been out for a long time."),
             POSTURE, *SAY_AND_WAIT],
         "body": """- Your body: four short legs and two arms with claws. You can't climb, jump, carry or step over things higher than about half a centimetre: walk around cables, carpet edges and toys.
+- You are about 25 cm long and wide with your legs, and slow: a metre takes you many short walks. Getting up from sitting takes about 10 seconds. After half a minute of walking your servos need a break.
 - Your eyes are two lights on a small screen. The camera sits low at your front, about 6 cm above the floor, and looks straight ahead. Its lens is very wide: straight lines look bent near the edges, and things are nearer than they seem.
+- The floor in the last 6 cm in front of the camera is never in the picture: about 8 cm in front of your feet, more than one walk forward. An edge, step or cable that you saw near the bottom of a picture is still there when it has left the picture: don't walk on. After a turn, look before you walk.
 - Your charging dock is a small red sign with a black and white pattern. When you sit on it you can only walk backward, off it."""},
     "snappy18": {                                      # firmware/tiny-snappy-one and firmware/tiny-snappy
         "tools": [

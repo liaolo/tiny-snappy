@@ -1,0 +1,14 @@
+partdown 3
+part "Charging plug and wires" {
+  material "Electronics" (density: 1200 kg/m3)
+  mass 5 g
+  color "#2a2c31"
+  bought
+  designation "Flat right-angle USB-C plug with a flat two-wire cable, cut to about 25 cm, two ring terminals crimped on. The plug may stand out at most 6 mm from the bank"
+  // Plug behind the bank, and the flat cable forward along the bank's side, above the rail. The 6 mm is a limit to buy by, not a measured plug
+  sketch puck_plan on xy(-6 mm) { p = rect(12 mm, 6 mm, center: [0, 3.05 mm], corner: 1 mm) }
+  puck = extrude(puck_plan, 12 mm)
+  sketch band_plan on xy(-3 mm) { b = rect(14.5 mm, 1.5 mm, center: [-12.5 mm, 1.8 mm]) + rect(1.5 mm, 75.5 mm, center: [-19 mm, -35.2 mm]) }
+  band = extrude(band_plan, 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

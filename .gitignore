@@ -11,3 +11,10 @@ wifi-secrets.h
 brain/logs/
 brain/models/
 .pytest_cache/
+.DS_Store
+MUJOCO_LOG.TXT
+# in-between versions, kept only on the maker's computer
+simple12/next-model-2026-12-31-[c-f]/
+simple12/print-plates-2026-12-31-[c-f]/
+simple12/inside-f.png
+today-vs-sprints-old-labels.mp4

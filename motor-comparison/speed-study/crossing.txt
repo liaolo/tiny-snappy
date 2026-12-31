@@ -1,0 +1,5 @@
+Quick forward crossing: none | real hips: middle up to 2.7 back, rear down to -0.3
+Quick backward crossing: none | real hips: middle up to 0.3 back, rear down to 4.8
+Quick left crossing: none | real hips: middle up to -13.2 back, rear down to 7.1
+Quick right crossing: none | real hips: middle up to -12.7 back, rear down to 7.0
+Sprint forward crossing: {('leg_rm.coxa', 'leg_rm.limb'): 2.4} | real hips: middle up to 4.1 back, rear down to -0.3

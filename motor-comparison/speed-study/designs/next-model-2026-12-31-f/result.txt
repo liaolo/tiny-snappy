@@ -1,0 +1,44 @@
+
+next-model-2026-12-31-f: 635.9 g of parts, 660.9 g with wires; balance 2.23 mm forward claws down, -0.83 claws up; gentle 1; robots 200 to 223, usual/worst
+sit and stand own     fell 0 | up 2.47/2.77 A | down 1.95/2.19 A
+sit and stand project fell 0 | up 2.80/3.32 A | down 2.09/2.77 A
+claws_up      own     fell 0 | up 2.47/2.77 A | doing 1.62/1.82 A | end 1.38/1.45 A | stand 1.14/1.22 A | down 1.96/2.21 A
+claws_up      project fell 0 | up 2.80/3.32 A | doing 1.70/1.95 A | end 1.40/1.51 A | stand 1.17/1.28 A | down 2.09/2.77 A
+pinch         own     fell 0 | up 2.47/2.77 A | doing 1.57/1.75 A | end 1.16/1.23 A | stand 1.15/1.22 A | down 1.96/2.21 A
+pinch         project fell 0 | up 2.80/3.32 A | doing 1.63/1.88 A | end 1.18/1.28 A | stand 1.19/1.29 A | down 2.09/2.76 A
+wave          own     fell 0 | up 2.47/2.77 A | doing 1.52/1.72 A | end 1.17/1.26 A | stand 1.17/1.26 A | down 1.96/2.21 A
+wave          project fell 0 | up 2.80/3.32 A | doing 1.59/1.84 A | end 1.21/1.32 A | stand 1.22/1.33 A | down 2.09/2.77 A
+dance         own     fell 0 | up 2.47/2.77 A | doing 2.06/2.44 A | end 2.36/2.67 A | stand 2.29/2.51 A | down 2.49/2.81 A
+dance         project fell 0 | up 2.80/3.32 A | doing 2.52/3.10 A | end 2.78/3.33 A | stand 2.54/3.17 A | down 2.68/3.47 A
+look_up       own     fell 0 | up 2.47/2.77 A | doing 1.88/2.45 A | end 1.94/2.35 A | stand 1.89/2.32 A | down 2.12/2.37 A
+look_up       project fell 0 | up 2.80/3.32 A | doing 2.12/2.59 A | end 2.41/3.37 A | stand 2.27/3.23 A | down 2.26/3.19 A
+look_down     own     fell 0 | up 2.47/2.77 A | doing 2.31/2.83 A | end 2.28/2.62 A | stand 2.21/2.59 A | down 2.31/2.67 A
+look_down     project fell 0 | up 2.80/3.32 A | doing 2.62/3.25 A | end 2.54/3.27 A | stand 2.44/3.11 A | down 2.49/3.15 A
+usual forward x1.0  own     | fell 0 not there 0 | 34 mm/s (slowest 23), 2 m 60 s (worst 86) | peak 2.45/3.02 A, robots over 3 A: 1/24, 0.0% of time | mean 1.85/2.04 | lift 4.4/1.2 mm | aside 14/40 cm | worst motor 45% | body touches 0
+usual forward x1.0  project | fell 0 not there 0 | 35 mm/s (slowest 23), 2 m 58 s (worst 87) | peak 2.90/3.72 A, robots over 3 A: 10/24, 1.0% of time | mean 2.11/2.43 | lift 4.7/2.1 mm | aside 15/40 cm | worst motor 44% | body touches 0
+usual forward claws down x1.0  own     | fell 0 not there 5 | 29 mm/s (slowest 14), 2 m 70 s (worst 90) | peak 2.72/3.16 A, robots over 3 A: 3/24, 0.2% of time | mean 1.95/2.17 | lift 5.2/0.7 mm | aside 17/39 cm | worst motor 51% | body touches 20
+usual forward claws down x1.0  project | fell 0 not there 4 | 28 mm/s (slowest 16), 2 m 71 s (worst 90) | peak 3.18/3.81 A, robots over 3 A: 15/24, 4.0% of time | mean 2.25/2.62 | lift 5.4/1.7 mm | aside 14/34 cm | worst motor 47% | body touches 18
+quickforward forward x1.0  own     | fell 0 not there 0 | 32 mm/s (slowest 27), 2 m 63 s (worst 74) | peak 2.24/2.46 A, robots over 3 A: 0/24, 0.0% of time | mean 1.85/1.98 | lift 8.2/1.7 mm | aside 14/28 cm | worst motor 47% | body touches 0
+quickforward forward x1.0  project | fell 0 not there 0 | 33 mm/s (slowest 28), 2 m 62 s (worst 71) | peak 2.44/3.03 A, robots over 3 A: 1/24, 0.0% of time | mean 2.05/2.39 | lift 9.3/4.1 mm | aside 12/25 cm | worst motor 44% | body touches 0
+quickforward forward claws down x1.0  own     | fell 0 not there 0 | 30 mm/s (slowest 24), 2 m 67 s (worst 83) | peak 2.31/2.58 A, robots over 3 A: 0/24, 0.0% of time | mean 1.91/2.04 | lift 7.8/1.7 mm | aside 13/32 cm | worst motor 44% | body touches 5
+quickforward forward claws down x1.0  project | fell 0 not there 0 | 31 mm/s (slowest 24), 2 m 66 s (worst 83) | peak 2.60/3.42 A, robots over 3 A: 3/24, 0.2% of time | mean 2.15/2.57 | lift 8.4/3.1 mm | aside 12/27 cm | worst motor 41% | body touches 5
+sprint forward x1.0  own     | fell 0 not there 0 | 129 mm/s (slowest 81), 2 m 16 s (worst 25) | peak 3.09/3.48 A, robots over 3 A: 18/24, 2.8% of time | mean 2.48/2.74 | lift 5.1/1.2 mm | aside 14/28 cm | worst motor 63% | body touches 0
+sprint forward x1.0  project | fell 0 not there 0 | 133 mm/s (slowest 93), 2 m 15 s (worst 22) | peak 3.60/4.50 A, robots over 3 A: 24/24, 19.0% of time | mean 2.72/3.17 | lift 6.1/2.3 mm | aside 15/24 cm | worst motor 58% | body touches 0
+sprint forward claws down x1.0  own     | fell 0 not there 0 | 129 mm/s (slowest 65), 2 m 16 s (worst 31) | peak 3.18/3.50 A, robots over 3 A: 21/24, 6.7% of time | mean 2.57/2.84 | lift 5.2/1.2 mm | aside 16/26 cm | worst motor 61% | body touches 24
+sprint forward claws down x1.0  project | fell 0 not there 0 | 130 mm/s (slowest 85), 2 m 16 s (worst 24) | peak 3.74/4.77 A, robots over 3 A: 24/24, 30.9% of time | mean 2.83/3.35 | lift 6.7/2.8 mm | aside 14/24 cm | worst motor 58% | body touches 22
+usual backward x1.0  own     | fell 0 not there 5 | 29 mm/s (slowest 14), 2 m 70 s (worst 90) | peak 2.57/2.96 A, robots over 3 A: 0/24, 0.0% of time | mean 1.96/2.13 | lift 0.4/0.4 mm | aside 17/37 cm | worst motor 47% | body touches 0
+usual backward x1.0  project | fell 0 not there 1 | 36 mm/s (slowest 18), 2 m 56 s (worst 90) | peak 2.81/3.44 A, robots over 3 A: 7/24, 3.2% of time | mean 2.28/2.81 | lift 0.5/0.4 mm | aside 22/45 cm | worst motor 49% | body touches 0
+usual backward claws down x1.0  own     | fell 0 not there 7 | 24 mm/s (slowest 11), 2 m 82 s (worst 90) | peak 2.69/2.93 A, robots over 3 A: 0/24, 0.0% of time | mean 2.06/2.21 | lift 0.4/0.4 mm | aside 18/46 cm | worst motor 50% | body touches 10
+usual backward claws down x1.0  project | fell 0 not there 4 | 29 mm/s (slowest 10), 2 m 70 s (worst 90) | peak 2.87/3.61 A, robots over 3 A: 9/24, 5.7% of time | mean 2.38/2.95 | lift 0.5/0.4 mm | aside 24/59 cm | worst motor 52% | body touches 8
+i32b backward x1.0  own     | fell 0 not there 24 | 14 mm/s (slowest 2), 2 m 90 s (worst 90) | peak 2.15/2.31 A, robots over 3 A: 0/24, 0.0% of time | mean 1.77/1.97 | lift 0.4/0.2 mm | aside 9/26 cm | worst motor 46% | body touches 0
+i32b backward x1.0  project | fell 0 not there 24 | 16 mm/s (slowest 3), 2 m 90 s (worst 90) | peak 2.48/3.16 A, robots over 3 A: 1/24, 0.0% of time | mean 2.02/2.52 | lift 0.5/0.3 mm | aside 13/28 cm | worst motor 47% | body touches 0
+i32b backward claws down x1.0  own     | fell 0 not there 24 | 13 mm/s (slowest 1), 2 m 90 s (worst 90) | peak 2.25/2.43 A, robots over 3 A: 0/24, 0.0% of time | mean 1.87/2.08 | lift 0.4/0.1 mm | aside 9/26 cm | worst motor 45% | body touches 17
+i32b backward claws down x1.0  project | fell 0 not there 24 | 13 mm/s (slowest 0), 2 m 90 s (worst 90) | peak 2.52/3.15 A, robots over 3 A: 2/24, 0.1% of time | mean 2.10/2.65 | lift 0.5/0.2 mm | aside 14/27 cm | worst motor 48% | body touches 9
+usual turn x1.0  own     | fell 0 not there 0 | 8.2 deg/s (slowest 6.3) | peak 2.55/2.95 A, robots over 3 A: 0/48, 0.0% of time | mean 1.81/2.04 | lift 1.7/0.8 mm | aside 1/3 cm | worst motor 49% | body touches 0
+usual turn x1.0  project | fell 0 not there 0 | 10.3 deg/s (slowest 8.0) | peak 2.87/3.43 A, robots over 3 A: 16/48, 0.7% of time | mean 2.05/2.36 | lift 2.1/0.9 mm | aside 1/3 cm | worst motor 47% | body touches 0
+usual turn claws down x1.0  own     | fell 0 not there 0 | 7.8 deg/s (slowest 4.6) | peak 2.61/2.92 A, robots over 3 A: 0/48, 0.0% of time | mean 1.90/2.13 | lift 2.1/0.8 mm | aside 1/3 cm | worst motor 51% | body touches 0
+usual turn claws down x1.0  project | fell 0 not there 0 | 9.7 deg/s (slowest 6.3) | peak 2.91/3.46 A, robots over 3 A: 19/48, 1.2% of time | mean 2.15/2.48 | lift 2.2/0.9 mm | aside 1/3 cm | worst motor 46% | body touches 0
+i32t turn x1.0  own     | fell 0 not there 0 | 3.9 deg/s (slowest 2.3) | peak 2.07/2.40 A, robots over 3 A: 0/48, 0.0% of time | mean 1.57/1.73 | lift 0.7/0.5 mm | aside 1/3 cm | worst motor 36% | body touches 0
+i32t turn x1.0  project | fell 0 not there 0 | 5.8 deg/s (slowest 4.7) | peak 2.48/2.99 A, robots over 3 A: 0/48, 0.0% of time | mean 1.87/2.21 | lift 0.8/0.6 mm | aside 2/3 cm | worst motor 42% | body touches 0
+i32t turn claws down x1.0  own     | fell 0 not there 0 | 3.7 deg/s (slowest 1.8) | peak 2.21/2.50 A, robots over 3 A: 0/48, 0.0% of time | mean 1.71/1.91 | lift 0.7/0.5 mm | aside 1/3 cm | worst motor 36% | body touches 0
+i32t turn claws down x1.0  project | fell 0 not there 0 | 5.6 deg/s (slowest 3.7) | peak 2.57/3.24 A, robots over 3 A: 6/48, 0.2% of time | mean 2.04/2.37 | lift 0.8/0.6 mm | aside 1/3 cm | worst motor 44% | body touches 0

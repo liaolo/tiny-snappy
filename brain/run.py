@@ -2,6 +2,7 @@
 """Tiny Snappy's mind. Runs on your computer; the robot must be on the same WiFi.
 
   python run.py --fake       try it without a robot, a key or the internet
+  python run.py --sim        the same, with a simulated 12-servo robot that runs the real robot's own program
   python run.py              the real thing
   python run.py --estimate   what an hour costs
 """
@@ -17,12 +18,14 @@ from snappy.config import HERE, Problem
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--fake", action="store_true", help="pretend robot and pretend AI")
+    p.add_argument("--sim", action="store_true", help="simulated 12-servo robot and pretend AI")
     p.add_argument("--place", choices=["floor", "border", "table"], help="where the robot stands; asked if you leave it out")
     p.add_argument("--quiet", action="store_true", help="no microphone and no voice")
     p.add_argument("--seconds", type=float, help="end by itself after this long")
     p.add_argument("--estimate", action="store_true", help="show the cost of an hour and end")
     a = p.parse_args()
     cfg = config.load()
+    pretend = a.fake or a.sim
     if a.estimate:
         from snappy.estimate import table
         return print(table(cfg))
@@ -39,13 +42,21 @@ def main():
     from snappy.robot import Body, Head, Lost, Refused, boards
     from snappy.sight import Sight
 
-    if a.fake:
+    simulated = None
+    if pretend:
         cfg["ai"]["provider"] = "fake"
+    if a.sim:
+        from snappy.simulated import Simulated
+        cfg["robot"]["kind"] = "simple12"
+        print("Starting the simulated robot (the first time it is compiled: about half a minute)...")
+        simulated = Simulated()
+        body, head = Body(simulated.body), Head(f"127.0.0.1:{simulated.head}", simulated.head, simulated.head)
+    elif a.fake:
         fake_body, fake_head = fakes.FakeBody(), fakes.FakeHead()
         body, head = Body(fake_body.address), Head(fake_head.address, fake_head.port, fake_head.port)
     else:
         body, head = boards(cfg["robot"])
-    place = a.place or ("floor" if a.fake else None)
+    place = a.place or ("floor" if pretend else None)
     while place is None:
         said = input("Where is the robot? f = on the floor, b = on a table with a border all around, t = on an open table: ").strip().lower()
         place = {"f": "floor", "b": "border", "t": "table"}.get(said[:1])
@@ -60,7 +71,7 @@ def main():
         ai.news = []
     if cfg["ai"]["provider"] == "nvidia":
         print("NVIDIA's free trial: for testing only, no pictures of people and no personal data. Your use is logged. See the README.")
-    ledger = Ledger(HERE / "logs" / ("fake.jsonl" if a.fake else "usage.jsonl"), cfg["ai"]["max_dollars_a_day"], cfg["ai"]["max_requests_a_day"])
+    ledger = Ledger(HERE / "logs" / ("fake.jsonl" if pretend else "usage.jsonl"), cfg["ai"]["max_dollars_a_day"], cfg["ai"]["max_requests_a_day"])
     pic = cfg["pictures"]
     voice = stt = ears = None
     if cfg["speech"]["on"] and not a.quiet:
@@ -99,8 +110,10 @@ def main():
     print(HELP if has_keys else "No keyboard here: use the STOP and AI buttons on the robot's own page.")
     try:
         time.sleep(0.5)
-        if a.fake:
+        if pretend:
             mind.allow()
+        else:
+            body.stop_now()                                    # permission left over from a program that ended badly: a person must press r again
         mind.run(time.monotonic() + a.seconds if a.seconds else None)
     except KeyboardInterrupt:
         pass
@@ -121,6 +134,8 @@ def main():
         except (Lost, Refused):
             pass
         body.close()
+        if simulated:
+            simulated.close()
         n, usd = ledger.used()
         print(f"Today: {n} requests, ${usd:.3f}.")
 

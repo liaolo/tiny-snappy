@@ -1,0 +1,23 @@
+partdown 3
+part "Shin" {
+  material "ASA" (density: 1070 kg/m3)
+  color "#d2331f"
+  made by print(walls: 3, infill: 12, layer: 0.12 mm)
+  use tray = part("limb_tray.part")
+  // Same axes as the thigh, drawn folded as the robot stands
+  sketch shin_plan on xz(-15.35 mm) { shin = round(polygon([[58.010 mm, 8.387 mm], [49.188 mm, 19.258 mm], [46.569 mm, 18.678 mm], [26.380 mm, 2.295 mm], [22.204 mm, -3.668 mm], [-5.749 mm, -26.352 mm], [-8.603 mm, -29.183 mm], [-9.328 mm, -32.733 mm], [-4.603 mm, -38.557 mm], [-1.168 mm, -38.345 mm], [2.568 mm, -36.602 mm], [28.424 mm, -17.681 mm], [57.154 mm, 5.633 mm]]), 2 mm) }
+  shin = extrude(shin_plan, 18.9 mm)
+  shin_soft = chamfer(edges(shin.end, shin.sides), 0.8 mm)
+  frame face = place(origin: [46.3 mm, -3.55 mm, 7.9 mm], z: [0, -1, 0], x: [-0.7765, 0, -0.6301])
+  sketch room_plan on face { room = rect(tray.servo_long + 2 * tray.fit, tray.servo_wide + 2 * tray.fit, center: [5.5 mm, 0]) }
+  servo_room = cut(room_plan, depth: 15.95 mm)
+  frame back = place(origin: [46.3 mm, 12.45 mm, 7.9 mm], z: [0, -1, 0], x: [-0.7765, 0, -0.6301])
+  sketch pin_plan on back { way = slot(from: [0, 0], to: [-20 mm, 0], width: 5.3 mm) }
+  pin_way = cut(pin_plan, depth: 5 mm)
+  frame shin_end = place(origin: [-6.676 mm, 5 mm, -35.368 mm], z: [-0.77715, 0, -0.62932], x: [0, 1, 0])
+  sketch stub_plan on shin_end { stub = circle(d: 9 mm, center: [0, 0]) }
+  toe_stub = extrude(stub_plan, 6 mm)
+  frame knee = place(origin: [46.3 mm, 0, 7.9 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame servo = place(origin: [46.3 mm, 12.35 mm, 7.9 mm], z: [0, -1, 0], x: [-0.7765, 0, -0.6301])
+  frame toe_seat = place(origin: [-7.297 mm, 5 mm, -35.871 mm], z: [-0.77715, 0, -0.62932], x: [0, 1, 0])
+}

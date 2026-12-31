@@ -1,0 +1,16 @@
+partdown 3
+part "Soft toe cap, 8.8 mm hole" {
+  material "TPU"
+  color "#e4e4e0"
+  made by print(walls: 3, infill: 15, supports: false, layer: 0.16 mm)
+  // Same outside as the hard cap. The hole is smaller than the leg's 9.0 mm peg, so the rubber grips it without glue.
+  // The hole is deeper than the peg is long: the soft tip can give before the peg touches it
+  param hole_d = 8.8 mm in 8.4..9.2 mm "Hole"
+  sketch side_view on xz { half = path([0, 0], line([6.3 mm, 0]), line([6 mm, 5 mm]), arc([0, 11 mm], radius: 6 mm, way: ccw)) }
+  tip = revolve(side_view, axis: y)
+  socket = hole(tip.bottom, at: [0, 0], d: hole_d, depth: 6.2 mm)
+  sketch lead_plan on xy(0.6 mm) { l = circle(d: hole_d - 0.1 mm, center: [0, 0]) }
+  lead_in = cut(lead_plan, depth: 1.2 mm, draft: -35 deg)
+  frame print_bed = place(tip.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -9,6 +9,7 @@ from urllib.parse import parse_qs, urlparse
 
 from PIL import Image, ImageDraw
 
+AMOUNTS = {"turn": ("deg", 180), "go": ("mm", 1000), "line": ("x", 1000), "leave": (None, 0)}      # 12 servos: these end by themselves. There is no pretend dock
 LOOPS = {"forward", "backward", "left", "right", "side_left", "side_right", "dance", "swing"}
 ONCE = {"wave": 3, "salute": 3, "claws_up": 1.5, "claws_down": 1.5, "sit": 1, "stand": 1,
         "look_left": 1, "look_right": 1, "look_up": 1, "look_down": 1, "look_around": 5, "pinch": 3}
@@ -80,10 +81,18 @@ class FakeBody:
             elif cmd:
                 if not self.ai or now < self.person_until:
                     return h.reply(423, {"error": "A person is in charge"})
-                if cmd not in LOOPS and cmd not in ONCE or (cmd in LOOPS and ms < 200):
+                if cmd in AMOUNTS:
+                    field, most = AMOUNTS[cmd]
+                    if field and not 0 < abs(float(q.get(field, 0))) <= most:
+                        return h.reply(400, {"error": "no"})
+                    self.playing, self.end = cmd, now + 0.5
+                    self.log.append(cmd)
+                    cmd = None
+                elif cmd not in LOOPS and cmd not in ONCE or (cmd in LOOPS and ms < 200):
                     return h.reply(400, {"error": "no"})
-                self.playing, self.end = cmd, now + (min(ms, 4000) / 1000 if cmd in LOOPS else ONCE[cmd])
-                self.log.append(cmd)
+                if cmd:
+                    self.playing, self.end = cmd, now + (min(ms, 4000) / 1000 if cmd in LOOPS else ONCE[cmd])
+                    self.log.append(cmd)
             self.face = q.get("face", self.face)
             if "mic" in q:
                 self.signs = {"mic": q["mic"], "listen": q.get("listen")}

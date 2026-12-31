@@ -2,6 +2,7 @@
 import base64
 import io
 import json
+import re
 import socket
 import sys
 import time
@@ -63,8 +64,9 @@ class Script:
 
 
 class Rig:
-    def __init__(self, tmp, *answers, place="floor", **pictures):
+    def __init__(self, tmp, *answers, place="floor", kind=None, **pictures):
         self.cfg = config.load()
+        self.cfg["robot"]["kind"] = kind or self.cfg["robot"]["kind"]
         self.cfg["pictures"].update(pictures)
         self.fb, self.fh = fakes.FakeBody(), fakes.FakeHead()
         self.fh.jpeg = fakes.scene()
@@ -146,7 +148,7 @@ def test_every_move_exists_in_the_firmware(kind, folder, eyes, other_kit):
 
 
 def test_the_simple_robot_is_described_as_it_is(rig):
-    r = rig([("look", {"direction": "left"})])
+    r = rig([("look", {"direction": "left"})], kind="simple8")
     assert "four short legs" in r.mind.system and "can't move or hold" in r.mind.system and "{" not in r.mind.system
     for name, args in [("claws", {"position": "up"}), ("walk", {"direction": "left", "seconds": 1}), ("gesture", {"name": "salute"}), ("look", {"direction": "behind"})]:
         assert tools.check(name, args) is None                    # what only the other robot can do, or nobody
@@ -157,7 +159,7 @@ def test_the_simple_robot_is_described_as_it_is(rig):
 def test_an_unknown_robot_is_refused(tmp_path):
     text = (config.HERE / "config.toml").read_text(encoding="utf8")
     p = tmp_path / "c.toml"
-    p.write_text(text.replace('kind = "simple8"', 'kind = "simple9"'), encoding="utf8")
+    p.write_text(re.sub('kind = "[a-z0-9]+"', 'kind = "simple9"', text, count=1), encoding="utf8")
     with pytest.raises(Problem):
         config.load(p)
 
@@ -570,3 +572,81 @@ def test_glances_less_when_nothing_stirs(rig):
     for _ in range(300): c["t"] += .2; r.mind.step()
     early = [t for t in n if t < 1020]; late = [t for t in n if t > 1025]
     assert 15 <= len(early) <= 21 and 6 <= len(late) <= 10
+
+
+# ----- found by running it against the 12-servo robot's own program (test_sim.py)
+def test_a_stop_that_did_not_get_through_is_repeated(rig):
+    r = rig([WALK]); real, away = r.body.board.ask, [True]
+    def ask(*a, **k):
+        if away[0]: raise Lost("no WiFi")
+        return real(*a, **k)
+    r.body.board.ask = ask
+    r.body.stop_now().join(); assert r.body.refusing and r.fb.ai
+    with pytest.raises(Refused): r.body.move("forward", 1000, r.body.stops)          # even with the newest count of stops
+    r.body.alive_until = 0; away[0] = False                          # and though the main loop hangs
+    assert soon(lambda: not r.fb.ai) and soon(lambda: not r.body.refusing) and "forward" not in r.fb.log
+    r.mind.allow(); assert r.fb.ai
+
+
+def test_beats_only_while_it_may_have_to_move(rig):
+    r = rig(); r.body.alive_until = time.monotonic() + 60
+    posts = []; real = r.body.board.ask
+    r.body.board.ask = lambda how, path, *a, **k: posts.append(how) or real(how, path, *a, **k)
+    time.sleep(1.5); assert set(posts) == {"GET"}                    # only asks how it is, so that the robot's own rest timer runs
+    r.body.move("wave", 0, r.body.stops); posts.clear(); time.sleep(1); assert set(posts) == {"POST"}
+    r.body.awake_until = 0; r.fb.playing = None; assert soon(lambda: not r.body.state.get("busy")); time.sleep(.6); posts.clear(); time.sleep(1); assert set(posts) == {"GET"}
+    r.body.listening = True; assert soon(lambda: r.fb.signs.get("listen") == "1")                         # the eyes still show it
+
+
+def test_the_robot_tells_how_far_it_went(rig):
+    r = rig([WALK], [("turn", {"direction": "right", "seconds": 2})], [WALK], kind="simple12")
+    at = {"known": False, "x": 0.0, "y": 0.0, "heading": 179.0}
+    r.body.state = {"ai": True, "posture": "ready", "walkLeftMs": 30000, "place": dict(at)}; r.body.close(); time.sleep(.6)
+    def now(**k): at.update(k); r.body.state = {"ai": True, "posture": "ready", "walkLeftMs": 30000, "place": dict(at)}; r.body.seen = time.monotonic(); r.mind.moving_until = 0
+    now(); r.once(); now(x=-57.0, y=3.0); assert r.once()[1] == [("i0", "Done: about 6 cm.")]
+    now(heading=163.0); assert r.once()[1] == [("i0", "Done: about 16 degrees to the right.")]
+    now(); assert r.once()[1] == [("i0", "Not done: you did not move.")]
+
+
+def test_12_servos_it_gets_up_first_and_keeps_its_breaks(rig):
+    r = rig(kind="simple12"); r.body.close(); time.sleep(.6)
+    act = lambda name, a, **s: (setattr(r.body, "state", {"ai": True, "posture": "ready", "walkLeftMs": 30000, **s}), r.mind.act(name, a, True, True, r.body.stops))[1]
+    assert "getting up first" in act("walk", WALK[1], posture="sitting") and r.fb.log == ["turn"]
+    assert "break" in act("walk", WALK[1], walkLeftMs=4000) and "break" in act("turn", {"direction": "left", "seconds": 1}, posture="sitting", walkLeftMs=9000)
+    assert r.fb.log == ["turn"]
+    assert act("walk", {"direction": "forward", "seconds": 4}) == "Done." and r.fb.log[-1] == "forward" and r.out[-1].strip() == "walk forward 2"
+
+
+def test_on_an_open_table_it_does_not_back_off_the_dock(rig):
+    r = rig(place="table", kind="simple12"); r.body.close(); time.sleep(.6); r.body.state = {"ai": True, "onDock": True}
+    for name, a in (("gesture", {"name": "wave"}), ("posture", {"position": "stand"}), ("look", {"direction": "up"})):
+        assert "never walk" in r.mind.act(name, a, True, True, r.body.stops)
+    assert r.fb.log == []
+
+
+def test_a_dead_servo_board_is_said(rig):
+    r = rig([WALK]); r.body.close(); time.sleep(.6); r.body.state = {"ai": True, "servoFault": True, "servoBoard": False}; r.mind.next_look = 0
+    r.mind.step(); assert "Check its plugs" in r.out[-1] and not r.ai.seen
+
+
+def test_a_speaker_that_refuses_is_said(rig):
+    r = rig(); real = r.head.board.ask
+    r.head.board.ask = lambda how, path, *a, **k: (503, {}, b"") if path == "/speak" else real(how, path, *a, **k)
+    with pytest.raises(Lost): r.head.speak(b"\0" * 3200)
+
+
+def test_12_servos_never_walk_further_than_they_see(tmp_path):
+    text = (config.HERE / "config.toml").read_text(encoding="utf8"); p = tmp_path / "c.toml"
+    p.write_text(re.sub(r"forward_s = [0-9.]+", "forward_s = 4", re.sub('kind = "[a-z0-9]+"', 'kind = "simple12"', text, count=1)), encoding="utf8")
+    assert config.load(p)["limits"]["forward_s"] == 2
+
+
+def test_the_pretend_ai_looks():
+    from PIL import ImageDraw
+    from snappy.providers.fake import Fake
+    def view(box):
+        im = Image.new("RGB", (336, 448), (190, 190, 185)); d = ImageDraw.Draw(im); d.rectangle([0, 224, 336, 448], fill=(180, 150, 120))
+        if box: d.rectangle([110, 150, 230, 340], fill=(30, 60, 130))
+        b = io.BytesIO(); im.save(b, "JPEG"); return b.getvalue()
+    for box, want in ((False, "walk"), (True, "turn")):
+        f = Fake(); f.start("", []); assert want in [n for _, n, _ in f.ask("State.", [], view(box)).calls]

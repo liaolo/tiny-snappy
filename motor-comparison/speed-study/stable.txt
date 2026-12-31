@@ -1,0 +1,36 @@
+flat, 3 A            today        fell  0/32 speed   35, slowest   19 mm/s | wobble roll  2.8 pitch  7.5 tip  7.6/10.8 deg | off course  1.6 deg bounce  2.5 mm | A 2.3/3.0 low 4.6 V rub 0
+flat, 3 A            sprint       fell  0/32 speed  136, slowest   86 mm/s | wobble roll  1.9 pitch  3.9 tip  4.6/10.0 deg | off course  3.5 deg bounce  3.3 mm | A 3.1/3.5 low 4.1 V rub 0
+flat, 3 A            fast sprint  fell  0/32 speed  213, slowest  179 mm/s | wobble roll  2.7 pitch  3.0 tip  3.5/ 6.8 deg | off course  2.8 deg bounce  3.3 mm | A 3.5/3.9 low 3.7 V rub 0
+flat, 3.6 A          today        fell  0/32 speed   35, slowest   19 mm/s | wobble roll  2.7 pitch  7.5 tip  7.6/10.8 deg | off course  1.6 deg bounce  2.4 mm | A 2.3/3.0 low 4.7 V rub 0
+flat, 3.6 A          sprint       fell  0/32 speed  136, slowest   91 mm/s | wobble roll  1.8 pitch  4.1 tip  4.5/10.8 deg | off course  3.4 deg bounce  3.3 mm | A 3.1/3.4 low 4.4 V rub 0
+flat, 3.6 A          fast sprint  fell  0/32 speed  217, slowest  183 mm/s | wobble roll  2.8 pitch  2.9 tip  3.5/ 6.7 deg | off course  2.6 deg bounce  3.5 mm | A 3.5/4.0 low 3.9 V rub 0
+flat, 5 A            today        fell  0/32 speed   35, slowest   19 mm/s | wobble roll  2.7 pitch  7.5 tip  7.6/10.8 deg | off course  1.6 deg bounce  2.4 mm | A 2.3/3.0 low 4.7 V rub 0
+flat, 5 A            sprint       fell  0/32 speed  136, slowest   89 mm/s | wobble roll  1.8 pitch  4.1 tip  4.5/ 8.9 deg | off course  3.6 deg bounce  3.3 mm | A 3.1/3.5 low 4.7 V rub 0
+flat, 5 A            fast sprint  fell  0/32 speed  217, slowest  183 mm/s | wobble roll  2.9 pitch  3.1 tip  3.6/ 7.1 deg | off course  2.7 deg bounce  3.6 mm | A 3.6/4.4 low 4.5 V rub 0
+3 mm edge            today        fell  0/32 speed   34, slowest   18 mm/s | wobble roll  3.3 pitch  9.6 tip 10.4/13.2 deg | off course  3.7 deg bounce  5.4 mm | A 3.1/3.9 low 4.3 V rub 0
+3 mm edge            sprint       fell  0/32 speed  137, slowest   93 mm/s | wobble roll  1.8 pitch  3.7 tip  6.5/ 9.5 deg | off course  3.8 deg bounce  3.3 mm | A 3.1/3.9 low 4.3 V rub 0
+3 mm edge            fast sprint  fell  0/32 speed  217, slowest  180 mm/s | wobble roll  2.9 pitch  5.5 tip  6.0/10.8 deg | off course  3.3 deg bounce  6.1 mm | A 3.7/4.3 low 3.9 V rub 1
+5 mm edge            today        fell  0/32 speed   22, slowest   15 mm/s | wobble roll  3.4 pitch 10.5 tip 12.3/15.0 deg | off course  6.4 deg bounce  6.8 mm | A 3.5/4.2 low 4.0 V rub 0
+5 mm edge            sprint       fell  0/32 speed  134, slowest   -1 mm/s | wobble roll  1.9 pitch  4.3 tip  7.8/11.3 deg | off course  3.8 deg bounce  3.5 mm | A 3.4/3.8 low 4.3 V rub 0
+5 mm edge            fast sprint  fell  0/32 speed  212, slowest   -0 mm/s | wobble roll  2.9 pitch  7.6 tip  9.4/16.1 deg | off course  5.0 deg bounce  7.9 mm | A 3.8/4.3 low 3.7 V rub 10
+8 mm edge            today        fell  0/32 speed   16, slowest    3 mm/s | wobble roll  3.4 pitch 11.4 tip 15.1/17.8 deg | off course  6.1 deg bounce  8.8 mm | A 3.6/4.2 low 4.0 V rub 5
+8 mm edge            sprint       fell  0/32 speed  122, slowest   -1 mm/s | wobble roll  2.7 pitch  6.6 tip 10.6/13.9 deg | off course 15.3 deg bounce  6.4 mm | A 3.8/4.4 low 3.7 V rub 23
+8 mm edge            fast sprint  fell  0/32 speed  195, slowest   -0 mm/s | wobble roll  3.1 pitch 10.3 tip 10.4/25.6 deg | off course  7.4 deg bounce  9.8 mm | A 4.1/4.8 low 3.7 V rub 28
+slippery .4          today        fell  0/32 speed   38, slowest   28 mm/s | wobble roll  2.3 pitch  6.3 tip  6.6/10.2 deg | off course  1.7 deg bounce  1.7 mm | A 2.3/2.6 low 4.7 V rub 0
+slippery .4          sprint       fell  0/32 speed  139, slowest  128 mm/s | wobble roll  1.5 pitch  2.7 tip  3.6/ 6.8 deg | off course  2.1 deg bounce  2.1 mm | A 3.0/3.3 low 4.4 V rub 0
+slippery .4          fast sprint  fell  0/32 speed  217, slowest  185 mm/s | wobble roll  2.8 pitch  2.3 tip  2.7/ 6.4 deg | off course  2.6 deg bounce  2.5 mm | A 3.6/4.0 low 3.8 V rub 0
+push 0.2 N s         today        fell  0/32 speed   35, slowest   20 mm/s | wobble roll  3.0 pitch  7.7 tip  7.8/10.8 deg | off course  1.9 deg bounce  2.8 mm | A 2.4/3.0 low 4.7 V rub 0
+push 0.2 N s         sprint       fell  0/32 speed  136, slowest   84 mm/s | wobble roll  1.9 pitch  4.3 tip  4.8/10.5 deg | off course  3.8 deg bounce  3.6 mm | A 3.1/3.6 low 4.4 V rub 0
+push 0.2 N s         fast sprint  fell  0/32 speed  216, slowest  175 mm/s | wobble roll  2.9 pitch  3.2 tip  3.6/ 9.0 deg | off course  3.2 deg bounce  3.5 mm | A 3.6/4.2 low 3.8 V rub 0
+push 0.4 N s         today        fell  0/32 speed   35, slowest   20 mm/s | wobble roll  3.0 pitch  7.8 tip  7.8/10.8 deg | off course  2.4 deg bounce  2.9 mm | A 2.5/3.4 low 4.6 V rub 0
+push 0.4 N s         sprint       fell  0/32 speed  136, slowest   86 mm/s | wobble roll  2.0 pitch  4.7 tip  5.0/10.4 deg | off course  3.7 deg bounce  3.7 mm | A 3.1/3.5 low 4.4 V rub 0
+push 0.4 N s         fast sprint  fell  0/32 speed  211, slowest  174 mm/s | wobble roll  2.9 pitch  3.7 tip  5.1/16.4 deg | off course  3.8 deg bounce  3.7 mm | A 3.6/4.1 low 3.7 V rub 0
+push 0.6 N s         today        fell  0/32 speed   34, slowest   19 mm/s | wobble roll  3.0 pitch  7.8 tip  7.7/10.8 deg | off course  2.8 deg bounce  2.7 mm | A 2.5/3.2 low 4.7 V rub 0
+push 0.6 N s         sprint       fell  0/32 speed  135, slowest   94 mm/s | wobble roll  2.1 pitch  4.8 tip  5.1/10.4 deg | off course  5.8 deg bounce  3.7 mm | A 3.1/3.5 low 4.4 V rub 0
+push 0.6 N s         fast sprint  fell  0/32 speed  206, slowest  172 mm/s | wobble roll  3.0 pitch  7.1 tip  6.8/26.1 deg | off course  7.1 deg bounce  4.2 mm | A 3.7/4.3 low 3.8 V rub 3
+soft toes            today        fell  0/32 speed   31, slowest   16 mm/s | wobble roll  3.1 pitch  8.4 tip  8.1/11.1 deg | off course  2.5 deg bounce  2.7 mm | A 2.2/2.5 low 4.7 V rub 0
+soft toes            sprint       fell  0/32 speed  114, slowest   64 mm/s | wobble roll  2.4 pitch  5.5 tip  4.8/ 8.5 deg | off course  4.5 deg bounce  2.9 mm | A 3.0/3.3 low 4.4 V rub 0
+soft toes            fast sprint  fell  0/32 speed  147, slowest   88 mm/s | wobble roll  3.4 pitch  7.6 tip  6.7/ 9.1 deg | off course  7.2 deg bounce  4.2 mm | A 3.6/4.1 low 3.8 V rub 0
+draws 1.5x, 3.6 A    today        fell  0/32 speed   35, slowest   19 mm/s | wobble roll  2.8 pitch  7.5 tip  7.6/10.8 deg | off course  1.7 deg bounce  2.5 mm | A 2.9/3.9 low 4.3 V rub 0
+draws 1.5x, 3.6 A    sprint       fell  0/32 speed  134, slowest   98 mm/s | wobble roll  1.9 pitch  3.9 tip  4.7/ 9.1 deg | off course  3.2 deg bounce  3.3 mm | A 3.9/4.6 low 3.7 V rub 0
+draws 1.5x, 3.6 A    fast sprint  fell  0/32 speed  207, slowest  168 mm/s | wobble roll  2.7 pitch  3.0 tip  3.7/ 7.0 deg | off course  2.8 deg bounce  3.2 mm | A 4.5/5.3 low 3.4 V rub 0
